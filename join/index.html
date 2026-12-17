@@ -51,6 +51,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2p
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:16px}
 .tips{margin-top:18px;font-size:14px;line-height:1.6}
 .tips li{margin-bottom:6px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px dashed #d9b46b;background:#fbf6ec;color:#0d3466;font-weight:600;font-size:15px;cursor:pointer}
+.vh:focus-visible + *, label.pick:focus-within{outline:3px solid #e8b866}
+button[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -61,21 +65,27 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2p
   <div class="intro">
     <h1>Make your ambassador page</h1>
     <div class="he" dir="rtl">יצירת עמוד שגריר אישי</div>
-    <p>Thank you for being an ambassador for our new shul! Fill in the three details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</p>
-    <p class="he" dir="rtl" style="font-size:15px">תודה שאתם שגרירים של בית הכנסת! מלאו שלושה פרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה. אפשר לכתוב בעברית או באנגלית.</p>
+    <p>Thank you for being an ambassador for our new shul! Fill in the details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</p>
+    <p class="he" dir="rtl" style="font-size:15px">תודה שאתם שגרירים של בית הכנסת! מלאו כמה פרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה. אפשר לכתוב בעברית או באנגלית.</p>
   </div>
 
   <form class="card" id="form" novalidate>
     <div class="field">
       <div class="step"><span class="num">1</span><div style="flex:1">
         <label for="link">Your Peach ambassador link <span class="he">הקישור שלכם בפיץ'</span></label>
-        <div class="hint">Open your ambassador page on Peach, copy its address and paste it here. Do not have one yet? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank" rel="noopener">Sign up on Peach first</a>, then come back.</div>
-        <input id="link" type="url" inputmode="url" placeholder="https://www.peach-in.com/..." autocomplete="off">
+        <div class="hint">Copy the sharing link of your Peach ambassador page (it looks like pe4ch.com/ref/...) and paste it here. Do not have one yet? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank" rel="noopener">Sign up on Peach first</a>, then come back.</div>
+        <input id="link" type="url" inputmode="url" placeholder="https://pe4ch.com/ref/..." autocomplete="off">
         <div class="err" id="linkErr" hidden></div>
         <div class="found" id="found" hidden></div>
         <div class="warn" id="pick" hidden>
           We could not match this link to a Peach page yet, so your progress bar will not show. If you see your name below, choose it:
           <select id="group" style="margin-top:8px"><option value="">My name is not in the list</option></select>
+        </div>
+        <div id="phoneBox" hidden style="margin-top:16px">
+          <label for="phone">The phone number you signed up to Peach with <span class="he">הטלפון שנרשמתם איתו</span></label>
+          <div class="hint">Only used to check that this is really your page. It is never shown on the page.</div>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr">
+          <div class="err" id="phoneErr" hidden></div>
         </div>
       </div></div>
     </div>
@@ -98,13 +108,28 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2p
       </div></div>
     </div>
 
-    <button class="btn main" type="submit">Create my page · צור את העמוד שלי</button>
+    <div class="field" id="photoField" hidden>
+      <div class="step"><span class="num">4</span><div style="flex:1">
+        <label for="photo">A family picture, if you like <span class="he">תמונה משפחתית (לא חובה)</span></label>
+        <div class="hint">Optional. A warm, clear photo of your family works best. It will appear at the top of your page.</div>
+        <label class="pick" for="photo"><span id="pickTxt">Choose a picture</span></label>
+        <input id="photo" type="file" accept="image/*" class="vh">
+        <div id="photoPrev" hidden style="margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <img id="photoImg" alt="Your family picture" style="width:160px;height:120px;object-fit:cover;border-radius:10px">
+          <button type="button" class="btn ghost" id="photoDel" style="min-height:40px;font-size:14px;padding:0 16px">Remove picture</button>
+        </div>
+        <div class="err" id="photoErr" hidden></div>
+      </div></div>
+    </div>
+
+    <div class="err" id="saveErr" hidden style="margin-top:18px"></div>
+    <button class="btn main" type="submit" id="submit">Create my page · צור את העמוד שלי</button>
   </form>
 
   <div class="card done" id="done" hidden>
     <h2>Your page is ready!</h2>
     <p class="he" dir="rtl" style="margin:6px 0 0;color:#0d3466">העמוד שלכם מוכן!</p>
-    <p style="font-size:15px;line-height:1.6;margin-top:12px">This is your personal link. Everything is saved inside the link itself, so keep it: copy it somewhere safe and send it to your family and friends.</p>
+    <p style="font-size:15px;line-height:1.6;margin-top:12px" id="doneTxt">This is your personal link. Everything is saved inside the link itself, so keep it: copy it somewhere safe and send it to your family and friends.</p>
     <div class="linkbox" id="out"></div>
     <div class="acts">
       <a class="btn gold" id="open" target="_blank" rel="noopener">Open my page</a>
@@ -112,16 +137,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2p
       <a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
     <ul class="tips">
-      <li>Want to change something? <a href="#" id="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</li>
+      <li id="editTip">Want to change something? <a href="#" id="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</li>
       <li>Send the link personally, with a line or two of your own. Personal messages bring in far more than group posts.</li>
     </ul>
   </div>
 </div>
 
+<script src="../site-config.js"></script>
 <script>
 var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
 var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
-var groups = null, matched = null;
+var groups = null, matched = null, photoData = '', removePhoto = false;
+var SAVE_MODE = !!(window.KY_PAGES_URL || window.KY_PREVIEW);
+if (SAVE_MODE) { document.getElementById('phoneBox').hidden = false; document.getElementById('photoField').hidden = false; }
 var $ = function (id) { return document.getElementById(id); };
 
 function bytesToB64url(bytes) {
@@ -174,9 +202,25 @@ function showMatch(k) {
     $('found').textContent = '✓ Found your Peach page: ' + (g.groupName || '').trim() + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.';
     $('found').hidden = false;
     if (!$('name').value.trim() && g.groupName) $('name').value = g.groupName.trim();
+    if (SAVE_MODE) loadExisting('VQZS' + k);
   } else {
     $('found').hidden = true;
   }
+}
+// When an ambassador comes back to edit, fill in what they saved before.
+var loadedFor = null;
+async function loadExisting(linkId) {
+  if (loadedFor === linkId) return;
+  loadedFor = linkId;
+  var page = null;
+  try {
+    if (window.KY_PREVIEW) page = JSON.parse(sessionStorage.getItem('ky-page-' + linkId) || 'null');
+    else page = ((await (await fetch(window.KY_PAGES_URL + '?view=pages')).json()).pages || {})[linkId];
+  } catch (x) {}
+  if (!page) return;
+  if (page.name) $('name').value = page.name;
+  if (page.story && !$('story').value.trim()) { $('story').value = page.story; $('cnt').textContent = page.story.length; }
+  if (page.photo && !photoData) { $('photoImg').src = page.photo; $('photoPrev').hidden = false; $('pickTxt').textContent = 'Choose a different picture'; }
 }
 async function checkLink() {
   var v = $('link').value.trim();
@@ -194,23 +238,101 @@ $('link').addEventListener('paste', function () { setTimeout(checkLink, 0); });
 $('group').addEventListener('change', function () { showMatch(this.value || null); });
 $('story').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
 
-$('form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  await checkLink();
-  var link = $('link').value.trim(), name = $('name').value.trim(), story = $('story').value.trim(), ok = true;
-  if (!validUrl(link)) { $('linkErr').textContent = 'Please paste your Peach ambassador link.'; $('linkErr').hidden = false; ok = false; }
-  if (!name) { $('nameErr').textContent = 'Please write the name you want on the page.'; $('nameErr').hidden = false; ok = false; } else $('nameErr').hidden = true;
-  if (!ok) { (link && validUrl(link) ? $('name') : $('link')).focus(); return; }
-  var data = { n: name, l: link, s: story };
-  if (matched) data.g = matched;
-  var url = new URL('../a/', location.href).href + '#' + await encode(data);
+function showDone(url, saved) {
   $('out').textContent = url;
   $('open').href = url;
   var msg = 'We are helping build Kol Yehuda, our shul in Mitzpe Yericho. Here is our page, we would love your support: ' + url;
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  if (saved) {
+    $('doneTxt').textContent = 'Your page is saved. This is your personal link: send it to your family and friends. You can come back here any time to change your story or picture, and the link stays the same.';
+    $('editTip').innerHTML = 'Want to change something? <a href="#" id="edit">Edit your details</a> and save again. Your link stays the same.';
+    $('edit').addEventListener('click', backToForm);
+  }
   $('form').hidden = true;
   $('done').hidden = false;
   window.scrollTo(0, 0);
+}
+function backToForm(e) { e.preventDefault(); $('done').hidden = true; $('form').hidden = false; }
+
+// Shrink the picture in the browser so it uploads quickly (longest side 1000 px, JPEG).
+function shrink(file) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1000, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('read')); };
+    img.src = url;
+  });
+}
+$('photo').addEventListener('change', async function () {
+  var f = this.files && this.files[0];
+  $('photoErr').hidden = true;
+  if (!f) return;
+  try {
+    photoData = await shrink(f); removePhoto = false;
+    $('photoImg').src = photoData; $('photoPrev').hidden = false; $('pickTxt').textContent = 'Choose a different picture';
+  } catch (x) {
+    $('photoErr').textContent = 'We could not open this picture. Please try a JPEG or PNG photo.'; $('photoErr').hidden = false;
+  }
+});
+$('photoDel').addEventListener('click', function () {
+  photoData = ''; removePhoto = true; $('photo').value = '';
+  $('photoPrev').hidden = true; $('pickTxt').textContent = 'Choose a picture';
+});
+
+var SAVE_ERRORS = {
+  phone: 'This phone number does not match the one on your Peach page. Please use the number you signed up to Peach with.',
+  not_found: 'We could not find this Peach page. Please check your link.',
+  bad_link: 'Please paste your own Peach ambassador link.',
+  name: 'Please write the name you want on the page.',
+  photo_size: 'This picture is too large. Please choose a smaller one.'
+};
+async function savePage(data) {
+  if (window.KY_PREVIEW) { // preview only: keep it in this browser
+    try { sessionStorage.setItem('ky-page-' + data.linkId, JSON.stringify({ name: data.name, story: data.story, photo: data.photo || '' })); } catch (x) {}
+    return { ok: true };
+  }
+  var r = await fetch(window.KY_PAGES_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+  return r.json();
+}
+
+$('form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  await checkLink();
+  var link = $('link').value.trim(), name = $('name').value.trim(), story = $('story').value.trim(), ok = true;
+  $('saveErr').hidden = true;
+  if (!validUrl(link)) { $('linkErr').textContent = 'Please paste your Peach ambassador link.'; $('linkErr').hidden = false; ok = false; }
+  if (!name) { $('nameErr').textContent = 'Please write the name you want on the page.'; $('nameErr').hidden = false; ok = false; } else $('nameErr').hidden = true;
+  if (SAVE_MODE) {
+    if (ok && !matched) { $('linkErr').textContent = 'We could not find this link among our Peach ambassador pages. Please check it, or choose your name from the list.'; $('linkErr').hidden = false; ok = false; }
+    var digits = $('phone').value.replace(/\D/g, '');
+    if (digits.length < 9) { $('phoneErr').textContent = 'Please write the phone number you signed up to Peach with.'; $('phoneErr').hidden = false; ok = false; } else $('phoneErr').hidden = true;
+  }
+  if (!ok) { var firstErr = document.querySelector('.err:not([hidden])'); if (firstErr) firstErr.scrollIntoView({ block: 'center' }); return; }
+
+  if (SAVE_MODE) {
+    var linkId = 'VQZS' + matched, btn = $('submit');
+    btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      var res = await savePage({ linkId: linkId, phone: $('phone').value, name: name, story: story, photo: photoData, keepPhoto: !photoData && !removePhoto });
+      if (!res.ok) throw new Error(res.error || 'save');
+      showDone(new URL('../a/', location.href).href + '#' + linkId, true);
+    } catch (x) {
+      $('saveErr').textContent = SAVE_ERRORS[x.message] || 'Something went wrong while saving. Please try again in a minute.';
+      $('saveErr').hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Create my page · צור את העמוד שלי';
+    }
+    return;
+  }
+  var data = { n: name, l: link, s: story };
+  if (matched) data.g = matched;
+  showDone(new URL('../a/', location.href).href + '#' + await encode(data), false);
 });
 $('copy').addEventListener('click', function () {
   var t = $('out').textContent, b = this;
@@ -221,7 +343,7 @@ $('copy').addEventListener('click', function () {
     var s = getSelection(); s.removeAllRanges(); s.addRange(r);
   });
 });
-$('edit').addEventListener('click', function (e) { e.preventDefault(); $('done').hidden = true; $('form').hidden = false; });
+$('edit').addEventListener('click', backToForm);
 </script>
 </body>
 </html>

@@ -77,6 +77,10 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .big .amt{font-size:34px}
 .big a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:999px;background:#0d3466;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .big a.go:hover{background:#163f78}
+a.tile.amb{display:block;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.tile.amb:hover{border-color:#e8b866;box-shadow:0 10px 26px rgba(13,52,102,.12)}
+a.tile.amb .ph{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:16/10;object-fit:cover;border-radius:14px 14px 0 0;max-width:none}
+a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;color:#0d3466;border-bottom:2px solid #e8b866}
 @media (prefers-reduced-motion:reduce){.big .tile{transition:none}.big .tile:hover{transform:none}}
 .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}
 .times div{background:#fff;border-radius:12px;padding:12px}.times b{display:block;color:#0d3466;font-size:15px}
@@ -253,8 +257,72 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
   </div>
 </div></div>
 
+<div class="in" id="ambassadors">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+    <div>
+      <h2>Our ambassadors <span class="he" style="font-size:.75em;color:#b0802e">השגרירים שלנו</span></h2>
+      <p style="margin:0;max-width:640px">Families from our kehilla who are each raising funds among their own friends and family. Give through one of their pages and your gift counts toward their personal goal and the shul's goal.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn amb" target="_blank" rel="noopener" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he">Become an ambassador</a>
+      <a class="btn nis" href="join/">Make your personal page</a>
+    </div>
+  </div>
+  <div class="grid" id="ambGrid">
+    <a class="tile amb" href="a/#VQZSqEO31che">
+      <div class="nm" dir="auto">משפחת הרשקוביץ</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪8,048</span> of ₪20,000</div>
+      <div class="mini"><i style="width:40.2%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSpqn81che">
+      <div class="nm" dir="auto">Yoni &amp; Ariel Miller</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪6,230</span> of ₪20,000</div>
+      <div class="mini"><i style="width:31.2%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSy7uF1che">
+      <div class="nm" dir="auto">משפחת מוריסון</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪2,760</span> of ₪20,000</div>
+      <div class="mini"><i style="width:13.8%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSwlbx1che">
+      <div class="nm" dir="auto">Starr Family</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪180</span> of ₪30,000</div>
+      <div class="mini"><i style="width:0.6%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSH5PY1che">
+      <div class="nm" dir="auto">הרומה לבנין לבית הכנסת קרליבך</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪2,000</div>
+      <div class="mini"><i style="width:0.0%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSSXvK1che">
+      <div class="nm" dir="auto">Dj בת אל</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪25,000</div>
+      <div class="mini"><i style="width:0.0%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZScKjq1che">
+      <div class="nm" dir="auto">משפחת פרנקו</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span></div>
+      <div class="mini"><i style="width:0.0%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+    <a class="tile amb" href="a/#VQZSk2NA1che">
+      <div class="nm" dir="auto">Eli and Shoshie Melamed and family</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪5,000</div>
+      <div class="mini"><i style="width:0.0%"></i></div>
+      <span class="visit">Visit their page</span>
+    </a>
+  </div>
+</div>
+
 <div class="foot"><span>Kol Yehuda · Mitzpe Yericho</span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
+<script src="site-config.js"></script>
 <script>
 var START = new Date('2026-12-27T00:00:00+02:00'), END = new Date('2027-01-01T00:00:00+02:00');
 function $(i) { return document.getElementById(i); }
@@ -298,6 +366,29 @@ function load() {
   }).catch(function () { /* keep the numbers already on the page */ });
 }
 load(); setInterval(load, 5 * 60 * 1000);
+
+// ---- Ambassadors, live from Peach -------------------------------------------
+// Each card links to the ambassador's personal page (a/#<Peach link id>).
+function showAmbassadors(groups) {
+  var list = Object.keys(groups || {}).map(function (k) { return groups[k]; }).filter(function (g) { return g.linkId; });
+  if (!list.length) return;
+  list.sort(function (a, b) { return (Number(b.donationSum) || 0) - (Number(a.donationSum) || 0); });
+  $('ambGrid').innerHTML = list.map(function (g) {
+    var raised = Number(g.donationSum) || 0, goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
+    var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
+    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '';
+    return '<a class="tile amb" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div class="nm" dir="auto">' + esc(name) + '</div>' +
+      '<div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">' + nis(raised) + '</span>' + (goal ? ' of ' + nis(goal) : '') + '</div>' +
+      '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="visit">Visit their page</span></a>';
+  }).join('');
+}
+var ambPages = {};
+function previewPage(id) { try { return window.KY_PREVIEW ? JSON.parse(sessionStorage.getItem('ky-page-' + id) || 'null') : null; } catch (e) { return null; } }
+Promise.all([
+  fetch('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }).then(function (r) { return r.json(); }),
+  window.KY_PAGES_URL ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).then(function (x) { ambPages = x.pages || {}; }).catch(function () {}) : null
+]).then(function (res) { showAmbassadors(res[0].campaignGroups); })
+  .catch(function () { /* keep the list already on the page */ });
 </script>
 </body>
 </html>

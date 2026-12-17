@@ -52,6 +52,7 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .about p{font-size:16px;line-height:1.65;margin:0 0 12px}
 .err{max-width:640px;margin:60px auto;background:#fff;border-radius:18px;padding:32px;text-align:center;box-shadow:0 18px 50px rgba(13,52,102,.12)}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
+.fam{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -74,6 +75,7 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
   <div class="wrap">
     <div class="card">
       <div>
+        <img id="photo" class="fam" alt="" hidden>
         <div class="lbl" id="storyLbl">Why this matters to us</div>
         <div class="story" id="story" dir="auto"></div>
       </div>
@@ -111,6 +113,7 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 
 <footer>Kol Yehuda · Carlebach shul of Mitzpe Yericho · <a href="../">kolyehuda website</a></footer>
 
+<script src="../site-config.js"></script>
 <script>
 var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
 var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
@@ -147,10 +150,34 @@ function findGroup(groups, d) {
   return null;
 }
 
+var PEACH_REF = 'https://pe4ch.com/ref/';
+var statsPromise = null;
+function getStats() {
+  if (!statsPromise) statsPromise = fetch(PEACH_STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(PEACH_BODY) }).then(function (r) { return r.json(); });
+  return statsPromise;
+}
+async function savedPage(linkId) {
+  try {
+    if (window.KY_PREVIEW) return JSON.parse(sessionStorage.getItem('ky-page-' + linkId) || 'null');
+    if (!window.KY_PAGES_URL) return null;
+    var r = await fetch(window.KY_PAGES_URL + '?view=pages');
+    return ((await r.json()).pages || {})[linkId] || null;
+  } catch (e) { return null; }
+}
+async function fromPeach(linkId) {
+  try {
+    var both = await Promise.all([getStats(), savedPage(linkId)]);
+    var groups = both[0].campaignGroups || {}, page = both[1], k = linkId.slice(4), g = groups[k];
+    if (!g) return null;
+    var d = { n: (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim(), l: PEACH_REF + linkId, g: k };
+    if (page) { d.n = page.name || d.n; d.s = page.story || ''; d.p = page.photo || ''; }
+    return d;
+  } catch (e) { return null; }
+}
+
 async function showProgress(d) {
   try {
-    var r = await fetch(PEACH_STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(PEACH_BODY) });
-    var stats = await r.json();
+    var stats = await getStats();
     var g = findGroup(stats.campaignGroups, d);
     if (!g) return;
     var raised = Number(g.donationSum) || 0, goal = Number(g.groupGoal) || 0, count = Number(g.donationCount) || 0;
@@ -169,7 +196,13 @@ async function showProgress(d) {
 
 (async function () {
   var h = location.hash.slice(1), d;
-  try { d = await decode(h); } catch (e) { d = null; }
+  if (/^VQZS[A-Za-z0-9]{8}$/.test(h)) {
+    // Short form from the website's ambassador list: #<Peach linkId>. Name comes from Peach.
+    d = await fromPeach(h);
+  } else {
+    try { d = await decode(h); } catch (e) { d = null; }
+  }
+  if (d && !d.l && d.g) d.l = PEACH_REF + 'VQZS' + d.g;
   var link = d && safeUrl(d.l);
   if (!d || !d.n || !link) { document.getElementById('err').hidden = false; return; }
   document.title = d.n + ': help build Kol Yehuda, Mitzpe Yericho';
@@ -180,6 +213,11 @@ async function showProgress(d) {
   } else {
     document.getElementById('storyLbl').hidden = true;
     document.getElementById('story').textContent = 'We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.';
+  }
+  if (d.p && /^(https:|data:image\/)/.test(d.p)) {
+    var ph = document.getElementById('photo');
+    ph.src = d.p; ph.alt = d.n; ph.hidden = false;
+    ph.onerror = function () { ph.hidden = true; };
   }
   document.getElementById('donate').href = link;
   document.getElementById('page').hidden = false;
