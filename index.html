@@ -60,6 +60,16 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tiers div{background:#fff;border-radius:12px;padding:16px 6px;text-align:center;font-size:13px}
 .cream{background:#f5e9d3}
+.band{background:#fbf6ec;border-top:1px solid #efe4cc;border-bottom:1px solid #efe4cc}
+.big{gap:20px}
+.big .tile{border:2px solid #e8b866;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(13,52,102,.12);transition:transform .15s,box-shadow .15s}
+.big .tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(13,52,102,.18)}
+.big .tile.sp{border-color:#e6dcc6;box-shadow:none}
+.big .nm{font-size:19px !important}
+.big .amt{font-size:34px}
+.big a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:999px;background:#0d3466;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.big a.go:hover{background:#163f78}
+@media (prefers-reduced-motion:reduce){.big .tile{transition:none}.big .tile:hover{transform:none}}
 .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}
 .times div{background:#fff;border-radius:12px;padding:12px}.times b{display:block;color:#0d3466;font-size:15px}
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;font-weight:600;color:#0d3466}
@@ -107,7 +117,7 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
     </div>
     <div class="col">
       <div class="note"><b>Crowdfunding days: December 27 to 31.</b> Every family takes a goal and shares a personal page with their network.</div>
-      <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l">Donate in shekels</a>
+      <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l">Donate from Israel</a>
       <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach">Donate in dollars (US tax-deductible)</a>
       <a class="btn amb" target="_blank" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he">Become an ambassador</a>
     </div>
@@ -158,10 +168,11 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
   </div>
 </div></div>
 
+<div class="band">
 <div class="in" id="dedicate" style="padding-bottom:24px">
   <h2>Dedication opportunities</h2>
   <p style="max-width:720px;margin-bottom:24px">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</p>
-  <div class="grid" id="dedGrid">
+  <div class="grid big" id="dedGrid">
   
     <div class="tile">
       <div class="tag" style="color:#0d3466">Available</div>
@@ -198,13 +209,14 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 
 <div class="in" id="give" style="padding-top:32px">
   <h2 style="margin-bottom:22px">Ways to give</h2>
-  <div class="grid">
-    <div class="tile col"><div class="nm" style="font-size:17px">Online in shekels</div><div style="flex-grow:1;font-size:15px">Through Keren Binyamin. Israeli tax receipt.</div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" style="font-weight:600">Donate in shekels</a></div>
-    <div class="tile col"><div class="nm" style="font-size:17px">Online in dollars</div><div style="flex-grow:1;font-size:15px">Through The Heart of Israel. US tax-deductible receipt.</div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" style="font-weight:600">Donate in dollars</a></div>
-    <div class="tile col"><div class="nm" style="font-size:17px">JGive donor-advised fund</div><div style="flex-grow:1;font-size:15px">Please write this in the comment:<div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביהכ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" style="font-weight:600">Give through JGive</a></div>
+  <div class="grid big">
+    <div class="tile col"><div class="nm" style="font-size:17px">Online from Israel</div><div style="flex-grow:1;font-size:15px">Through Keren Binyamin. Israeli tax receipt.</div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go">Donate from Israel</a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px">Online in dollars</div><div style="flex-grow:1;font-size:15px">Through The Heart of Israel. US tax-deductible receipt.</div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" class="go">Donate in dollars</a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px">JGive donor-advised fund</div><div style="flex-grow:1;font-size:15px">Please write this in the comment:<div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביהכ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go">Give through JGive</a></div>
     <div class="tile"><div class="nm" style="font-size:17px">Bank transfer in Israel</div><div dir="rtl" style="font-family:Heebo,sans-serif;font-size:15px;line-height:1.7;margin-top:8px">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה: <b style="color:#0d3466">ביהכ קרליבך מצפה יריחו</b></div></div>
   </div>
   <p style="margin:18px 0 0;font-size:15px">Considering a major gift? Contact Josh Starr at <a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a> or 052-615-4622.</p>
+</div>
 </div>
 
 <div class="cream" id="about"><div class="in two" style="align-items:start">
