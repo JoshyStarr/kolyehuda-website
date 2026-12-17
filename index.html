@@ -338,7 +338,7 @@ countdown(); setInterval(countdown, 60000);
 // The page shows the numbers written above, then replaces them with the latest
 // ones from the donation tracker (the Apps Script web app, ?view=json).
 // Paste the web app link between the quotes. Leave it empty to keep the numbers above.
-var DATA_URL = '';
+var DATA_URL = 'https://script.google.com/macros/s/AKfycbzsyzpPG0R3_FrQkxji5XgpF5kXxpHaXICQ5fmhXZSe-BITGoWDmIXy1tBHlYQE9g2q4A/exec?view=json';
 
 function nis(n) { return '\u20aa' + Math.round(n).toLocaleString('en-US'); }
 function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
