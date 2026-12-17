@@ -60,6 +60,14 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tiers div{background:#fff;border-radius:12px;padding:16px 6px;text-align:center;font-size:13px}
 .cream{background:#f5e9d3}
+.place{display:inline-flex;align-items:baseline;gap:12px;background:rgba(232,184,102,.95);color:#0d3466;border-radius:999px;padding:6px 18px;margin-bottom:14px;font-weight:700;font-size:clamp(16px,2vw,20px);letter-spacing:.02em}
+.place .he{font-size:.95em}
+.mitzpe{position:relative;min-height:clamp(520px,48vw,600px);display:flex;align-items:flex-start;overflow:hidden}
+.mitzpe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.mitzpe .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,58,.82) 0%,rgba(8,28,58,.55) 40%,rgba(8,28,58,0) 75%)}
+.mitzpe .tx{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.mitzpe h2{font-size:clamp(34px,5vw,54px);color:#fff}
+.mitzpe p{max-width:580px;color:#fff;font-size:18px;text-shadow:0 1px 8px rgba(8,28,58,.5)}
 .band{background:#fbf6ec;border-top:1px solid #efe4cc;border-bottom:1px solid #efe4cc}
 .big{gap:20px}
 .big .tile{border:2px solid #e8b866;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(13,52,102,.12);transition:transform .15s,box-shadow .15s}
@@ -85,7 +93,7 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 <div class="top">
   <a class="logo" href="#top"><span><span style="font-weight:300">Kol</span> <b>Yehuda</b></span><span class="he" style="font-size:18px;color:#e8b866">קול יהודה</span></a>
   <div class="nav">
-    <a href="#etz-chaim">Etz Chaim</a><a href="#story">Our story</a><a href="#dedicate">Dedications</a><a href="#about">About the shul</a>
+    <a href="#etz-chaim">Etz Chaim</a><a href="#mitzpe">Mitzpe Yericho</a><a href="#story">Our story</a><a href="#dedicate">Dedications</a><a href="#about">About the shul</a>
     <a class="btn" href="#give">Donate</a>
   </div>
 </div>
@@ -94,7 +102,8 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
   <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows">
   <div class="sh"></div>
   <div class="tx">
-    <div style="font-size:14px;font-weight:600;color:#f3dfb6;margin-bottom:10px">Building campaign · Mitzpe Yericho</div>
+    <div class="place"><span>Mitzpe Yericho</span><span class="he" dir="rtl">מצפה יריחו</span></div>
+    <div style="font-size:14px;font-weight:600;color:#f3dfb6;margin-bottom:10px">The Carlebach shul of Mitzpe Yericho · Building campaign</div>
     <h1>Bring our tefillot into the light</h1>
     <p>After 20 years in a windowless bomb shelter, we are building a sanctuary right above it, filled with light, song and room for every soul.</p>
   </div>
@@ -139,6 +148,17 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
       <div><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">עלים</span><br><b style="color:#0d3466;font-size:15px">Leaves</b><div class="lora" style="font-size:22px;margin-top:6px">5,000 NIS</div>about $1,600</div>
     </div>
     </div>
+  </div>
+</div>
+
+
+<div class="mitzpe" id="mitzpe">
+  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley">
+  <div class="sh"></div>
+  <div class="tx">
+    <div class="he" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
+    <h2>Our home: Mitzpe Yericho</h2>
+    <p>On the edge of the Judean Desert, looking out over the Jordan Valley. For more than 20 years Kol Yehuda has been the Carlebach shul of this community, and the new building will rise right here.</p>
   </div>
 </div>
 
