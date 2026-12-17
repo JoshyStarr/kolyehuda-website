@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your ambassador page · Kol Yehuda</title>
+<meta name="description" content="Kol Yehuda ambassadors: make your own personal page for the building campaign in two minutes.">
+<meta property="og:title" content="Kol Yehuda ambassadors: make your personal page">
+<meta property="og:description" content="Fill in your name, your Peach link and your story, and get your own page to share.">
+<meta property="og:image" content="../images/hero.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Montserrat,Heebo,sans-serif;color:#3d4148;background:#fbf6ec}
+a{color:#0d3466}
+h1,h2{font-family:Lora,Heebo,serif;font-weight:600;color:#0d3466;line-height:1.15;margin:0}
+.he{font-family:Heebo,sans-serif}
+.top{background:#0d3466;padding:14px max(5vw,16px)}
+.logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Lora,serif;font-weight:600;font-size:24px}
+.logo .he{color:#e8b866;font-size:20px;font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding:36px max(5vw,16px) 56px}
+.intro h1{font-size:clamp(28px,5vw,40px)}
+.intro .he{font-size:19px;color:#0d3466;font-weight:500;margin-top:6px}
+.intro p{font-size:16px;line-height:1.6;margin:14px 0 0}
+.card{background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(13,52,102,.14);padding:clamp(20px,4vw,34px);margin-top:24px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:#e8b866;color:#0d3466;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+label{display:block;font-weight:600;color:#0d3466;font-size:16px}
+label .he{font-weight:500;color:#6b7079;font-size:15px;margin-inline-start:6px}
+.hint{font-size:14px;color:#6b7079;line-height:1.5;margin:4px 0 10px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfb8;border-radius:10px;background:#fff;color:#22262c}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#0d3466;box-shadow:0 0 0 3px rgba(232,184,102,.5)}
+.field{margin-top:26px}
+.field:first-child{margin-top:0}
+.found{margin-top:10px;background:#eef6ee;border:1px solid #bcd9bc;border-radius:10px;padding:10px 14px;font-size:14px;color:#24552a}
+.warn{margin-top:10px;background:#fdf3e1;border:1px solid #ecd3a3;border-radius:10px;padding:10px 14px;font-size:14px;color:#6b4b12}
+.count{text-align:end;font-size:12px;color:#8a8f98;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:#0d3466;color:#fff;width:100%;margin-top:28px}
+.btn.main:hover{background:#163f78}
+.btn.gold{background:#e8b866;color:#0d3466}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.ghost{border:2px solid #0d3466;color:#0d3466;background:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
+.err{color:#a3261b;font-size:14px;margin-top:6px}
+.done h2{font-size:28px}
+.linkbox{margin-top:14px;background:#fbf6ec;border:1px dashed #d9b46b;border-radius:10px;padding:12px 14px;font-size:13px;word-break:break-all;color:#0d3466;max-height:96px;overflow:auto}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:16px}
+.tips{margin-top:18px;font-size:14px;line-height:1.6}
+.tips li{margin-bottom:6px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../">Kol Yehuda <span class="he">קול יהודה</span></a></header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Make your ambassador page</h1>
+    <div class="he" dir="rtl">יצירת עמוד שגריר אישי</div>
+    <p>Thank you for being an ambassador for our new shul! Fill in the three details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</p>
+    <p class="he" dir="rtl" style="font-size:15px">תודה שאתם שגרירים של בית הכנסת! מלאו שלושה פרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה. אפשר לכתוב בעברית או באנגלית.</p>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <div class="field">
+      <div class="step"><span class="num">1</span><div style="flex:1">
+        <label for="link">Your Peach ambassador link <span class="he">הקישור שלכם בפיץ'</span></label>
+        <div class="hint">Open your ambassador page on Peach, copy its address and paste it here. Do not have one yet? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank" rel="noopener">Sign up on Peach first</a>, then come back.</div>
+        <input id="link" type="url" inputmode="url" placeholder="https://www.peach-in.com/..." autocomplete="off">
+        <div class="err" id="linkErr" hidden></div>
+        <div class="found" id="found" hidden></div>
+        <div class="warn" id="pick" hidden>
+          We could not match this link to a Peach page yet, so your progress bar will not show. If you see your name below, choose it:
+          <select id="group" style="margin-top:8px"><option value="">My name is not in the list</option></select>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="field">
+      <div class="step"><span class="num">2</span><div style="flex:1">
+        <label for="name">Your name, as you want it shown <span class="he">השם שיופיע</span></label>
+        <div class="hint">For example "The Cohen Family" or "משפחת כהן".</div>
+        <input id="name" maxlength="60" dir="auto" autocomplete="name">
+        <div class="err" id="nameErr" hidden></div>
+      </div></div>
+    </div>
+
+    <div class="field">
+      <div class="step"><span class="num">3</span><div style="flex:1">
+        <label for="story">Your story <span class="he">הסיפור שלכם</span></label>
+        <div class="hint">A few sentences in your own words: why Kol Yehuda matters to you, what the shul has meant to your family, and why you are asking your friends to help. Short and personal works best.</div>
+        <textarea id="story" maxlength="1200" dir="auto" placeholder="We have davened at Kol Yehuda for ... years. ..."></textarea>
+        <div class="count"><span id="cnt">0</span> / 1200</div>
+      </div></div>
+    </div>
+
+    <button class="btn main" type="submit">Create my page · צור את העמוד שלי</button>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <h2>Your page is ready!</h2>
+    <p class="he" dir="rtl" style="margin:6px 0 0;color:#0d3466">העמוד שלכם מוכן!</p>
+    <p style="font-size:15px;line-height:1.6;margin-top:12px">This is your personal link. Everything is saved inside the link itself, so keep it: copy it somewhere safe and send it to your family and friends.</p>
+    <div class="linkbox" id="out"></div>
+    <div class="acts">
+      <a class="btn gold" id="open" target="_blank" rel="noopener">Open my page</a>
+      <button class="btn ghost" id="copy" type="button">Copy link</button>
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+    </div>
+    <ul class="tips">
+      <li>Want to change something? <a href="#" id="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</li>
+      <li>Send the link personally, with a line or two of your own. Personal messages bring in far more than group posts.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
+var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
+var groups = null, matched = null;
+var $ = function (id) { return document.getElementById(id); };
+
+function bytesToB64url(bytes) {
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function encode(obj) {
+  var raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (window.CompressionStream) {
+    try {
+      var stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      var z = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (z.length < raw.length) return 'z' + bytesToB64url(z);
+    } catch (e) {}
+  }
+  return 'p' + bytesToB64url(raw);
+}
+function fmt(n) { return '₪' + Math.round(Number(n) || 0).toLocaleString('en-US'); }
+function validUrl(u) {
+  try { var x = new URL(u.trim()); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; }
+}
+
+var groupsReady = fetch(PEACH_STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(PEACH_BODY) })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    groups = d.campaignGroups || {};
+    var keys = Object.keys(groups).sort(function (a, b) { return String(groups[a].groupName).localeCompare(String(groups[b].groupName)); });
+    keys.forEach(function (k) {
+      var o = document.createElement('option');
+      o.value = k;
+      o.textContent = (groups[k].groupName || ((groups[k].firstName || '') + ' ' + (groups[k].lastName || ''))).trim();
+      $('group').appendChild(o);
+    });
+  })
+  .catch(function () { groups = null; });
+
+function matchLink(link) {
+  if (!groups || !link) return null;
+  for (var k in groups) {
+    if (link.indexOf(k) !== -1 || (groups[k].linkId && link.indexOf(groups[k].linkId) !== -1)) return k;
+  }
+  return null;
+}
+function showMatch(k) {
+  matched = k;
+  var g = k && groups[k];
+  if (g) {
+    var goal = Number(g.groupGoal) || 0;
+    $('found').textContent = '✓ Found your Peach page: ' + (g.groupName || '').trim() + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.';
+    $('found').hidden = false;
+    if (!$('name').value.trim() && g.groupName) $('name').value = g.groupName.trim();
+  } else {
+    $('found').hidden = true;
+  }
+}
+async function checkLink() {
+  var v = $('link').value.trim();
+  $('linkErr').hidden = true;
+  if (!v) { $('found').hidden = true; $('pick').hidden = true; matched = null; return; }
+  if (!validUrl(v)) { $('linkErr').textContent = 'This does not look like a web link. It should start with https://'; $('linkErr').hidden = false; return; }
+  await groupsReady;
+  if (!groups) { $('pick').hidden = true; return; }
+  var k = matchLink(v);
+  if (k) { $('pick').hidden = true; $('group').value = ''; showMatch(k); }
+  else { $('pick').hidden = false; showMatch($('group').value || null); }
+}
+$('link').addEventListener('change', checkLink);
+$('link').addEventListener('paste', function () { setTimeout(checkLink, 0); });
+$('group').addEventListener('change', function () { showMatch(this.value || null); });
+$('story').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
+
+$('form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  await checkLink();
+  var link = $('link').value.trim(), name = $('name').value.trim(), story = $('story').value.trim(), ok = true;
+  if (!validUrl(link)) { $('linkErr').textContent = 'Please paste your Peach ambassador link.'; $('linkErr').hidden = false; ok = false; }
+  if (!name) { $('nameErr').textContent = 'Please write the name you want on the page.'; $('nameErr').hidden = false; ok = false; } else $('nameErr').hidden = true;
+  if (!ok) { (link && validUrl(link) ? $('name') : $('link')).focus(); return; }
+  var data = { n: name, l: link, s: story };
+  if (matched) data.g = matched;
+  var url = new URL('../a/', location.href).href + '#' + await encode(data);
+  $('out').textContent = url;
+  $('open').href = url;
+  var msg = 'We are helping build Kol Yehuda, our shul in Mitzpe Yericho. Here is our page, we would love your support: ' + url;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  $('form').hidden = true;
+  $('done').hidden = false;
+  window.scrollTo(0, 0);
+});
+$('copy').addEventListener('click', function () {
+  var t = $('out').textContent, b = this;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+    b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000);
+  }).catch(function () {
+    var r = document.createRange(); r.selectNodeContents($('out'));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+});
+$('edit').addEventListener('click', function (e) { e.preventDefault(); $('done').hidden = true; $('form').hidden = false; });
+</script>
+</body>
+</html>
