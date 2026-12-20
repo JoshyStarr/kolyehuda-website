@@ -81,7 +81,7 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
       </div>
       <div class="side">
         <div class="prog" id="prog" hidden>
-          <div class="lbl">Raised through this page</div>
+          <div class="lbl">Raised so far</div>
           <div class="raised" id="raised">₪0</div>
           <div class="of" id="of"></div>
           <div class="bar" id="barWrap"><i id="bar"></i></div>
@@ -156,12 +156,18 @@ function getStats() {
   if (!statsPromise) statsPromise = fetch(PEACH_STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(PEACH_BODY) }).then(function (r) { return r.json(); });
   return statsPromise;
 }
+// Saved pages and extra totals (US site gifts, transfers and pledges) from the donation tracker.
+var pagesPromise = null;
+function getPages() {
+  if (!pagesPromise) pagesPromise = window.KY_PAGES_URL
+    ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).catch(function () { return {}; })
+    : Promise.resolve({});
+  return pagesPromise;
+}
 async function savedPage(linkId) {
   try {
     if (window.KY_PREVIEW) return JSON.parse(sessionStorage.getItem('ky-page-' + linkId) || 'null');
-    if (!window.KY_PAGES_URL) return null;
-    var r = await fetch(window.KY_PAGES_URL + '?view=pages');
-    return ((await r.json()).pages || {})[linkId] || null;
+    return ((await getPages()).pages || {})[linkId] || null;
   } catch (e) { return null; }
 }
 async function fromPeach(linkId) {
@@ -180,7 +186,9 @@ async function showProgress(d) {
     var stats = await getStats();
     var g = findGroup(stats.campaignGroups, d);
     if (!g) return;
-    var raised = Number(g.donationSum) || 0, goal = Number(g.groupGoal) || 0, count = Number(g.donationCount) || 0;
+    var extra = ((await getPages()).extras || {})[g.linkId] || {};
+    var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number(g.groupGoal) || 0;
+    var count = (Number(g.donationCount) || 0) + (Number(extra.count) || 0);
     document.getElementById('raised').textContent = fmt(raised);
     if (goal > 0) {
       document.getElementById('of').textContent = 'of our goal of ' + fmt(goal);
