@@ -372,9 +372,10 @@ load(); setInterval(load, 5 * 60 * 1000);
 function showAmbassadors(groups) {
   var list = Object.keys(groups || {}).map(function (k) { return groups[k]; }).filter(function (g) { return g.linkId; });
   if (!list.length) return;
-  list.sort(function (a, b) { return (Number(b.donationSum) || 0) - (Number(a.donationSum) || 0); });
+  function tot(g) { return (Number(g.donationSum) || 0) + (Number((ambExtras[g.linkId] || {}).nis) || 0); }
+  list.sort(function (a, b) { return tot(b) - tot(a); });
   $('ambGrid').innerHTML = list.map(function (g) {
-    var raised = Number(g.donationSum) || 0, goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
+    var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
     var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '';
     return '<a class="tile amb" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div class="nm" dir="auto">' + esc(name) + '</div>' +
@@ -382,11 +383,11 @@ function showAmbassadors(groups) {
       '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="visit">Visit their page</span></a>';
   }).join('');
 }
-var ambPages = {};
+var ambPages = {}, ambExtras = {};
 function previewPage(id) { try { return window.KY_PREVIEW ? JSON.parse(sessionStorage.getItem('ky-page-' + id) || 'null') : null; } catch (e) { return null; } }
 Promise.all([
   fetch('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }).then(function (r) { return r.json(); }),
-  window.KY_PAGES_URL ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).then(function (x) { ambPages = x.pages || {}; }).catch(function () {}) : null
+  window.KY_PAGES_URL ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).then(function (x) { ambPages = x.pages || {}; ambExtras = x.extras || {}; }).catch(function () {}) : null
 ]).then(function (res) { showAmbassadors(res[0].campaignGroups); })
   .catch(function () { /* keep the list already on the page */ });
 </script>
