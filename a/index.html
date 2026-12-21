@@ -53,6 +53,13 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .err{max-width:640px;margin:60px auto;background:#fff;border-radius:18px;padding:32px;text-align:center;box-shadow:0 18px 50px rgba(13,52,102,.12)}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 .fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;border-radius:14px;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
+.ded{margin-top:36px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.dt{background:#fff;border:2px solid #e8b866;border-radius:14px;padding:16px}
+.dt.sp{border-color:#e6dcc6;background:#f7f7f5}
+.dt .tag{font-size:12px;font-weight:700;color:#0d3466}.dt.sp .tag{color:#8a5a12}
+.dt .dn{font-weight:600;color:#0d3466;font-size:16px;margin-top:6px}
+.dt .da{font-family:Lora,serif;font-weight:600;font-size:24px;color:#0d3466;margin-top:2px}.dt.sp .da{color:#7d828b}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -92,6 +99,19 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
         <a class="btn us" target="_blank" rel="noopener" href="https://theheartofisrael.donorsupport.co/page/Carlebach">Give from the US (tax-deductible)</a>
         <a class="btn ghost" href="../">See the building plans</a>
       </div>
+    </div>
+
+    <div class="ded">
+      <h2 style="font-size:28px;margin-bottom:8px">Dedication opportunities</h2>
+      <p style="font-size:16px;line-height:1.6;margin:0 0 18px;max-width:640px">Name a part of the new building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</p>
+      <div class="dgrid" id="dedGrid">
+        <div class="dt"><div class="tag">Available</div><div class="dn">Shul name</div><div class="da">$180,000</div></div>
+        <div class="dt"><div class="tag">Available</div><div class="dn">Women's section</div><div class="da">$30,000</div></div>
+        <div class="dt sp"><div class="tag">Sponsored, thank you</div><div class="dn">Library</div><div class="da">$15,000</div></div>
+        <div class="dt"><div class="tag">Available</div><div class="dn">Accessibility ramp</div><div class="da">$10,000</div></div>
+        <div class="dt sp"><div class="tag">Sponsored, thank you</div><div class="dn">Washing station for Kohanim</div><div class="da">$10,000</div></div>
+      </div>
+      <p style="font-size:15px;margin:14px 0 0"><a href="../#dedicate">More about dedications</a></p>
     </div>
 
     <div class="about">
@@ -202,6 +222,20 @@ async function showProgress(d) {
   } catch (e) { /* progress is optional */ }
 }
 
+function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// Dedication list, live from the tracker's Dedications tab (the list above stays if this fails).
+function showDedications() {
+  if (!window.KY_PAGES_URL) return;
+  fetch(window.KY_PAGES_URL + '?view=json').then(function (r) { return r.json(); }).then(function (d) {
+    var list = d.dedications || [];
+    if (!list.length) return;
+    document.getElementById('dedGrid').innerHTML = list.map(function (x) {
+      return '<div class="dt' + (x.sponsored ? ' sp' : '') + '"><div class="tag">' + (x.sponsored ? 'Sponsored, thank you' : 'Available') +
+        '</div><div class="dn">' + esc(x.name) + '</div><div class="da">' + esc(x.amount) + '</div></div>';
+    }).join('');
+  }).catch(function () {});
+}
+
 (async function () {
   var h = location.hash.slice(1), d;
   if (/^VQZS[A-Za-z0-9]{8}$/.test(h)) {
@@ -230,6 +264,7 @@ async function showProgress(d) {
   document.getElementById('donate').href = link;
   document.getElementById('page').hidden = false;
   showProgress(d);
+  showDedications();
 })();
 </script>
 </body>
