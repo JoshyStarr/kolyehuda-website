@@ -1,3 +1,5 @@
+// When you change this file, also change the ?v= number where the pages load it
+// (index.html, join/index.html, a/index.html): the web host caches it for a week.
 // Settings shared by the website pages (index.html, join/, a/).
 //
 // KY_PAGES_URL: the donation tracker's Apps Script web app link (ends in /exec).
