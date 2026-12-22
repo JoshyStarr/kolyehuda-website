@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make your ambassador page · Kol Yehuda</title>
+<title data-he-text="יצירת עמוד שגריר · קול יהודה">Make your ambassador page · Kol Yehuda</title>
 <meta name="description" content="Kol Yehuda ambassadors: make your own personal page for the building campaign in two minutes.">
 <meta property="og:title" content="Kol Yehuda ambassadors: make your personal page">
 <meta property="og:description" content="Fill in your name, your Peach link and your story, and get your own page to share.">
 <meta property="og:image" content="../images/hero.jpg">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font-family:Montserrat,Heebo,sans-serif;color:#3d4148;background:#fbf6ec}
 a{color:#0d3466}
 h1,h2{font-family:Lora,Heebo,serif;font-weight:600;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Heebo,sans-serif}
-.top{background:#0d3466;padding:14px max(5vw,16px)}
+.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Lora,serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px;font-weight:700}
 .wrap{max-width:720px;margin:0 auto;padding:36px max(5vw,16px) 56px}
@@ -56,34 +56,43 @@ label.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 20px
 .vh:focus-visible + *, label.pick:focus-within{outline:3px solid #e8b866}
 button[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none !important}
+/* Language switch: see lang.js */
+html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
+.lang button{font:600 14px/1 Montserrat,Heebo,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d3466}
+.lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
+@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+html[lang=he] body{font-family:Heebo,sans-serif}
+html[lang=he] :is(h1,h2,h3,.lora,.amt,.raised){font-family:'Frank Ruhl Libre',Lora,serif;font-weight:700}
+html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 </style>
+<script src="../lang.js?v=2026122201"></script>
 </head>
 <body>
-<header class="top"><a class="logo" href="../">Kol Yehuda <span class="he">קול יהודה</span></a></header>
+<header class="top"><a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he">קול יהודה</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></header>
 
 <div class="wrap">
   <div class="intro">
-    <h1>Make your ambassador page</h1>
-    <div class="he" dir="rtl">יצירת עמוד שגריר אישי</div>
-    <p>Thank you for being an ambassador for our new shul! Fill in the details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</p>
-    <p class="he" dir="rtl" style="font-size:15px">תודה שאתם שגרירים של בית הכנסת! מלאו כמה פרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה. אפשר לכתוב בעברית או באנגלית.</p>
+    <h1><span class="l-en">Make your ambassador page</span><span class="l-he">יצירת עמוד שגריר אישי</span></h1>
+    <p><span class="l-en">Thank you for being an ambassador for our new shul! Fill in the details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</span><span class="l-he">תודה שאתם שגרירים של בית הכנסת החדש! מלאו את הפרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה שסופר כל תרומה ליעד שלכם. זה לוקח בערך שתי דקות. אפשר לכתוב בעברית או באנגלית.</span></p>
   </div>
 
   <form class="card" id="form" novalidate>
     <div class="field">
       <div class="step"><span class="num">1</span><div style="flex:1">
-        <label for="link">Your Peach ambassador link <span class="he">הקישור שלכם בפיץ'</span></label>
-        <div class="hint">Copy the sharing link of your Peach ambassador page (it looks like pe4ch.com/ref/...) and paste it here. Do not have one yet? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank" rel="noopener">Sign up on Peach first</a>, then come back.</div>
-        <input id="link" type="url" inputmode="url" placeholder="https://pe4ch.com/ref/..." autocomplete="off">
+        <label for="link"><span class="l-en">Your Peach ambassador link</span><span class="l-he">קישור השגריר שלכם ב־Peach</span></label>
+        <div class="hint"><span class="l-en">Copy the sharing link of your Peach ambassador page (it looks like pe4ch.com/ref/...) and paste it here. Do not have one yet? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" target="_blank" rel="noopener">Sign up on Peach first</a>, then come back.</span><span class="l-he">העתיקו את קישור השיתוף מעמוד השגריר שלכם ב־Peach (הוא נראה כך: <bdi dir="ltr">pe4ch.com/ref/...</bdi>) והדביקו אותו כאן. עדיין אין לכם? <a href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank" rel="noopener">הירשמו קודם ב־Peach</a> וחזרו לכאן.</span></div>
+        <input id="link" type="url" inputmode="url" placeholder="https://pe4ch.com/ref/..." autocomplete="off" dir="ltr">
         <div class="err" id="linkErr" hidden></div>
         <div class="found" id="found" hidden></div>
         <div class="warn" id="pick" hidden>
-          We could not match this link to a Peach page yet, so your progress bar will not show. If you see your name below, choose it:
-          <select id="group" style="margin-top:8px"><option value="">My name is not in the list</option></select>
+          <span class="l-en">We could not match this link to a Peach page yet, so your progress bar will not show. If you see your name below, choose it:</span><span class="l-he">לא הצלחנו להתאים את הקישור לעמוד ב־Peach, ולכן מד ההתקדמות לא יופיע. אם השם שלכם מופיע כאן, בחרו אותו:</span>
+          <select id="group" style="margin-top:8px"><option value="" data-he-text="השם שלי לא ברשימה">My name is not in the list</option></select>
         </div>
         <div id="phoneBox" hidden style="margin-top:16px">
-          <label for="phone">The phone number you signed up to Peach with <span class="he">הטלפון שנרשמתם איתו</span></label>
-          <div class="hint">Only used to check that this is really your page. It is never shown on the page.</div>
+          <label for="phone"><span class="l-en">The phone number you signed up to Peach with</span><span class="l-he">מספר הטלפון שאיתו נרשמתם ל־Peach</span></label>
+          <div class="hint"><span class="l-en">Only used to check that this is really your page. It is never shown on the page.</span><span class="l-he">משמש רק כדי לוודא שזה באמת העמוד שלכם. המספר לא יופיע בעמוד.</span></div>
           <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr">
           <div class="err" id="phoneErr" hidden></div>
         </div>
@@ -92,8 +101,8 @@ button[disabled]{opacity:.6;cursor:wait}
 
     <div class="field">
       <div class="step"><span class="num">2</span><div style="flex:1">
-        <label for="name">Your name, as you want it shown <span class="he">השם שיופיע</span></label>
-        <div class="hint">For example "The Cohen Family" or "משפחת כהן".</div>
+        <label for="name"><span class="l-en">Your name, as you want it shown</span><span class="l-he">השם שלכם, כפי שיופיע בעמוד</span></label>
+        <div class="hint"><span class="l-en">For example "The Cohen Family" or "משפחת כהן".</span><span class="l-he">לדוגמה: "משפחת כהן".</span></div>
         <input id="name" maxlength="60" dir="auto" autocomplete="name">
         <div class="err" id="nameErr" hidden></div>
       </div></div>
@@ -101,44 +110,43 @@ button[disabled]{opacity:.6;cursor:wait}
 
     <div class="field">
       <div class="step"><span class="num">3</span><div style="flex:1">
-        <label for="story">Your story <span class="he">הסיפור שלכם</span></label>
-        <div class="hint">A few sentences in your own words: why Kol Yehuda matters to you, what the shul has meant to your family, and why you are asking your friends to help. Short and personal works best.</div>
-        <textarea id="story" maxlength="1200" dir="auto" placeholder="We have davened at Kol Yehuda for ... years. ..."></textarea>
-        <div class="count"><span id="cnt">0</span> / 1200</div>
+        <label for="story"><span class="l-en">Your story</span><span class="l-he">הסיפור שלכם</span></label>
+        <div class="hint"><span class="l-en">A few sentences in your own words: why Kol Yehuda matters to you, what the shul has meant to your family, and why you are asking your friends to help. Short and personal works best.</span><span class="l-he">כמה משפטים במילים שלכם: למה קול יהודה חשוב לכם, מה בית הכנסת נתן למשפחה שלכם, ולמה אתם מבקשים מהחברים לעזור. קצר ואישי עובד הכי טוב.</span></div>
+        <textarea id="story" maxlength="1200" dir="auto" placeholder="We have davened at Kol Yehuda for ... years. ..." data-he-placeholder="אנחנו מתפללים בקול יהודה כבר ... שנים. ..."></textarea>
+        <div class="count"><bdi dir="ltr"><span id="cnt">0</span> / 1200</bdi></div>
       </div></div>
     </div>
 
     <div class="field" id="photoField" hidden>
       <div class="step"><span class="num">4</span><div style="flex:1">
-        <label for="photo">A family picture, if you like <span class="he">תמונה משפחתית (לא חובה)</span></label>
-        <div class="hint">Optional. A warm, clear photo of your family works best. It will appear at the top of your page.</div>
-        <label class="pick" for="photo"><span id="pickTxt">Choose a picture</span></label>
+        <label for="photo"><span class="l-en">A family picture, if you like</span><span class="l-he">תמונה משפחתית (לא חובה)</span></label>
+        <div class="hint"><span class="l-en">Optional. A warm, clear photo of your family works best. It will appear at the top of your page.</span><span class="l-he">תמונה חמה וברורה של המשפחה עובדת הכי טוב. היא תופיע בראש העמוד שלכם.</span></div>
+        <label class="pick" for="photo"><span id="pickTxt"><span class="l-en">Choose a picture</span><span class="l-he">בחירת תמונה</span></span></label>
         <input id="photo" type="file" accept="image/*" class="vh">
         <div id="photoPrev" hidden style="margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-          <img id="photoImg" alt="Your family picture" style="width:160px;height:120px;object-fit:cover;border-radius:10px">
-          <button type="button" class="btn ghost" id="photoDel" style="min-height:40px;font-size:14px;padding:0 16px">Remove picture</button>
+          <img id="photoImg" alt="Your family picture" data-he-alt="התמונה המשפחתית שלכם" style="width:160px;height:120px;object-fit:cover;border-radius:10px">
+          <button type="button" class="btn ghost" id="photoDel" style="min-height:40px;font-size:14px;padding:0 16px"><span class="l-en">Remove picture</span><span class="l-he">הסרת התמונה</span></button>
         </div>
         <div class="err" id="photoErr" hidden></div>
       </div></div>
     </div>
 
     <div class="err" id="saveErr" hidden style="margin-top:18px"></div>
-    <button class="btn main" type="submit" id="submit">Create my page · צור את העמוד שלי</button>
+    <button class="btn main" type="submit" id="submit"><span class="l-en">Create my page</span><span class="l-he">יצירת העמוד שלי</span></button>
   </form>
 
   <div class="card done" id="done" hidden>
-    <h2>Your page is ready!</h2>
-    <p class="he" dir="rtl" style="margin:6px 0 0;color:#0d3466">העמוד שלכם מוכן!</p>
-    <p style="font-size:15px;line-height:1.6;margin-top:12px" id="doneTxt">This is your personal link. Everything is saved inside the link itself, so keep it: copy it somewhere safe and send it to your family and friends.</p>
-    <div class="linkbox" id="out"></div>
+    <h2><span class="l-en">Your page is ready!</span><span class="l-he">העמוד שלכם מוכן!</span></h2>
+    <p style="font-size:15px;line-height:1.6;margin-top:12px" id="doneTxt"><span class="l-en">This is your personal link. Everything is saved inside the link itself, so keep it: copy it somewhere safe and send it to your family and friends.</span><span class="l-he">זה הקישור האישי שלכם. הכול שמור בתוך הקישור עצמו, ולכן שמרו אותו: העתיקו אותו למקום בטוח ושלחו למשפחה ולחברים.</span></p>
+    <div class="linkbox" id="out" dir="ltr"></div>
     <div class="acts">
-      <a class="btn gold" id="open" target="_blank" rel="noopener">Open my page</a>
-      <button class="btn ghost" id="copy" type="button">Copy link</button>
-      <a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <a class="btn gold" id="open" target="_blank" rel="noopener"><span class="l-en">Open my page</span><span class="l-he">לעמוד שלי</span></a>
+      <button class="btn ghost" id="copy" type="button"><span class="l-en">Copy link</span><span class="l-he">העתקת הקישור</span></button>
+      <a class="btn wa" id="wa" target="_blank" rel="noopener"><span class="l-en">Share on WhatsApp</span><span class="l-he">שיתוף בוואטסאפ</span></a>
     </div>
     <ul class="tips">
-      <li id="editTip">Want to change something? <a href="#" id="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</li>
-      <li>Send the link personally, with a line or two of your own. Personal messages bring in far more than group posts.</li>
+      <li id="editTip"><span class="l-en">Want to change something? <a href="#" class="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</span><span class="l-he">רוצים לשנות משהו? <a href="#" class="edit">ערכו את הפרטים</a> וצרו קישור חדש. הקישור הישן ימשיך לעבוד כמו שהיה.</span></li>
+      <li><span class="l-en">Send the link personally, with a line or two of your own. Personal messages bring in far more than group posts.</span><span class="l-he">שלחו את הקישור באופן אישי, עם שורה או שתיים משלכם. הודעות אישיות מביאות הרבה יותר מהודעות בקבוצות.</span></li>
     </ul>
   </div>
 </div>
@@ -151,6 +159,8 @@ var groups = null, matched = null, photoData = '', removePhoto = false;
 var SAVE_MODE = !!(window.KY_PAGES_URL || window.KY_PREVIEW);
 if (SAVE_MODE) { document.getElementById('phoneBox').hidden = false; document.getElementById('photoField').hidden = false; }
 var $ = function (id) { return document.getElementById(id); };
+var bi = KYLang.bi; // both languages, the CSS shows one (see lang.js)
+function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 function bytesToB64url(bytes) {
   var bin = '';
@@ -199,7 +209,10 @@ function showMatch(k) {
   var g = k && groups[k];
   if (g) {
     var goal = Number(g.groupGoal) || 0;
-    $('found').textContent = '✓ Found your Peach page: ' + (g.groupName || '').trim() + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.';
+    var who = '<bdi>' + esc((g.groupName || '').trim()) + '</bdi>';
+    $('found').innerHTML = bi(
+      '✓ Found your Peach page: ' + who + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.',
+      '✓ מצאנו את העמוד שלכם ב־Peach: ' + who + (goal ? ' · יעד ' + fmt(goal) : '') + ' · גויסו עד כה ' + fmt(g.donationSum) + '. ההתקדמות תופיע בעמוד שלכם בזמן אמת.');
     $('found').hidden = false;
     if (!$('name').value.trim() && g.groupName) $('name').value = g.groupName.trim();
     if (SAVE_MODE) loadExisting('VQZS' + k);
@@ -220,13 +233,13 @@ async function loadExisting(linkId) {
   if (!page) return;
   if (page.name) $('name').value = page.name;
   if (page.story && !$('story').value.trim()) { $('story').value = page.story; $('cnt').textContent = page.story.length; }
-  if (page.photo && !photoData) { $('photoImg').src = page.photo; $('photoPrev').hidden = false; $('pickTxt').textContent = 'Choose a different picture'; }
+  if (page.photo && !photoData) { $('photoImg').src = page.photo; $('photoPrev').hidden = false; $('pickTxt').innerHTML = bi('Choose a different picture', 'בחירת תמונה אחרת'); }
 }
 async function checkLink() {
   var v = $('link').value.trim();
   $('linkErr').hidden = true;
   if (!v) { $('found').hidden = true; $('pick').hidden = true; matched = null; return; }
-  if (!validUrl(v)) { $('linkErr').textContent = 'This does not look like a web link. It should start with https://'; $('linkErr').hidden = false; return; }
+  if (!validUrl(v)) { $('linkErr').innerHTML = bi('This does not look like a web link. It should start with https://', 'זה לא נראה כמו קישור. הוא צריך להתחיל ב־https://'); $('linkErr').hidden = false; return; }
   await groupsReady;
   if (!groups) { $('pick').hidden = true; return; }
   var k = matchLink(v);
@@ -238,15 +251,24 @@ $('link').addEventListener('paste', function () { setTimeout(checkLink, 0); });
 $('group').addEventListener('change', function () { showMatch(this.value || null); });
 $('story').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
 
-function showDone(url, saved) {
+// The personal link follows the language chosen at the top: site/a/#... opens in the visitor's
+// language, site/he/a/#... opens in Hebrew and shows a Hebrew preview in WhatsApp.
+var shareHash = '';
+function showLinks() {
+  var he = KYLang.get() === 'he', url = new URL(he ? '../he/a/' : '../a/', location.href.split(/[?#]/)[0]).href + '#' + shareHash;
   $('out').textContent = url;
   $('open').href = url;
-  var msg = 'We are helping build Kol Yehuda, our shul in Mitzpe Yericho. Here is our page, we would love your support: ' + url;
+  var msg = (he ? 'אנחנו שותפים לבניית קול יהודה, בית הכנסת שלנו במצפה יריחו. הנה העמוד שלנו, נשמח לתמיכה שלכם: '
+    : 'We are helping build Kol Yehuda, our shul in Mitzpe Yericho. Here is our page, we would love your support: ') + url;
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+}
+KYLang.onChange(function () { if (shareHash) showLinks(); });
+function showDone(hash, saved) {
+  shareHash = hash;
+  showLinks();
   if (saved) {
-    $('doneTxt').textContent = 'Your page is saved. This is your personal link: send it to your family and friends. You can come back here any time to change your story or picture, and the link stays the same.';
-    $('editTip').innerHTML = 'Want to change something? <a href="#" id="edit">Edit your details</a> and save again. Your link stays the same.';
-    $('edit').addEventListener('click', backToForm);
+    $('doneTxt').innerHTML = bi('Your page is saved. This is your personal link: send it to your family and friends. You can come back here any time to change your story or picture, and the link stays the same.', 'העמוד שלכם נשמר. זה הקישור האישי שלכם: שלחו אותו למשפחה ולחברים. אפשר לחזור לכאן בכל זמן ולשנות את הסיפור או את התמונה, והקישור יישאר אותו קישור.');
+    $('editTip').innerHTML = bi('Want to change something? <a href="#" class="edit">Edit your details</a> and save again. Your link stays the same.', 'רוצים לשנות משהו? <a href="#" class="edit">ערכו את הפרטים</a> ושמרו שוב. הקישור שלכם לא ישתנה.');
   }
   $('form').hidden = true;
   $('done').hidden = false;
@@ -275,22 +297,22 @@ $('photo').addEventListener('change', async function () {
   if (!f) return;
   try {
     photoData = await shrink(f); removePhoto = false;
-    $('photoImg').src = photoData; $('photoPrev').hidden = false; $('pickTxt').textContent = 'Choose a different picture';
+    $('photoImg').src = photoData; $('photoPrev').hidden = false; $('pickTxt').innerHTML = bi('Choose a different picture', 'בחירת תמונה אחרת');
   } catch (x) {
-    $('photoErr').textContent = 'We could not open this picture. Please try a JPEG or PNG photo.'; $('photoErr').hidden = false;
+    $('photoErr').innerHTML = bi('We could not open this picture. Please try a JPEG or PNG photo.', 'לא הצלחנו לפתוח את התמונה. נסו תמונה מסוג JPEG או PNG.'); $('photoErr').hidden = false;
   }
 });
 $('photoDel').addEventListener('click', function () {
   photoData = ''; removePhoto = true; $('photo').value = '';
-  $('photoPrev').hidden = true; $('pickTxt').textContent = 'Choose a picture';
+  $('photoPrev').hidden = true; $('pickTxt').innerHTML = bi('Choose a picture', 'בחירת תמונה');
 });
 
 var SAVE_ERRORS = {
-  phone: 'This phone number does not match the one on your Peach page. Please use the number you signed up to Peach with.',
-  not_found: 'We could not find this Peach page. Please check your link.',
-  bad_link: 'Please paste your own Peach ambassador link.',
-  name: 'Please write the name you want on the page.',
-  photo_size: 'This picture is too large. Please choose a smaller one.'
+  phone: bi('This phone number does not match the one on your Peach page. Please use the number you signed up to Peach with.', 'מספר הטלפון לא תואם לזה שבעמוד שלכם ב־Peach. השתמשו במספר שאיתו נרשמתם ל־Peach.'),
+  not_found: bi('We could not find this Peach page. Please check your link.', 'לא מצאנו את העמוד הזה ב־Peach. בדקו את הקישור.'),
+  bad_link: bi('Please paste your own Peach ambassador link.', 'נא להדביק את קישור השגריר האישי שלכם ב־Peach.'),
+  name: bi('Please write the name you want on the page.', 'נא לכתוב את השם שיופיע בעמוד.'),
+  photo_size: bi('This picture is too large. Please choose a smaller one.', 'התמונה גדולה מדי. בחרו תמונה קטנה יותר.')
 };
 async function savePage(data) {
   if (window.KY_PREVIEW) { // preview only: keep it in this browser
@@ -306,44 +328,44 @@ $('form').addEventListener('submit', async function (e) {
   await checkLink();
   var link = $('link').value.trim(), name = $('name').value.trim(), story = $('story').value.trim(), ok = true;
   $('saveErr').hidden = true;
-  if (!validUrl(link)) { $('linkErr').textContent = 'Please paste your Peach ambassador link.'; $('linkErr').hidden = false; ok = false; }
-  if (!name) { $('nameErr').textContent = 'Please write the name you want on the page.'; $('nameErr').hidden = false; ok = false; } else $('nameErr').hidden = true;
+  if (!validUrl(link)) { $('linkErr').innerHTML = bi('Please paste your Peach ambassador link.', 'נא להדביק את קישור השגריר שלכם ב־Peach.'); $('linkErr').hidden = false; ok = false; }
+  if (!name) { $('nameErr').innerHTML = bi('Please write the name you want on the page.', 'נא לכתוב את השם שיופיע בעמוד.'); $('nameErr').hidden = false; ok = false; } else $('nameErr').hidden = true;
   if (SAVE_MODE) {
-    if (ok && !matched) { $('linkErr').textContent = 'We could not find this link among our Peach ambassador pages. Please check it, or choose your name from the list.'; $('linkErr').hidden = false; ok = false; }
+    if (ok && !matched) { $('linkErr').innerHTML = bi('We could not find this link among our Peach ambassador pages. Please check it, or choose your name from the list.', 'לא מצאנו את הקישור הזה בין עמודי השגרירים שלנו ב־Peach. בדקו אותו, או בחרו את שמכם מהרשימה.'); $('linkErr').hidden = false; ok = false; }
     var digits = $('phone').value.replace(/\D/g, '');
-    if (digits.length < 9) { $('phoneErr').textContent = 'Please write the phone number you signed up to Peach with.'; $('phoneErr').hidden = false; ok = false; } else $('phoneErr').hidden = true;
+    if (digits.length < 9) { $('phoneErr').innerHTML = bi('Please write the phone number you signed up to Peach with.', 'נא לכתוב את מספר הטלפון שאיתו נרשמתם ל־Peach.'); $('phoneErr').hidden = false; ok = false; } else $('phoneErr').hidden = true;
   }
   if (!ok) { var firstErr = document.querySelector('.err:not([hidden])'); if (firstErr) firstErr.scrollIntoView({ block: 'center' }); return; }
 
   if (SAVE_MODE) {
     var linkId = 'VQZS' + matched, btn = $('submit');
-    btn.disabled = true; btn.textContent = 'Saving...';
+    btn.disabled = true; btn.innerHTML = bi('Saving...', 'שומרים...');
     try {
       var res = await savePage({ linkId: linkId, phone: $('phone').value, name: name, story: story, photo: photoData, keepPhoto: !photoData && !removePhoto });
       if (!res.ok) throw new Error(res.error || 'save');
-      showDone(new URL('../a/', location.href).href + '#' + linkId, true);
+      showDone(linkId, true);
     } catch (x) {
-      $('saveErr').textContent = SAVE_ERRORS[x.message] || 'Something went wrong while saving. Please try again in a minute.';
+      $('saveErr').innerHTML = SAVE_ERRORS[x.message] || bi('Something went wrong while saving. Please try again in a minute.', 'משהו השתבש בשמירה. נסו שוב בעוד דקה.');
       $('saveErr').hidden = false;
     } finally {
-      btn.disabled = false; btn.textContent = 'Create my page · צור את העמוד שלי';
+      btn.disabled = false; btn.innerHTML = bi('Create my page', 'יצירת העמוד שלי');
     }
     return;
   }
   var data = { n: name, l: link, s: story };
   if (matched) data.g = matched;
-  showDone(new URL('../a/', location.href).href + '#' + await encode(data), false);
+  showDone(await encode(data), false);
 });
 $('copy').addEventListener('click', function () {
   var t = $('out').textContent, b = this;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
-    b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000);
+    b.innerHTML = bi('Copied ✓', 'הועתק ✓'); setTimeout(function () { b.innerHTML = bi('Copy link', 'העתקת הקישור'); }, 2000);
   }).catch(function () {
     var r = document.createRange(); r.selectNodeContents($('out'));
     var s = getSelection(); s.removeAllRanges(); s.addRange(r);
   });
 });
-$('edit').addEventListener('click', backToForm);
+$('editTip').addEventListener('click', function (e) { if (e.target.classList.contains('edit')) backToForm(e); });
 </script>
 </body>
 </html>

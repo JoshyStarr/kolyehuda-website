@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help build Kol Yehuda, Mitzpe Yericho</title>
+<title data-he-text="עזרו לבנות את קול יהודה, מצפה יריחו">Help build Kol Yehuda, Mitzpe Yericho</title>
 <meta name="description" content="Help build Kol Yehuda, the Carlebach shul of Mitzpe Yericho: a sanctuary filled with light above the bomb shelter that has been its home for 20 years.">
 <meta property="og:title" content="Help build Kol Yehuda, Mitzpe Yericho">
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
 <meta property="og:image" content="../images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font-family:Montserrat,Heebo,sans-serif;color:#3d4148;background:#fbf6ec}
@@ -17,7 +17,8 @@ a{color:#0d3466}
 img{max-width:100%;display:block}
 h1,h2{font-family:Lora,Heebo,serif;font-weight:600;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Heebo,sans-serif;font-weight:700}
-.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.top .more{margin-inline-start:auto}
 .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Lora,serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px}
 .top a.more{color:#fff;font-size:14px;font-weight:500;text-decoration:none}
@@ -54,64 +55,78 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 .fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;border-radius:14px;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
 [hidden]{display:none !important}
+/* Language switch: see lang.js */
+html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
+.lang button{font:600 14px/1 Montserrat,Heebo,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d3466}
+.lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
+@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+html[lang=he] body{font-family:Heebo,sans-serif}
+html[lang=he] :is(h1,h2,h3,.lora,.amt,.raised){font-family:'Frank Ruhl Libre',Lora,serif;font-weight:700}
+html[lang=he] .lbl{letter-spacing:0;font-size:15px}
+html[lang=he] #name{text-align:right}
+@media (max-width:480px){.top a.more{display:none}.logo{font-size:21px}.logo .he{font-size:18px}}
 </style>
+<script src="../lang.js?v=2026122201"></script>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="../">Kol Yehuda <span class="he">קול יהודה</span></a>
-  <a class="more" href="../">About the building project</a>
+  <a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he">קול יהודה</span></a>
+  <a class="more" href="../"><span class="l-en">About the building project</span><span class="l-he">על פרויקט הבנייה</span></a>
+  <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
 </header>
 
 <main id="page" hidden>
   <section class="hero">
-    <img src="../images/hero.jpg" alt="Drawing of the new Kol Yehuda shul building">
+    <img src="../images/hero.jpg" alt="Drawing of the new Kol Yehuda shul building" data-he-alt="הדמיה של הבניין החדש של בית הכנסת קול יהודה">
     <div class="sh"></div>
     <div class="tx">
-      <span class="place">Mitzpe Yericho · מצפה יריחו</span>
+      <span class="place"><span class="l-en">Mitzpe Yericho · מצפה יריחו</span><span class="l-he">מצפה יריחו</span></span>
       <h1 id="name" dir="auto"></h1>
-      <p>is helping build Kol Yehuda, our Carlebach shul, a sanctuary filled with light above the bomb shelter that has been our home for 20 years.</p>
+      <p><span class="l-en">is helping build Kol Yehuda, our Carlebach shul, a sanctuary filled with light above the bomb shelter that has been our home for 20 years.</span><span class="l-he">שותפים לבניית קול יהודה, בית הכנסת קרליבך שלנו: בית כנסת מלא באור, מעל המקלט שהיה לנו לבית במשך 20 שנה.</span></p>
     </div>
   </section>
   <div class="wrap">
     <div class="card">
       <div>
         <img id="photo" class="fam" alt="" hidden>
-        <div class="lbl" id="storyLbl">Why this matters to us</div>
+        <div class="lbl" id="storyLbl"><span class="l-en">Why this matters to us</span><span class="l-he">למה זה חשוב לנו</span></div>
         <div class="story" id="story" dir="auto"></div>
       </div>
       <div class="side">
         <div class="prog" id="prog" hidden>
-          <div class="lbl">Raised so far</div>
+          <div class="lbl"><span class="l-en">Raised so far</span><span class="l-he">גויסו עד כה</span></div>
           <div class="raised" id="raised">₪0</div>
           <div class="of" id="of"></div>
           <div class="bar" id="barWrap"><i id="bar"></i></div>
           <div class="small" id="count"></div>
         </div>
-        <a class="btn main" id="donate" target="_blank" rel="noopener">Donate through our page</a>
-        <div class="small" style="margin-top:8px;text-align:center">Every gift through this button counts toward our personal goal and the shul's goal.</div>
-        <a class="btn us" target="_blank" rel="noopener" href="https://theheartofisrael.donorsupport.co/page/Carlebach">Give from the US (tax-deductible)</a>
-        <a class="btn ghost" href="../">See the building plans</a>
+        <a class="btn main" id="donate" target="_blank" rel="noopener"><span class="l-en">Donate through our page</span><span class="l-he">לתרומה דרך העמוד שלנו</span></a>
+        <div class="small" style="margin-top:8px;text-align:center"><span class="l-en">Every gift through this button counts toward our personal goal and the shul's goal.</span><span class="l-he">כל תרומה דרך הכפתור הזה נספרת גם ליעד האישי שלנו וגם ליעד של בית הכנסת.</span></div>
+        <a class="btn us" target="_blank" rel="noopener" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Give from the US (tax-deductible)</span><span class="l-he">לתרומה מארצות הברית (מוכרת לצורכי מס)</span></a>
+        <a class="btn ghost" href="../"><span class="l-en">See the building plans</span><span class="l-he">לתוכניות הבנייה</span></a>
       </div>
     </div>
 
     <div class="about">
-      <img src="../images/today.jpg" alt="Davening today in the bomb shelter">
+      <img src="../images/today.jpg" alt="Davening today in the bomb shelter" data-he-alt="התפילה היום, במקלט">
       <div>
-        <h2 style="font-size:28px;margin-bottom:12px">About Kol Yehuda</h2>
-        <p>For 20 years, Kol Yehuda, the Carlebach shul of Mitzpe Yericho, has davened in a windowless bomb shelter. Now we are building a real home for our kehilla, right above it: a sanctuary filled with light, song and tefillah.</p>
-        <p><a href="../">Read more about the project and dedication opportunities</a></p>
+        <h2 style="font-size:28px;margin-bottom:12px"><span class="l-en">About Kol Yehuda</span><span class="l-he">על קול יהודה</span></h2>
+        <p><span class="l-en">For 20 years, Kol Yehuda, the Carlebach shul of Mitzpe Yericho, has davened in a windowless bomb shelter. Now we are building a real home for our kehilla, right above it: a sanctuary filled with light, song and tefillah.</span><span class="l-he">כבר 20 שנה מתפללת קהילת קול יהודה, בית הכנסת קרליבך של מצפה יריחו, במקלט בלי חלונות. עכשיו אנחנו בונים לקהילה בית קבוע, ממש מעליו: בית כנסת מלא באור, בשירה ובתפילה.</span></p>
+        <p><a href="../"><span class="l-en">Read more about the project and dedication opportunities</span><span class="l-he">עוד על הפרויקט ועל אפשרויות ההקדשה</span></a></p>
       </div>
     </div>
   </div>
 </main>
 
 <div class="err" id="err" hidden>
-  <h2 style="margin-bottom:12px">This page link is not complete</h2>
-  <p>The link may have been cut off when it was copied. Please ask the person who sent it to send it again.</p>
-  <p><a class="btn main" href="../">Go to the Kol Yehuda website</a></p>
+  <h2 style="margin-bottom:12px"><span class="l-en">This page link is not complete</span><span class="l-he">הקישור לעמוד הזה אינו שלם</span></h2>
+  <p><span class="l-en">The link may have been cut off when it was copied. Please ask the person who sent it to send it again.</span><span class="l-he">ייתכן שהקישור נחתך בזמן ההעתקה. בקשו ממי ששלח אותו לשלוח שוב.</span></p>
+  <p><a class="btn main" href="../"><span class="l-en">Go to the Kol Yehuda website</span><span class="l-he">לאתר של קול יהודה</span></a></p>
 </div>
 
-<footer>Kol Yehuda · Carlebach shul of Mitzpe Yericho · <a href="../">kolyehuda website</a></footer>
+<footer><span class="l-en">Kol Yehuda · Carlebach shul of Mitzpe Yericho</span><span class="l-he">קול יהודה · בית הכנסת קרליבך במצפה יריחו</span> · <a href="../"><span class="l-en">kolyehuda website</span><span class="l-he">לאתר קול יהודה</span></a></footer>
 
 <script src="../site-config.js?v=2026122101"></script>
 <script>
@@ -138,7 +153,6 @@ function safeUrl(u) {
   try { var x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null; } catch (e) { return null; }
 }
 function fmt(n) { return '₪' + Math.round(n).toLocaleString('en-US'); }
-function isHebrew(s) { return /[\u0590-\u05FF]/.test(s || ''); }
 
 function findGroup(groups, d) {
   if (!groups) return null;
@@ -191,13 +205,14 @@ async function showProgress(d) {
     var count = (Number(g.donationCount) || 0) + (Number(extra.count) || 0);
     document.getElementById('raised').textContent = fmt(raised);
     if (goal > 0) {
-      document.getElementById('of').textContent = 'of our goal of ' + fmt(goal);
+      document.getElementById('of').innerHTML = KYLang.bi('of our goal of ', 'מתוך היעד שלנו: ') + fmt(goal);
       requestAnimationFrame(function () { document.getElementById('bar').style.width = Math.min(100, raised / goal * 100) + '%'; });
     } else {
       document.getElementById('barWrap').hidden = true;
     }
-    document.getElementById('count').textContent = count === 1 ? '1 donation so far' : count + ' donations so far';
-    if (count === 0) document.getElementById('count').textContent = 'Be the first to give!';
+    document.getElementById('count').innerHTML = count === 0 ? KYLang.bi('Be the first to give!', 'היו הראשונים לתרום!')
+      : count === 1 ? KYLang.bi('1 donation so far', 'תרומה אחת עד כה')
+      : KYLang.bi(count + ' donations so far', count + ' תרומות עד כה');
     document.getElementById('prog').hidden = false;
   } catch (e) { /* progress is optional */ }
 }
@@ -213,14 +228,14 @@ async function showProgress(d) {
   if (d && !d.l && d.g) d.l = PEACH_REF + 'VQZS' + d.g;
   var link = d && safeUrl(d.l);
   if (!d || !d.n || !link) { document.getElementById('err').hidden = false; return; }
-  document.title = d.n + ': help build Kol Yehuda, Mitzpe Yericho';
+  KYLang.put(document.querySelector('title'), 'text', d.n + ': help build Kol Yehuda, Mitzpe Yericho', d.n + ': עזרו לבנות את קול יהודה, מצפה יריחו');
   document.getElementById('name').textContent = d.n;
   if (d.s) {
     document.getElementById('story').textContent = d.s;
-    if (isHebrew(d.s)) { var L = document.getElementById('storyLbl'); L.textContent = 'למה זה חשוב לנו'; L.dir = 'rtl'; L.style.letterSpacing = '0'; L.style.fontFamily = 'Heebo,sans-serif'; L.style.fontSize = '15px'; }
   } else {
     document.getElementById('storyLbl').hidden = true;
-    document.getElementById('story').textContent = 'We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.';
+    document.getElementById('story').dir = ''; // follow the page's language
+    document.getElementById('story').innerHTML = KYLang.bi('We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.', 'אנחנו גאים להיות חלק מקהילת קול יהודה, ומבקשים מהחברים ומהמשפחה לעזור לנו לבנות את בית הכנסת החדש. כל תרומה, גדולה או קטנה, מקרבת אותנו אל היעד.');
   }
   if (d.p && /^(https:|data:image\/)/.test(d.p)) {
     var ph = document.getElementById('photo');
