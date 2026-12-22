@@ -51,8 +51,6 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px;align-items:center}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}
 .pair img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;width:100%;margin-bottom:8px}
-.navy{background:#0d3466;color:#eef2f8}.navy h2{color:#fff}
-.feat{border-top:2px solid #e8b866;padding-top:14px;font-size:15px;line-height:1.55}.feat b{display:block;color:#e8b866;font-size:16px;margin-bottom:6px}
 .sp{background:#f7f7f5}.sp .amt{color:#7d828b}
 .tag{font-size:13px;font-weight:700}
 .amt{font-family:Heebo,sans-serif;font-weight:600;font-size:28px;color:#0d3466;margin-top:4px}
@@ -82,8 +80,6 @@ a.tile.amb:hover{border-color:#e8b866;box-shadow:0 10px 26px rgba(13,52,102,.12)
 a.tile.amb .ph{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;border-radius:14px 14px 0 0;max-width:none}
 a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;color:#0d3466;border-bottom:2px solid #e8b866}
 @media (prefers-reduced-motion:reduce){.big .tile{transition:none}.big .tile:hover{transform:none}}
-.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}
-.times div{background:#fff;border-radius:12px;padding:12px}.times b{display:block;color:#0d3466;font-size:15px}
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;font-weight:600;color:#0d3466}
 .ph img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%;margin-bottom:6px}
 .foot{background:#0d3466;color:#dfe6f2;padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
@@ -97,7 +93,7 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 <div class="top">
   <a class="logo" href="#top"><span><span style="font-weight:300">Kol</span> <b>Yehuda</b></span><span class="he" style="font-size:18px;color:#e8b866">קול יהודה</span></a>
   <div class="nav">
-    <a href="#etz-chaim">Etz Chaim</a><a href="#mitzpe">Mitzpe Yericho</a><a href="#story">Our story</a><a href="#dedicate">Dedications</a><a href="#about">About the shul</a>
+    <a href="#etz-chaim">Etz Chaim</a><a href="#story">Our story</a><a href="#dedicate">Dedications</a><a href="#about">About the shul</a><a href="#mitzpe">Mitzpe Yericho</a>
     <a class="btn" href="#give">Donate</a>
   </div>
 </div>
@@ -219,17 +215,6 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 </div>
 
 
-<div class="mitzpe" id="mitzpe">
-  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley">
-  <div class="sh"></div>
-  <div class="tx">
-    <div class="he" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
-    <h2>Our home: Mitzpe Yericho</h2>
-    <p>On the edge of the Judean Desert, looking out over the Jordan Valley. For more than 20 years Kol Yehuda has been the Carlebach shul of this community, and the new building will rise right here.</p>
-  </div>
-</div>
-
-
 <div class="in two" id="story">
   <div>
     <h2>After 20 years underground, a sanctuary filled with light</h2>
@@ -243,7 +228,7 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 </div>
 
 <div class="band">
-<div class="in" id="dedicate">
+<div class="in" id="dedicate" style="padding-bottom:24px">
   <h2>Dedication opportunities</h2>
   <p style="max-width:720px;margin-bottom:24px">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</p>
   <div class="grid big" id="dedGrid">
@@ -281,23 +266,7 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
   </div>
 </div>
 
-</div>
-
-<div class="navy"><div class="in">
-  <h2>Why this design</h2>
-  <p style="color:#dfe6f2;margin-bottom:28px">Building structure $170,000 · Interior fit-out and furnishings $80,000</p>
-  <div class="grid" style="gap:22px 28px">
-    <div class="feat"><b>Cost-effective</b>A modest, efficient design, with an estimated construction cost of $170,000.</div>
-    <div class="feat"><b>Uses our existing land</b>Built directly above our current shelter, so no land needs to be bought.</div>
-    <div class="feat"><b>Accessible to all</b>Step-free access over a bridge to the shul entrance.</div>
-    <div class="feat"><b>Ezrat nashim</b>A comfortable women’s section where women can see, hear and be part of the tefillot.</div>
-    <div class="feat"><b>Two entrances</b>Convenient access for men and women to their own sections.</div>
-    <div class="feat"><b>Filled with light</b>Windows on all sides bring natural light into the sanctuary.</div>
-  </div>
-</div></div>
-
-<div class="band">
-<div class="in" id="give">
+<div class="in" id="give" style="padding-top:32px">
   <h2 style="margin-bottom:22px">Ways to give</h2>
   <div class="grid big">
     <div class="tile col"><div class="nm" style="font-size:17px">Online from Israel</div><div style="flex-grow:1;font-size:15px">Through Keren Binyamin. Israeli tax receipt.</div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go">Donate from Israel</a></div>
@@ -314,7 +283,6 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
     <h2>About Kol Yehuda</h2>
     <p>Kol Yehuda, the Carlebach shul of Mitzpe Yericho, was founded in Nisan 5759 (April 1999) by Gary Brand and Levi Chazen. It is named in memory of Yehuda Aryeh Brand z"l.</p>
     <p>Native Israelis and new Olim daven side by side, with prayer overflowing with melody and joy. No one here is a stranger. Everyone is part of the niggun.</p>
-    <div class="times"><div>Friday night<b>Kabbalat Shabbat</b></div><div>Shabbat morning<b>8:30 AM</b></div><div>Chagim<b>All services</b></div></div>
   </div>
   <div class="ph">
     <div><img src="images/ph1.jpg" alt="Hallel on Rosh Chodesh">Hallel on Rosh Chodesh</div>
@@ -322,6 +290,16 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
     <div><img src="images/ph3.jpg" alt="Megillah reading on Purim">Megillah reading on Purim</div>
   </div>
 </div></div>
+
+<div class="mitzpe" id="mitzpe">
+  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley">
+  <div class="sh"></div>
+  <div class="tx">
+    <div class="he" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
+    <h2>Our home: Mitzpe Yericho</h2>
+    <p>On the edge of the Judean Desert, looking out over the Jordan Valley. For more than 20 years Kol Yehuda has been the Carlebach shul of this community, and the new building will rise right here.</p>
+  </div>
+</div>
 
 <div class="foot"><span>Kol Yehuda · Mitzpe Yericho</span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
