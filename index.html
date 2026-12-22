@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kol Yehuda, Mitzpe Yericho: help us build our shul</title>
+<title data-he-text="קול יהודה, מצפה יריחו: עזרו לנו לבנות את בית הכנסת">Kol Yehuda, Mitzpe Yericho: help us build our shul</title>
 <meta name="description" content="Kol Yehuda, the Carlebach shul of Mitzpe Yericho, is building a sanctuary filled with light above the bomb shelter that has been its home for 20 years. Donate, dedicate or become an ambassador.">
 <meta property="og:title" content="Help build Kol Yehuda, Mitzpe Yericho">
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
@@ -40,7 +40,7 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .hero p{font-size:18px;line-height:1.5;max-width:760px;margin:10px 0 0}
 .card{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(18px,2vw,26px) clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;align-items:center}
 .bar{height:16px;border-radius:8px;background:#ece5d6;margin:20px 0 10px;display:flex;overflow:hidden}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid #ece5d6;padding-top:16px;font-size:13px}
 .stats .lora{font-size:30px}
 .note{background:#f5e9d3;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:#0d3466}
@@ -87,26 +87,41 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 .foot a{color:#dfe6f2}
 @media (max-width:760px){.nav a:not(.btn){display:none}.hero{min-height:260px}.hero .tx{padding-top:16px;padding-bottom:100px}.hero p,.give .more{display:none}.hero .sub{font-size:13px !important;margin-bottom:6px !important}#total{font-size:36px !important}.bar{margin:12px 0 8px}#ambassadors{padding-top:18px !important}.card{gap:16px}.stats{margin-top:14px;padding-top:12px}.give{flex-direction:row;flex-wrap:wrap;gap:10px}.give .note{flex:1 0 100%;padding:10px 14px}.give .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.25}.give .amb{display:none}.tiers .lora{font-size:17px !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Language switch: see lang.js */
+html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
+.lang button{font:600 14px/1 Assistant,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d3466}
+.lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
+@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+html[lang=he] .lbl{letter-spacing:0;font-size:15px}
+html[lang=he] .hero .sh{background:linear-gradient(180deg,rgba(8,28,58,0) 20%,rgba(8,28,58,.55) 55%,rgba(8,28,58,.92) 100%),linear-gradient(270deg,rgba(8,28,58,.55),rgba(8,28,58,0) 60%)}
+html[lang=he] .nm[dir=auto]{text-align:right}
+@media (max-width:760px){.top{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
+@media (max-width:760px){html[lang=he] .give .btn{border-radius:20px;padding:8px 10px}}
+@media (max-width:480px){.logo .he-mark{display:none}}
 </style>
+<script src="lang.js?v=2026122202"></script>
 </head>
 <body>
 
 <div class="top">
-  <a class="logo" href="#top"><span><span style="font-weight:300">Kol</span> <b>Yehuda</b></span><span class="he" style="font-size:18px;color:#e8b866">קול יהודה</span></a>
+  <a class="logo" href="#top"><span class="l-en"><span style="font-weight:300">Kol</span> <b>Yehuda</b></span><span class="he he-mark l-en" style="font-size:18px;color:#e8b866">קול יהודה</span><span class="he l-he">קול יהודה</span></a>
   <div class="nav">
-    <a href="#etz-chaim">Etz Chaim</a><a href="#story">Our story</a><a href="#dedicate">Dedications</a><a href="#about">About the shul</a><a href="#mitzpe">Mitzpe Yericho</a>
-    <a class="btn" href="#give">Donate</a>
+    <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
+    <a href="#etz-chaim"><span class="l-en">Etz Chaim</span><span class="l-he">עץ החיים</span></a><a href="#story"><span class="l-en">Our story</span><span class="l-he">הסיפור שלנו</span></a><a href="#dedicate"><span class="l-en">Dedications</span><span class="l-he">הקדשות</span></a><a href="#about"><span class="l-en">About the shul</span><span class="l-he">על בית הכנסת</span></a><a href="#mitzpe"><span class="l-en">Mitzpe Yericho</span><span class="l-he">מצפה יריחו</span></a>
+    <a class="btn" href="#give"><span class="l-en">Donate</span><span class="l-he">לתרומה</span></a>
   </div>
 </div>
 
 <div class="hero" id="top">
-  <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows">
+  <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows" data-he-alt="הדמיה של הבניין החדש של קול יהודה, עם גשר המוביל אל חלונות מקושתים ומוארים">
   <div class="sh"></div>
   <div class="tx">
-    <div class="place"><span>Mitzpe Yericho</span><span class="he" dir="rtl">מצפה יריחו</span></div>
-    <div class="sub" style="font-size:14px;font-weight:600;color:#f3dfb6;margin-bottom:10px">The Carlebach shul of Mitzpe Yericho · Building campaign</div>
-    <h1>Bring our tefillot into the light</h1>
-    <p>After 20 years in a windowless bomb shelter, we are building a sanctuary right above it, filled with light, song and room for every soul.</p>
+    <div class="place"><span class="l-en">Mitzpe Yericho</span><span class="he">מצפה יריחו</span></div>
+    <div class="sub" style="font-size:14px;font-weight:600;color:#f3dfb6;margin-bottom:10px"><span class="l-en">The Carlebach shul of Mitzpe Yericho · Building campaign</span><span class="l-he">בית הכנסת קרליבך במצפה יריחו · מבצע הבנייה</span></div>
+    <h1><span class="l-en">Bring our tefillot into the light</span><span class="l-he">נוציא את התפילות שלנו אל האור</span></h1>
+    <p><span class="l-en">After 20 years in a windowless bomb shelter, we are building a sanctuary right above it, filled with light, song and room for every soul.</span><span class="l-he">אחרי 20 שנה במקלט בלי חלונות, אנחנו בונים ממש מעליו בית כנסת מלא באור ובשירה, עם מקום לכל נשמה.</span></p>
   </div>
 </div>
 
@@ -115,21 +130,21 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
     <div>
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
         <div class="lora" id="total" style="font-size:clamp(40px,6vw,52px);line-height:1">₪113,999</div>
-        <div style="font-size:15px">raised and pledged of <b id="goal" style="color:#0d3466">₪700,000</b></div>
+        <div style="font-size:15px"><span class="l-en">raised and pledged of</span><span class="l-he">תרומות והתחייבויות, מתוך יעד של</span> <b id="goal" style="color:#0d3466">₪700,000</b></div>
       </div>
       <div class="bar"><i id="rec" style="width:4.4%;background:#0d3466"></i><i id="pl" style="width:11.9%;background:#e8b866"></i></div>
-      <div class="key"><span><b style="background:#0d3466"></b>Received <span id="r">₪31,032</span></span><span><b style="background:#e8b866"></b>Pledged <span id="p">₪82,967</span></span></div>
+      <div class="key"><span><b style="background:#0d3466"></b><span class="l-en">Received</span><span class="l-he">התקבלו</span> <span id="r">₪31,032</span></span><span><b style="background:#e8b866"></b><span class="l-en">Pledged</span><span class="l-he">התחייבויות</span> <span id="p">₪82,967</span></span></div>
       <div class="stats">
-        <div><div class="lora" id="pct">16%</div>of our goal</div>
-        <div><div class="lora" id="gifts">63</div>gifts so far</div>
+        <div><div class="lora" id="pct">16%</div><span class="l-en">of our goal</span><span class="l-he">מהיעד שלנו</span></div>
+        <div><div class="lora" id="gifts">63</div><span class="l-en">gifts so far</span><span class="l-he">תרומות עד כה</span></div>
         <div id="cdBox"><div class="lora" id="cd">&nbsp;</div><span id="cdLabel"></span></div>
       </div>
     </div>
     <div class="col give">
-      <div class="note"><b>Crowdfunding days: December 27 to 31.</b> <span class="more">Every family takes a goal and shares a personal page with their network.</span></div>
-      <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l">Donate from Israel</a>
-      <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach">Donate in dollars (US tax-deductible)</a>
-      <a class="btn amb" target="_blank" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he">Become an ambassador</a>
+      <div class="note"><b><span class="l-en">Crowdfunding days: December 27 to 31.</span><span class="l-he">ימי גיוס ההמונים: 27 עד 31 בדצמבר.</span></b> <span class="more"><span class="l-en">Every family takes a goal and shares a personal page with their network.</span><span class="l-he">כל משפחה לוקחת על עצמה יעד ומשתפת עמוד אישי עם המשפחה והחברים.</span></span></div>
+      <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a>
+      <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Donate in dollars (US tax-deductible)</span><span class="l-he">לתרומה בדולרים (מוכרת לצורכי מס בארצות הברית)</span></a>
+      <a class="btn amb" target="_blank" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" data-he-href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he"><span class="l-en">Become an ambassador</span><span class="l-he">הצטרפו כשגרירים</span></a>
     </div>
   </div>
 </div>
@@ -138,78 +153,78 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 <div class="in" id="ambassadors" style="padding-top:26px;padding-bottom:24px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:16px">
     <div style="flex:1 1 400px">
-      <h2 style="margin-bottom:6px">Our ambassadors <span class="he" style="font-size:.75em;color:#b0802e">השגרירים שלנו</span></h2>
-      <p style="margin:0;font-size:16px;line-height:1.5">Families from our kehilla who are each raising funds among their own friends and family. Give through one of their pages and your gift counts toward their personal goal and the shul's goal.</p>
+      <h2 style="margin-bottom:6px"><span class="l-en">Our ambassadors</span><span class="l-he">השגרירים שלנו</span> <span class="he l-en" style="font-size:.75em;color:#b0802e">השגרירים שלנו</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.5"><span class="l-en">Families from our kehilla who are each raising funds among their own friends and family. Give through one of their pages and your gift counts toward their personal goal and the shul's goal.</span><span class="l-he">משפחות מהקהילה שלנו שמגייסות תרומות בקרב החברים והמשפחה. תרומה דרך אחד העמודים נספרת גם ליעד האישי שלהן וגם ליעד של בית הכנסת.</span></p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn amb" target="_blank" rel="noopener" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he">Become an ambassador</a>
-      <a class="btn nis" href="join/">Make your personal page</a>
+      <a class="btn amb" target="_blank" rel="noopener" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" data-he-href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he"><span class="l-en">Become an ambassador</span><span class="l-he">הצטרפו כשגרירים</span></a>
+      <a class="btn nis" href="join/"><span class="l-en">Make your personal page</span><span class="l-he">יצירת עמוד אישי</span></a>
     </div>
   </div>
   <div class="grid" id="ambGrid">
     <a class="tile amb" href="a/#VQZSqEO31che">
       <div class="nm" dir="auto">משפחת הרשקוביץ</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪8,048</span> of ₪20,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪8,048</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
       <div class="mini"><i style="width:40.2%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSpqn81che">
       <div class="nm" dir="auto">Yoni &amp; Ariel Miller</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪6,230</span> of ₪20,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪6,230</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
       <div class="mini"><i style="width:31.2%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSy7uF1che">
       <div class="nm" dir="auto">משפחת מוריסון</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪2,760</span> of ₪20,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪2,760</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
       <div class="mini"><i style="width:13.8%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSwlbx1che">
       <div class="nm" dir="auto">Starr Family</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪180</span> of ₪30,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪180</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪30,000</div>
       <div class="mini"><i style="width:0.6%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSH5PY1che">
       <div class="nm" dir="auto">הרומה לבנין לבית הכנסת קרליבך</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪2,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪2,000</div>
       <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSSXvK1che">
       <div class="nm" dir="auto">Dj בת אל</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪25,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪25,000</div>
       <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZScKjq1che">
       <div class="nm" dir="auto">משפחת פרנקו</div>
       <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span></div>
       <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
     <a class="tile amb" href="a/#VQZSk2NA1che">
       <div class="nm" dir="auto">Eli and Shoshie Melamed and family</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> of ₪5,000</div>
+      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪5,000</div>
       <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit">Visit their page</span>
+      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
     </a>
   </div>
 </div>
 
 <div class="in" id="etz-chaim" style="padding-bottom:16px">
   <div class="tree">
-    <figure style="margin:0"><img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(60,40,10,.25)"><figcaption style="font-size:13px;margin-top:8px;color:#5b4a2a;text-align:center">The planned Etz Chaim plaque for the new shul</figcaption></figure>
+    <figure style="margin:0"><img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(60,40,10,.25)"><figcaption style="font-size:13px;margin-top:8px;color:#5b4a2a;text-align:center"><span class="l-en">The planned Etz Chaim plaque for the new shul</span><span class="l-he">לוח עץ החיים המתוכנן לבית הכנסת החדש</span></figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:24px">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="font-size:26px">The Etz Chaim · Tree of Life</h3><span class="he" style="font-size:22px;color:#0d3466">עץ חיים</span></div>
-      <p style="margin:10px 0 0;font-size:16px">A commemorative plaque in the new shul, with roots, branches and leaves honouring the families whose generosity makes this building possible. <i style="font-family:'Frank Ruhl Libre',serif;color:#0d3466">“It is a tree of life to those who hold fast to it”</i> (Mishlei 3:18).</p>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="font-size:26px"><span class="l-en">The Etz Chaim · Tree of Life</span><span class="l-he">עץ החיים</span></h3><span class="he l-en" style="font-size:22px;color:#0d3466">עץ חיים</span></div>
+      <p style="margin:10px 0 0;font-size:16px"><span class="l-en">A commemorative plaque in the new shul, with roots, branches and leaves honouring the families whose generosity makes this building possible. <i style="font-family:'Frank Ruhl Libre',serif;color:#0d3466">“It is a tree of life to those who hold fast to it”</i> (Mishlei 3:18).</span><span class="l-he">לוח הנצחה בבית הכנסת החדש, עם שורשים, ענפים ועלים, לכבוד המשפחות שבזכות נדיבותן הבניין הזה יקום. <b style="color:#0d3466">״עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ״</b> (משלי ג, יח).</span></p>
     </div>
     <div class="tiers">
-      <div><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">שורשים</span><br><b style="color:#0d3466;font-size:15px">Roots</b><div class="lora" style="font-size:22px;margin-top:6px">18,000 NIS</div>about $6,000</div>
-      <div><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">ענפים</span><br><b style="color:#0d3466;font-size:15px">Branches</b><div class="lora" style="font-size:22px;margin-top:6px">10,000 NIS</div>about $3,200</div>
-      <div><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">עלים</span><br><b style="color:#0d3466;font-size:15px">Leaves</b><div class="lora" style="font-size:22px;margin-top:6px">5,000 NIS</div>about $1,600</div>
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">שורשים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Roots</span><span class="l-he">שורשים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">18,000 NIS</span><span class="l-he">18,000 ₪</span></div><span class="l-en">about $6,000</span><span class="l-he">כ־$6,000</span></div>
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">ענפים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Branches</span><span class="l-he">ענפים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">10,000 NIS</span><span class="l-he">10,000 ₪</span></div><span class="l-en">about $3,200</span><span class="l-he">כ־$3,200</span></div>
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">עלים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Leaves</span><span class="l-he">עלים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">5,000 NIS</span><span class="l-he">5,000 ₪</span></div><span class="l-en">about $1,600</span><span class="l-he">כ־$1,600</span></div>
     </div>
     </div>
   </div>
@@ -218,49 +233,49 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 
 <div class="in two" id="story">
   <div>
-    <h2>After 20 years underground, a sanctuary filled with light</h2>
-    <p>For two decades our growing congregation has gathered in a windowless bomb shelter. It has protected and housed us, and now we are bursting at the seams.</p>
-    <p style="margin:0">We are building a permanent shul directly above it. The new building doubles our space, with tall windows, an accessible bridge entrance and enough room for everyone seeking a place to pray and belong.</p>
+    <h2><span class="l-en">After 20 years underground, a sanctuary filled with light</span><span class="l-he">אחרי 20 שנה מתחת לאדמה, בית כנסת מלא באור</span></h2>
+    <p><span class="l-en">For two decades our growing congregation has gathered in a windowless bomb shelter. It has protected and housed us, and now we are bursting at the seams.</span><span class="l-he">עשרים שנה התפללנו במקלט בלי חלונות. הוא שמר עלינו והיה לנו לבית. לשמחתנו הקהילה גדלה, והמקלט כבר לא מכיל את כולנו.</span></p>
+    <p style="margin:0"><span class="l-en">We are building a permanent shul directly above it. The new building doubles our space, with tall windows, an accessible bridge entrance and enough room for everyone seeking a place to pray and belong.</span><span class="l-he">אנחנו בונים בית כנסת קבוע, ממש מעל אותו המקלט. הבניין החדש יכפיל את השטח, עם חלונות גבוהים, גשר כניסה נגיש ומקום לכל מי שרוצה להתפלל ולהרגיש שייך.</span></p>
   </div>
   <div class="pair">
-    <div><img src="images/today.jpg" alt="The shelter where the shul meets today"><b style="color:#0d3466">Today:</b> 20 years in a windowless shelter</div>
-    <div><img src="images/hero.jpg" alt="The new building"><b style="color:#0d3466">Tomorrow:</b> a sanctuary right above it</div>
+    <div><img src="images/today.jpg" alt="The shelter where the shul meets today" data-he-alt="המקלט שבו מתפללת הקהילה היום"><span class="l-en"><b style="color:#0d3466">Today:</b> 20 years in a windowless shelter</span><span class="l-he"><b style="color:#0d3466">היום:</b> 20 שנה במקלט בלי חלונות</span></div>
+    <div><img src="images/hero.jpg" alt="The new building" data-he-alt="הבניין החדש"><span class="l-en"><b style="color:#0d3466">Tomorrow:</b> a sanctuary right above it</span><span class="l-he"><b style="color:#0d3466">מחר:</b> בית כנסת מואר ממש מעליו</span></div>
   </div>
 </div>
 
 <div class="band">
 <div class="in" id="dedicate" style="padding-bottom:24px">
-  <h2>Dedication opportunities</h2>
-  <p style="max-width:720px;margin-bottom:24px">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</p>
+  <h2><span class="l-en">Dedication opportunities</span><span class="l-he">אפשרויות הקדשה</span></h2>
+  <p style="max-width:720px;margin-bottom:24px"><span class="l-en">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</span><span class="l-he">הקדישו חלק מהבניין על שם אדם יקר. שמו ילווה את המקום שבו הקהילה שלנו תשיר ותתפלל לדורות הבאים.</span></p>
   <div class="grid big" id="dedGrid">
   
     <div class="tile">
-      <div class="tag" style="color:#0d3466">Available</div>
-      <div class="nm" style="margin-top:8px;font-size:17px">Shul name</div>
+      <div class="tag" style="color:#0d3466"><span class="l-en">Available</span><span class="l-he">פנוי להקדשה</span></div>
+      <div class="nm" style="margin-top:8px;font-size:17px"><span class="l-en">Shul name</span><span class="l-he">שם בית הכנסת</span></div>
       <div class="amt">$180,000</div>
     </div>
   
     <div class="tile">
-      <div class="tag" style="color:#0d3466">Available</div>
-      <div class="nm" style="margin-top:8px;font-size:17px">Women&#39;s section</div>
+      <div class="tag" style="color:#0d3466"><span class="l-en">Available</span><span class="l-he">פנוי להקדשה</span></div>
+      <div class="nm" style="margin-top:8px;font-size:17px"><span class="l-en">Women&#39;s section</span><span class="l-he">עזרת הנשים</span></div>
       <div class="amt">$30,000</div>
     </div>
   
     <div class="tile sp">
-      <div class="tag" style="color:#8a5a12">Sponsored, thank you</div>
-      <div class="nm" style="margin-top:8px;font-size:17px">Library</div>
+      <div class="tag" style="color:#8a5a12"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></div>
+      <div class="nm" style="margin-top:8px;font-size:17px"><span class="l-en">Library</span><span class="l-he">הספרייה</span></div>
       <div class="amt">$15,000</div>
     </div>
   
     <div class="tile">
-      <div class="tag" style="color:#0d3466">Available</div>
-      <div class="nm" style="margin-top:8px;font-size:17px">Accessibility ramp</div>
+      <div class="tag" style="color:#0d3466"><span class="l-en">Available</span><span class="l-he">פנוי להקדשה</span></div>
+      <div class="nm" style="margin-top:8px;font-size:17px"><span class="l-en">Accessibility ramp</span><span class="l-he">רמפת הנגישות</span></div>
       <div class="amt">$10,000</div>
     </div>
   
     <div class="tile sp">
-      <div class="tag" style="color:#8a5a12">Sponsored, thank you</div>
-      <div class="nm" style="margin-top:8px;font-size:17px">Washing station for Kohanim</div>
+      <div class="tag" style="color:#8a5a12"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></div>
+      <div class="nm" style="margin-top:8px;font-size:17px"><span class="l-en">Washing station for Kohanim</span><span class="l-he">כיור נטילת ידיים לכהנים</span></div>
       <div class="amt">$10,000</div>
     </div>
   
@@ -268,50 +283,51 @@ a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size
 </div>
 
 <div class="in" id="give" style="padding-top:32px">
-  <h2 style="margin-bottom:22px">Ways to give</h2>
+  <h2 style="margin-bottom:22px"><span class="l-en">Ways to give</span><span class="l-he">דרכים לתרום</span></h2>
   <div class="grid big">
-    <div class="tile col"><div class="nm" style="font-size:17px">Online from Israel</div><div style="flex-grow:1;font-size:15px">Through Keren Binyamin. Israeli tax receipt.</div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go">Donate from Israel</a></div>
-    <div class="tile col"><div class="nm" style="font-size:17px">Online in dollars</div><div style="flex-grow:1;font-size:15px">Through The Heart of Israel. US tax-deductible receipt.</div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" class="go">Donate in dollars</a></div>
-    <div class="tile col"><div class="nm" style="font-size:17px">JGive donor-advised fund</div><div style="flex-grow:1;font-size:15px">Please write this in the comment:<div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביהכ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go">Give through JGive</a></div>
-    <div class="tile"><div class="nm" style="font-size:17px">Bank transfer in Israel</div><div dir="rtl" style="font-family:Assistant,sans-serif;font-size:15px;line-height:1.7;margin-top:8px">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה: <b style="color:#0d3466">ביהכ קרליבך מצפה יריחו</b></div></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online from Israel</span><span class="l-he">תרומה מקוונת בישראל</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through Keren Binyamin. Israeli tax receipt.</span><span class="l-he">דרך קרן בנימין. קבלה מוכרת לצורכי מס בישראל.</span></div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online in dollars</span><span class="l-he">תרומה מקוונת בדולרים</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through The Heart of Israel. US tax-deductible receipt.</span><span class="l-he">דרך The Heart of Israel. קבלה מוכרת לצורכי מס בארצות הברית.</span></div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" class="go"><span class="l-en">Donate in dollars</span><span class="l-he">לתרומה בדולרים</span></a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Please write this in the comment:</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span><div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביהכ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a></div>
+    <div class="tile"><div class="nm" style="font-size:17px"><span class="l-en">Bank transfer in Israel</span><span class="l-he">העברה בנקאית בישראל</span></div><div dir="rtl" style="font-family:Assistant,sans-serif;font-size:15px;line-height:1.7;margin-top:8px">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה: <b style="color:#0d3466">ביהכ קרליבך מצפה יריחו</b></div></div>
   </div>
-  <p style="margin:18px 0 0;font-size:15px">Considering a major gift? Contact Josh Starr at <a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a> or 052-615-4622.</p>
+  <p style="margin:18px 0 0;font-size:15px"><span class="l-en">Considering a major gift? Contact Josh Starr at</span><span class="l-he">שוקלים תרומה גדולה? צרו קשר עם ג׳וש סטאר:</span> <a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a> <span class="l-en">or</span><span class="l-he">או</span> <bdi dir="ltr">052-615-4622</bdi>.</p>
 </div>
 </div>
 
 <div class="cream" id="about"><div class="in two" style="align-items:start">
   <div>
-    <h2>About Kol Yehuda</h2>
-    <p>Kol Yehuda, the Carlebach shul of Mitzpe Yericho, was founded in Nisan 5759 (April 1999) by Gary Brand and Levi Chazen. It is named in memory of Yehuda Aryeh Brand z"l.</p>
-    <p>Native Israelis and new Olim daven side by side, with prayer overflowing with melody and joy. No one here is a stranger. Everyone is part of the niggun.</p>
+    <h2><span class="l-en">About Kol Yehuda</span><span class="l-he">על קול יהודה</span></h2>
+    <p><span class="l-en">Kol Yehuda, the Carlebach shul of Mitzpe Yericho, was founded in Nisan 5759 (April 1999) by Gary Brand and Levi Chazen. It is named in memory of Yehuda Aryeh Brand z"l.</span><span class="l-he">קול יהודה, בית הכנסת קרליבך של מצפה יריחו, נוסד בניסן תשנ״ט (אפריל 1999) על ידי גארי ברנד ולוי חזן. הוא נקרא לזכרו של יהודה אריה ברנד ז״ל.</span></p>
+    <p><span class="l-en">Native Israelis and new Olim daven side by side, with prayer overflowing with melody and joy. No one here is a stranger. Everyone is part of the niggun.</span><span class="l-he">ותיקים ועולים חדשים מתפללים כאן זה לצד זה, בשירה ובשמחה. אצלנו אף אחד לא זר, וכולם חלק מהניגון.</span></p>
   </div>
   <div class="ph">
-    <div><img src="images/ph1.jpg" alt="Hallel on Rosh Chodesh">Hallel on Rosh Chodesh</div>
-    <div><img src="images/ph2.jpg" alt="Sefer Torah for the High Holidays">Sefer Torah for the High Holidays</div>
-    <div><img src="images/ph3.jpg" alt="Megillah reading on Purim">Megillah reading on Purim</div>
+    <div><img src="images/ph1.jpg" alt="Hallel on Rosh Chodesh" data-he-alt="הלל בראש חודש"><span class="l-en">Hallel on Rosh Chodesh</span><span class="l-he">הלל בראש חודש</span></div>
+    <div><img src="images/ph2.jpg" alt="Sefer Torah for the High Holidays" data-he-alt="ספר תורה לימים הנוראים"><span class="l-en">Sefer Torah for the High Holidays</span><span class="l-he">ספר תורה לימים הנוראים</span></div>
+    <div><img src="images/ph3.jpg" alt="Megillah reading on Purim" data-he-alt="קריאת מגילה בפורים"><span class="l-en">Megillah reading on Purim</span><span class="l-he">קריאת מגילה בפורים</span></div>
   </div>
 </div></div>
 
 <div class="mitzpe" id="mitzpe">
-  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley">
+  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley" data-he-alt="הנוף ממצפה יריחו אל גבעות מדבר יהודה ובקעת הירדן">
   <div class="sh"></div>
   <div class="tx">
-    <div class="he" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
-    <h2>Our home: Mitzpe Yericho</h2>
-    <p>On the edge of the Judean Desert, looking out over the Jordan Valley. For more than 20 years Kol Yehuda has been the Carlebach shul of this community, and the new building will rise right here.</p>
+    <div class="he l-en" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
+    <h2><span class="l-en">Our home: Mitzpe Yericho</span><span class="l-he">הבית שלנו: מצפה יריחו</span></h2>
+    <p><span class="l-en">On the edge of the Judean Desert, looking out over the Jordan Valley. For more than 20 years Kol Yehuda has been the Carlebach shul of this community, and the new building will rise right here.</span><span class="l-he">על סף מדבר יהודה, מול בקעת הירדן. כבר יותר מ־20 שנה קול יהודה הוא בית הכנסת קרליבך של היישוב, והבניין החדש יקום ממש כאן.</span></p>
   </div>
 </div>
 
-<div class="foot"><span>Kol Yehuda · Mitzpe Yericho</span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
+<div class="foot"><span><span class="l-en">Kol Yehuda · Mitzpe Yericho</span><span class="l-he">קול יהודה · מצפה יריחו</span></span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
 <script src="site-config.js?v=2026122101"></script>
 <script>
 var START = new Date('2026-12-27T00:00:00+02:00'), END = new Date('2027-01-01T00:00:00+02:00');
 function $(i) { return document.getElementById(i); }
+var bi = KYLang.bi; // both languages, the CSS shows one (see lang.js)
 function countdown() {
   var now = new Date(), d, h;
-  if (now < START) { d = Math.ceil((START - now) / 864e5); $('cd').textContent = d; $('cdLabel').textContent = d == 1 ? 'day until crowdfunding' : 'days until crowdfunding'; }
-  else if (now < END) { h = Math.ceil((END - now) / 36e5); if (h > 48) { $('cd').textContent = Math.ceil(h / 24); $('cdLabel').textContent = 'days left'; } else { $('cd').textContent = h; $('cdLabel').textContent = h == 1 ? 'hour left' : 'hours left'; } }
+  if (now < START) { d = Math.ceil((START - now) / 864e5); $('cd').textContent = d; $('cdLabel').innerHTML = d == 1 ? bi('day until crowdfunding', 'יום לגיוס ההמונים') : bi('days until crowdfunding', 'ימים לגיוס ההמונים'); }
+  else if (now < END) { h = Math.ceil((END - now) / 36e5); if (h > 48) { $('cd').textContent = Math.ceil(h / 24); $('cdLabel').innerHTML = bi('days left', 'ימים לסיום'); } else { $('cd').textContent = h; $('cdLabel').innerHTML = h == 1 ? bi('hour left', 'שעה לסיום') : bi('hours left', 'שעות לסיום'); } }
   else { $('cdBox').style.display = 'none'; }
 }
 countdown(); setInterval(countdown, 60000);
@@ -332,11 +348,20 @@ function showTotals(t) {
   $('pct').textContent = Math.round(tot / t.goal * 100) + '%';
   $('gifts').textContent = Number(t.gifts).toLocaleString('en-US');
 }
+// Hebrew names for the dedications in the tracker's "Dedications" tab. A name that is not
+// here is shown as it is written in the tracker, so add its Hebrew when you add a new one.
+var DED_HE = {
+  "Shul name": "שם בית הכנסת",
+  "Women's section": "עזרת הנשים",
+  "Library": "הספרייה",
+  "Accessibility ramp": "רמפת הנגישות",
+  "Washing station for Kohanim": "כיור נטילת ידיים לכהנים"
+};
 function showDedications(list) {
   if (!list || !list.length) return;
   $('dedGrid').innerHTML = list.map(function (d) {
     return '<div class="tile' + (d.sponsored ? ' sp' : '') + '"><div class="tag" style="color:' + (d.sponsored ? '#8a5a12' : '#0d3466') + '">' +
-      (d.sponsored ? 'Sponsored, thank you' : 'Available') + '</div><div class="nm" style="margin-top:8px;font-size:17px">' + esc(d.name) +
+      (d.sponsored ? bi('Sponsored, thank you', 'נתרם, תודה רבה') : bi('Available', 'פנוי להקדשה')) + '</div><div class="nm" style="margin-top:8px;font-size:17px">' + bi(esc(d.name), esc(DED_HE[String(d.name).trim()] || d.name)) +
       '</div><div class="amt">' + esc(d.amount) + '</div></div>';
   }).join('');
 }
@@ -364,8 +389,8 @@ function showAmbassadors(groups) {
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
     var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '<img class="ph" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
     return '<a class="tile amb" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div class="nm" dir="auto">' + esc(name) + '</div>' +
-      '<div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">' + nis(raised) + '</span>' + (goal ? ' of ' + nis(goal) : '') + '</div>' +
-      '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="visit">Visit their page</span></a>';
+      '<div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">' + nis(raised) + '</span>' + (goal ? ' ' + bi('of', 'מתוך') + ' ' + nis(goal) : '') + '</div>' +
+      '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="visit">' + bi('Visit their page', 'לעמוד שלהם') + '</span></a>';
   }).join('');
 }
 var ambPages = {}, ambExtras = {};

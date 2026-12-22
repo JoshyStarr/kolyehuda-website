@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All campaign links · Kol Yehuda</title>
+<title data-he-text="כל הקישורים של הקמפיין · קול יהודה">All campaign links · Kol Yehuda</title>
 <meta name="description" content="Every link for the Kol Yehuda building campaign in one place: website, ambassador sign-up, family pages, brochures and ways to give.">
 <meta property="og:title" content="Kol Yehuda building campaign: all the links">
 <meta property="og:description" content="Website, ambassador sign-up, family pages, brochures and ways to give, in one place.">
@@ -17,7 +17,7 @@ a{color:#0d3466}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Assistant,sans-serif}
 h1 .he,h2 .he{font-family:inherit}
-.top{background:#0d3466;padding:14px max(5vw,16px)}
+.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px;font-weight:700}
 .wrap{max-width:760px;margin:0 auto;padding:30px max(5vw,16px) 48px}
@@ -49,74 +49,85 @@ a.row:hover{border-color:#e8b866}
   .url{color:#0d3466}
   .top,.ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Language switch: see lang.js */
+html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
+.lang button{font:600 14px/1 Assistant,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d3466}
+.lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
+@media print{.lang{display:none}}
+@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+html[lang=he] .lbl{letter-spacing:0;font-size:15px}
+html[lang=he] .url{direction:ltr;text-align:right}
 </style>
+<script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
-<div class="top"><a class="logo" href="../">Kol Yehuda <span class="he" dir="rtl">קול יהודה</span></a></div>
+<div class="top"><a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he" dir="rtl">קול יהודה</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
 <div class="wrap">
   <div class="intro">
-    <h1>All the campaign links in one place</h1>
-    <div class="he" dir="rtl">כל הקישורים של הקמפיין במקום אחד</div>
-    <p>Everything you need for the Kol Yehuda (Carlebach shul) building campaign in Mitzpe Yericho. Tap any line to open it.</p>
+    <h1><span class="l-en">All the campaign links in one place</span><span class="l-he">כל הקישורים של הקמפיין במקום אחד</span></h1>
+    <div class="he l-en" dir="rtl">כל הקישורים של הקמפיין במקום אחד</div>
+    <p><span class="l-en">Everything you need for the Kol Yehuda (Carlebach shul) building campaign in Mitzpe Yericho. Tap any line to open it.</span><span class="l-he">כל מה שצריך למבצע הבנייה של קול יהודה (בית הכנסת קרליבך) במצפה יריחו. לחצו על שורה כדי לפתוח אותה.</span></p>
   </div>
 
-  <h2>1. Learn about the project <span class="he" dir="rtl">על הפרויקט</span></h2>
-  <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online" target="_blank">
+  <h2><span class="l-en">1. Learn about the project</span><span class="l-he">1. על הפרויקט</span> <span class="he l-en" dir="rtl">על הפרויקט</span></h2>
+  <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online" data-he-href="https://kolyehuda.mitzpe.exclusivewebsite.online/he/" target="_blank">
     <div class="ic">🏠</div>
-    <div class="tx"><div class="nm">Our English website</div><div class="ds">The story, the building plans, the live total, our ambassadors and every way to give.</div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Our website</span><span class="l-he">האתר שלנו</span></div><div class="ds"><span class="l-en">The story, the building plans, the live total, our ambassadors and every way to give. In English and Hebrew.</span><span class="l-he">הסיפור, תוכניות הבנייה, סכום הגיוס המעודכן, השגרירים שלנו וכל הדרכים לתרום. בעברית ובאנגלית.</span></div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online</div></div>
     <div class="go">›</div>
   </a>
   <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Brochure-EN.pdf" target="_blank">
     <div class="ic">📘</div>
-    <div class="tx"><div class="nm">Brochure in English</div><div class="ds">The full brochure with the building plans and dedication opportunities (PDF).</div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Brochure-EN.pdf</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Brochure in English</span><span class="l-he">חוברת באנגלית</span></div><div class="ds"><span class="l-en">The full brochure with the building plans and dedication opportunities (PDF).</span><span class="l-he">החוברת המלאה, עם תוכניות הבנייה ואפשרויות ההקדשה (PDF).</span></div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Brochure-EN.pdf</div></div>
     <div class="go">›</div>
   </a>
   <div class="row soon">
     <div class="ic">📗</div>
-    <div class="tx"><div class="nm">Brochure in Hebrew <span class="he" dir="rtl">חוברת בעברית</span><span class="tag">Coming soon</span></div><div class="ds">The Hebrew brochure will be linked here.</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Brochure in Hebrew</span><span class="l-he">חוברת בעברית</span> <span class="he l-en" dir="rtl">חוברת בעברית</span><span class="tag"><span class="l-en">Coming soon</span><span class="l-he">בקרוב</span></span></div><div class="ds"><span class="l-en">The Hebrew brochure will be linked here.</span><span class="l-he">כאן יופיע הקישור לחוברת בעברית.</span></div></div>
   </div>
 
-  <h2>2. Become an ambassador <span class="he" dir="rtl">שגרירים</span></h2>
-  <a class="row" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank">
+  <h2><span class="l-en">2. Become an ambassador</span><span class="l-he">2. להצטרף כשגרירים</span> <span class="he l-en" dir="rtl">שגרירים</span></h2>
+  <a class="row" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" data-he-href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he" target="_blank">
     <div class="ic">⭐</div>
-    <div class="tx"><div class="nm">Ambassador sign-up <span class="he" dir="rtl">הרשמה לשגריר</span></div><div class="ds">Step one. Open your own ambassador page with Keren Binyamin (Peach), set a personal goal and get your personal donation link. Every gift through your link counts toward your goal and toward the shul.</div><div class="url">peach-in.com/ambassadorsignup/VQZS</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Ambassador sign-up</span><span class="l-he">הרשמה כשגרירים</span> <span class="he l-en" dir="rtl">הרשמה לשגריר</span></div><div class="ds"><span class="l-en">Step one. Open your own ambassador page with Keren Binyamin (Peach), set a personal goal and get your personal donation link. Every gift through your link counts toward your goal and toward the shul.</span><span class="l-he">שלב ראשון. פתחו עמוד שגריר בקרן בנימין (Peach), קבעו יעד אישי וקבלו קישור תרומה אישי. כל תרומה דרך הקישור נספרת גם ליעד שלכם וגם לבית הכנסת.</span></div><div class="url">peach-in.com/ambassadorsignup/VQZS</div></div>
     <div class="go">›</div>
   </a>
   <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Ambassador-Guide-EN.pdf" target="_blank">
     <div class="ic">🧭</div>
-    <div class="tx"><div class="nm">English guide to the ambassador sign-up</div><div class="ds">The sign-up form is in Hebrew. This one-page guide explains every field in English (PDF).</div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Ambassador-Guide-EN.pdf</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">English guide to the ambassador sign-up</span><span class="l-he">מדריך באנגלית להרשמה כשגרירים</span></div><div class="ds"><span class="l-en">This one-page guide explains every field of the sign-up form in English (PDF).</span><span class="l-he">דף אחד שמסביר באנגלית כל שדה בטופס (PDF).</span></div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/files/Kol-Yehuda-Ambassador-Guide-EN.pdf</div></div>
     <div class="go">›</div>
   </a>
-  <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online/join/" target="_blank">
+  <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online/join/" data-he-href="https://kolyehuda.mitzpe.exclusivewebsite.online/he/join/" target="_blank">
     <div class="ic">👨‍👩‍👧</div>
-    <div class="tx"><div class="nm">Make your family page on our English website</div><div class="ds">Step two. Paste your Peach link, add your family's story and a photo, and get a personal English page to share with friends and family abroad.</div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/join/</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Make your family page on our website</span><span class="l-he">יצירת עמוד משפחתי באתר שלנו</span></div><div class="ds"><span class="l-en">Step two. Paste your Peach link, add your family's story and a photo, and get a personal page to share with friends and family in Israel and abroad.</span><span class="l-he">שלב שני. הדביקו את הקישור מ־Peach, הוסיפו את הסיפור של המשפחה ותמונה, וקבלו עמוד אישי לשתף עם חברים ומשפחה בארץ ובחוץ לארץ.</span></div><div class="url">kolyehuda.mitzpe.exclusivewebsite.online/join/</div></div>
     <div class="go">›</div>
   </a>
 
-  <h2>3. Give <span class="he" dir="rtl">לתרום</span></h2>
+  <h2><span class="l-en">3. Give</span><span class="l-he">3. לתרום</span> <span class="he l-en" dir="rtl">לתרום</span></h2>
   <a class="row" href="https://www.peach-in.com/cmp/Y0QMvk86l" target="_blank">
     <div class="ic">₪</div>
-    <div class="tx"><div class="nm">Donate in Israel (shekels) <span class="he" dir="rtl">תרומה בשקלים</span></div><div class="ds">Online through Keren Binyamin, with an Israeli receipt.</div><div class="url">peach-in.com/cmp/Y0QMvk86l</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Donate in Israel (shekels)</span><span class="l-he">תרומה בישראל (שקלים)</span> <span class="he l-en" dir="rtl">תרומה בשקלים</span></div><div class="ds"><span class="l-en">Online through Keren Binyamin, with an Israeli receipt.</span><span class="l-he">תרומה מקוונת דרך קרן בנימין, עם קבלה ישראלית.</span></div><div class="url">peach-in.com/cmp/Y0QMvk86l</div></div>
     <div class="go">›</div>
   </a>
   <a class="row" href="https://theheartofisrael.donorsupport.co/page/Carlebach" target="_blank">
     <div class="ic">$</div>
-    <div class="tx"><div class="nm">Donate from the US (tax-deductible)</div><div class="ds">Dollars, with a US tax receipt.</div><div class="url">theheartofisrael.donorsupport.co/page/Carlebach</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">Donate from the US (tax-deductible)</span><span class="l-he">תרומה מארצות הברית (מוכרת לצורכי מס)</span></div><div class="ds"><span class="l-en">Dollars, with a US tax receipt.</span><span class="l-he">בדולרים, עם קבלה מוכרת לצורכי מס בארצות הברית.</span></div><div class="url">theheartofisrael.donorsupport.co/page/Carlebach</div></div>
     <div class="go">›</div>
   </a>
   <a class="row" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" target="_blank">
     <div class="ic">🎁</div>
-    <div class="tx"><div class="nm">JGive donor-advised fund</div><div class="ds">For donors with a JGive fund. In the comment, please write <b class="he" dir="rtl">ביהכ קול יהודה מצפה יריחו</b></div><div class="url">jgive.com/new/en/usd/charity-organizations/2069</div></div>
+    <div class="tx"><div class="nm"><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></div><div class="ds"><span class="l-en">For donors with a JGive fund. In the comment, please write</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span> <b class="he" dir="rtl">ביהכ קול יהודה מצפה יריחו</b></div><div class="url">jgive.com/new/en/usd/charity-organizations/2069</div></div>
     <div class="go">›</div>
   </a>
   <div class="row">
     <div class="ic">🏦</div>
-    <div class="tx"><div class="nm">Bank transfer in Israel <span class="he" dir="rtl">העברה בנקאית</span></div>
+    <div class="tx"><div class="nm"><span class="l-en">Bank transfer in Israel</span><span class="l-he">העברה בנקאית בישראל</span> <span class="he l-en" dir="rtl">העברה בנקאית</span></div>
       <div class="bank" dir="rtl">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה חובה לכתוב: <b>ביהכ קול יהודה מצפה יריחו</b></div>
     </div>
   </div>
 
-  <div class="foot">Kol Yehuda (Carlebach shul), Mitzpe Yericho<br>Crowdfunding days: December 27 to 31</div>
+  <div class="foot"><span class="l-en">Kol Yehuda (Carlebach shul), Mitzpe Yericho<br>Crowdfunding days: December 27 to 31</span><span class="l-he">קול יהודה (בית הכנסת קרליבך), מצפה יריחו<br>ימי גיוס ההמונים: 27 עד 31 בדצמבר</span></div>
 </div>
 </body>
 </html>
