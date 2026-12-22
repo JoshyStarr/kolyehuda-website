@@ -26,18 +26,20 @@ h1 .he,h2 .he{font-family:inherit}
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;text-align:center}
 .nis{background:#0d3466;color:#fff}.usd{background:#e8b866;color:#0d3466}.amb{border:2px solid #0d3466;color:#0d3466}
 a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
-.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-size:26px}
+.top{background:#0d3466}
+.logo{flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-size:26px}
 .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500}
 .nav a:hover{color:#e8b866}
 .nav .btn{min-height:40px;font-size:14px;background:#e8b866;color:#0d3466}
-.hero{position:relative;min-height:330px;display:flex;align-items:flex-end;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}
-.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,58,0) 20%,rgba(8,28,58,.55) 55%,rgba(8,28,58,.92) 100%),linear-gradient(90deg,rgba(8,28,58,.55),rgba(8,28,58,0) 60%)}
-.hero .tx{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 108px}
-.hero h1{color:#fff;font-size:clamp(32px,4.4vw,52px);max-width:900px}
-.hero p{font-size:18px;line-height:1.5;max-width:760px;margin:10px 0 0}
+.topin{max-width:1240px;margin:0 auto;padding:14px max(5vw,16px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:#0d3466;color:#fff}
+.hero img{width:100%;height:clamp(360px,31vw,520px);object-fit:cover;object-position:center 30%}
+.hero .tx{align-self:center;padding-block:28px;padding-inline:calc(max(50vw - 620px,0px) + max(5vw,16px)) clamp(20px,3vw,44px)}
+.hero .sub{font-size:16px;font-weight:600;color:#e8b866;margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(34px,3.9vw,56px);line-height:1.08;text-wrap:balance}
+.hero p{font-size:18px;line-height:1.5;margin:16px 0 0;color:#dfe6f2;text-wrap:pretty}
+.cardwrap{max-width:1240px;margin:24px auto 0;padding:0 max(5vw,16px)}
 .card{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(18px,2vw,26px) clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;align-items:center}
 .bar{height:16px;border-radius:8px;background:#ece5d6;margin:20px 0 10px;display:flex;overflow:hidden}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
@@ -52,15 +54,11 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px;align-items:center}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}
 .pair img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;width:100%;margin-bottom:8px}
-.sp{background:#f7f7f5}.sp .amt{color:#7d828b}
-.tag{font-size:13px;font-weight:700}
 .amt{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:28px;color:#0d3466;margin-top:4px}
 .tree{background:#f5e9d3;border-radius:18px;padding:clamp(20px,3vw,34px);margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;align-items:center}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tiers div{background:#fff;border-radius:12px;padding:16px 6px;text-align:center;font-size:13px}
 .cream{background:#f5e9d3}
-.place{display:inline-flex;align-items:baseline;gap:12px;background:rgba(232,184,102,.95);color:#0d3466;border-radius:999px;padding:6px 18px;margin-bottom:14px;font-weight:700;font-size:clamp(16px,2vw,20px);letter-spacing:.02em}
-.place .he{font-size:.95em}
 .mitzpe{position:relative;min-height:clamp(520px,48vw,600px);display:flex;align-items:flex-start;overflow:hidden}
 .mitzpe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
 .mitzpe .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,58,.82) 0%,rgba(8,28,58,.55) 40%,rgba(8,28,58,0) 75%)}
@@ -71,21 +69,38 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .big{gap:20px}
 .big .tile{border:2px solid #e8b866;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(13,52,102,.12);transition:transform .15s,box-shadow .15s}
 .big .tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(13,52,102,.18)}
-.big .tile.sp{border-color:#e6dcc6;box-shadow:none}
 .big .nm{font-size:19px !important}
 .big .amt{font-size:34px}
 .big a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:999px;background:#0d3466;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .big a.go:hover{background:#163f78}
-a.tile.amb{display:block;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
-a.tile.amb:hover{border-color:#e8b866;box-shadow:0 10px 26px rgba(13,52,102,.12)}
-a.tile.amb .ph{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;border-radius:14px 14px 0 0;max-width:none}
-a.tile.amb .visit{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;color:#0d3466;border-bottom:2px solid #e8b866}
+.txt{font-weight:600;color:#0d3466;text-decoration:underline;text-decoration-color:#e8b866;text-decoration-thickness:2px;text-underline-offset:5px}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.sechead>div:first-child{flex:1 1 440px}.sechead p{margin:0;max-width:640px}
+.acts{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+#ambGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+#ambGrid:not(.all) .fam:nth-child(n+9){display:none}
+.fam{display:block;text-decoration:none;color:inherit}
+.fam .pic{width:100%;margin-bottom:12px;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;border-radius:10px}
+.fam .nm{font-size:18px;text-align:left}html[lang=he] .fam .nm{text-align:right}
+.fam:hover .nm{text-decoration:underline;text-decoration-color:#e8b866;text-underline-offset:4px}
+.raised{font-size:15px;margin-top:3px}.raised .lora{font-size:18px}
+#more{margin:32px auto 0;background:none;font-family:inherit;cursor:pointer}#more[hidden]{display:none}
+.ded{border-top:1px solid #d9c79f}
+.ded .row{display:grid;grid-template-columns:minmax(0,1fr) 130px 190px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #d9c79f}
+.ded .nm{font-size:19px}.ded .amt{font-size:24px;margin:0}
+.ded .row:first-child .nm,.ded .row:first-child .amt{font-size:30px;font-family:'Frank Ruhl Libre',serif;font-weight:700}
+.ded .act{text-align:end}.ded .gone .nm,.ded .gone .amt{color:#5b6069}.ded .done{color:#8a5a12;font-weight:600}
+@media (max-width:1020px){#ambGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){#ambGrid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #e6dcc6}
+.fam{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e6dcc6}
+.fam .pic{width:84px;aspect-ratio:1;margin:0}
+.ded .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ded .act{grid-column:1/-1;text-align:start}.ded .row:first-child .nm,.ded .row:first-child .amt{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.big .tile{transition:none}.big .tile:hover{transform:none}}
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;font-weight:600;color:#0d3466}
 .ph img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%;margin-bottom:6px}
 .foot{background:#0d3466;color:#dfe6f2;padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 .foot a{color:#dfe6f2}
-@media (max-width:760px){.nav a:not(.btn){display:none}.hero{min-height:260px}.hero .tx{padding-top:16px;padding-bottom:100px}.hero p,.give .more{display:none}.hero .sub{font-size:13px !important;margin-bottom:6px !important}#total{font-size:36px !important}.bar{margin:12px 0 8px}#ambassadors{padding-top:18px !important}.card{gap:16px}.stats{margin-top:14px;padding-top:12px}.give{flex-direction:row;flex-wrap:wrap;gap:10px}.give .note{flex:1 0 100%;padding:10px 14px}.give .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.25}.give .amb{display:none}.tiers .lora{font-size:17px !important}}
+@media (max-width:760px){.nav a:not(.btn){display:none}.hero{display:flex;flex-direction:column}.hero img{height:auto;aspect-ratio:16/9}.hero .tx{align-self:stretch;padding:12px max(5vw,16px) 20px}.hero h1{font-size:31px}.hero .sub{font-size:15px;margin-bottom:8px}.hero p,.give .more{display:none}.cardwrap{margin-top:16px}#total{font-size:36px !important}.bar{margin:12px 0 8px}#ambassadors{padding-top:32px !important}.card{gap:16px}.stats{margin-top:14px;padding-top:12px}.give{flex-direction:row;flex-wrap:wrap;gap:10px}.give .note{flex:1 0 100%;padding:10px 14px}.give .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.25}.give .amb{display:none}.tiers .lora{font-size:17px !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
@@ -95,76 +110,9 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 @media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
-html[lang=he] .hero .sh{background:linear-gradient(180deg,rgba(8,28,58,0) 20%,rgba(8,28,58,.55) 55%,rgba(8,28,58,.92) 100%),linear-gradient(270deg,rgba(8,28,58,.55),rgba(8,28,58,0) 60%)}
-html[lang=he] .nm[dir=auto]{text-align:right}
-@media (max-width:760px){.top{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
+@media (max-width:760px){.topin{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
 @media (max-width:760px){html[lang=he] .give .btn{border-radius:20px;padding:8px 10px}}
 @media (max-width:480px){.logo .he-mark{display:none}}
-
-/* Design refresh: quieter cards, one content width, building shown without text over it */
-.top{padding:0}
-.topin{max-width:1240px;margin:0 auto;padding:14px max(5vw,16px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.hero{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;background:#0d3466}
-.hero img{position:static;height:clamp(380px,34vw,520px);object-position:center 30%}
-.hero .tx{max-width:none;margin:0;padding-block:32px;padding-inline:calc(max(50vw - 620px,0px) + max(5vw,16px)) clamp(20px,3vw,44px);align-self:center}
-.hero h1{font-size:clamp(34px,3.9vw,56px);line-height:1.08;text-wrap:balance}
-.hero p{text-wrap:pretty}
-.hero p{font-size:18px;margin-top:18px;color:#dfe6f2}
-.hero .sub{font-size:16px;font-weight:600;color:#e8b866;margin-bottom:14px}
-.prog{background:#fbf6ec;border-bottom:1px solid #efe4cc}
-.prog .in{padding-top:30px;padding-bottom:30px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 56px;align-items:center}
-.prog .line{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
-.prog #total{font-size:clamp(38px,4.4vw,52px);line-height:1}
-.prog .facts{margin-inline-start:auto;display:flex;gap:26px;font-size:15px}
-.prog .facts .lora{display:inline;font-size:20px}
-.prog .bar{background:#e9dfc9;margin:16px 0 10px}
-.prog .key{font-size:14px;align-items:center}
-.prog .when{margin-inline-start:auto;color:#0d3466;font-weight:600}
-.in{padding-top:72px;padding-bottom:72px}
-.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
-.sechead>div:first-child{flex:1 1 440px}.sechead p{margin:0;max-width:640px}
-.txt{font-weight:600;color:#0d3466;text-decoration:underline;text-decoration-color:#e8b866;text-decoration-thickness:2px;text-underline-offset:5px}
-.acts{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
-#ambGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
-a.tile.amb{border:0;padding:0;background:none}
-a.tile.amb:hover{box-shadow:none}
-a.tile.amb:hover .nm{text-decoration:underline;text-decoration-color:#e8b866;text-underline-offset:4px}
-a.tile.amb .ph{width:100%;margin:0 0 12px;border-radius:10px}
-a.tile.amb .nm{font-size:18px;text-align:left !important}html[lang=he] a.tile.amb .nm{text-align:right !important}
-.raised{font-size:15px;margin-top:3px}.raised .lora{font-size:18px}
-#ambGrid:not(.all) .tile:nth-child(n+9){display:none}
-#more{display:none;margin:32px auto 0;background:none;font-family:inherit;cursor:pointer}
-.tree{margin-top:0;border-radius:0;background:none;padding:0;gap:32px 64px}
-.tiers{gap:0;border-top:1px solid #d9c79f}
-.tiers{grid-template-columns:1fr}
-.tiers div{background:none;border-radius:0;padding:0;text-align:start}
-.tiers .row{display:grid;grid-template-columns:1fr auto 120px;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #d9c79f;font-size:15px}
-.tiers .row b{font-size:18px;color:#0d3466}.tiers .row .lora{font-size:24px}.tiers .row span.usd2{text-align:end}
-.ded{border-top:1px solid #d9c79f}
-.ded .row{display:grid;grid-template-columns:minmax(0,1fr) 130px 190px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #d9c79f}
-.ded .nm{font-size:19px}.ded .amt{font-size:24px;margin:0}
-.ded .row:first-child .nm,.ded .row:first-child .amt{font-size:30px;font-family:'Frank Ruhl Libre',serif;font-weight:700}
-.ded .act{text-align:end}.ded .sp{background:none}.ded .sp .nm{color:#5b6069}.ded .done{color:#8a5a12;font-weight:600}
-.ded .sp .amt{color:#6a6f78}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.way{background:#fff;border:1px solid #e6dcc6;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.way h3{font-size:22px}.way p{font-size:16px;margin:0 0 10px}.way .btn{margin-top:auto}
-.bank{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:16px}.bank dt{color:#5b6069}.bank dd{margin:0;font-weight:600;color:#0d3466}
-.foot{display:block;padding:0}
-.foot .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px 40px;padding-top:44px;padding-bottom:44px;font-size:15px;line-height:1.9}
-.foot b{color:#fff;font-size:20px}.foot a{text-decoration:none}.foot a:hover{color:#e8b866}.foot .c a{display:block}
-@media (max-width:1020px){#ambGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){
-.in{padding-top:48px;padding-bottom:48px}#ambassadors{padding-top:40px !important}
-.hero{display:flex;flex-direction:column}.hero img{height:auto;aspect-ratio:16/9;flex:none}
-.hero .tx{order:2;margin:0;padding:20px max(5vw,16px) 22px}.hero h1{font-size:31px}.hero .sub{font-size:15px !important}
-.prog .in{grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:22px;gap:16px}.prog .facts{margin:0;width:100%}.prog .when{margin:0}.prog .give .btn{min-height:52px;font-size:15px}
-#ambGrid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #e6dcc6}
-a.tile.amb{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;align-content:center;padding:14px 0;border-bottom:1px solid #e6dcc6;border-radius:0}
-a.tile.amb .ph{grid-row:1/4;width:84px;aspect-ratio:1;margin:0}
-.ded .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ded .act{grid-column:1/-1;text-align:start}.ded .row:first-child .nm,.ded .row:first-child .amt{font-size:25px}
-.ways{grid-template-columns:minmax(0,1fr)}.tiers .row{grid-template-columns:1fr auto}.tiers .row span.usd2{display:none}
-.foot .in{grid-template-columns:1fr}}
 </style>
 <script src="lang.js?v=2026122202"></script>
 </head>
@@ -180,31 +128,40 @@ a.tile.amb .ph{grid-row:1/4;width:84px;aspect-ratio:1;margin:0}
 </div></div>
 
 <div class="hero" id="top">
-  <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows" data-he-alt="הדמיה של הבניין החדש של קול יהודה, עם גשר המוביל אל חלונות מקושתים ומוארים">
-  <div class="tx" style="order:-1">
+  <div class="tx">
     <div class="sub"><span class="l-en">The Carlebach shul of Mitzpe Yericho</span><span class="l-he">בית הכנסת קרליבך במצפה יריחו</span></div>
     <h1><span class="l-en">Bring our tefillot into the light</span><span class="l-he">נוציא את התפילות שלנו אל האור</span></h1>
     <p><span class="l-en">After 20 years in a windowless bomb shelter, we are building a sanctuary right above it, filled with light, song and room for every soul.</span><span class="l-he">אחרי 20 שנה במקלט בלי חלונות, אנחנו בונים ממש מעליו בית כנסת מלא באור ובשירה, עם מקום לכל נשמה.</span></p>
   </div>
+  <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows" data-he-alt="הדמיה של הבניין החדש של קול יהודה, עם גשר המוביל אל חלונות מקושתים ומוארים">
 </div>
 
-<div class="prog"><div class="in">
-  <div>
-    <div class="line">
-      <div class="lora" id="total">₪113,999</div>
-      <div style="font-size:16px"><span class="l-en">raised and pledged of</span><span class="l-he">תרומות והתחייבויות, מתוך יעד של</span> <b id="goal" style="color:#0d3466">₪700,000</b></div>
-      <div class="facts"><span><span class="lora" id="pct">16%</span> <span class="l-en">of our goal</span><span class="l-he">מהיעד שלנו</span></span><span><span class="lora" id="gifts">63</span> <span class="l-en">gifts so far</span><span class="l-he">תרומות עד כה</span></span></div>
+<div class="cardwrap">
+  <div class="card">
+    <div>
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <div class="lora" id="total" style="font-size:clamp(40px,6vw,52px);line-height:1">₪113,999</div>
+        <div style="font-size:15px"><span class="l-en">raised and pledged of</span><span class="l-he">תרומות והתחייבויות, מתוך יעד של</span> <b id="goal" style="color:#0d3466">₪700,000</b></div>
+      </div>
+      <div class="bar"><i id="rec" style="width:4.4%;background:#0d3466"></i><i id="pl" style="width:11.9%;background:#e8b866"></i></div>
+      <div class="key"><span><b style="background:#0d3466"></b><span class="l-en">Received</span><span class="l-he">התקבלו</span> <span id="r">₪31,032</span></span><span><b style="background:#e8b866"></b><span class="l-en">Pledged</span><span class="l-he">התחייבויות</span> <span id="p">₪82,967</span></span></div>
+      <div class="stats">
+        <div><div class="lora" id="pct">16%</div><span class="l-en">of our goal</span><span class="l-he">מהיעד שלנו</span></div>
+        <div><div class="lora" id="gifts">63</div><span class="l-en">gifts so far</span><span class="l-he">תרומות עד כה</span></div>
+        <div id="cdBox"><div class="lora" id="cd">&nbsp;</div><span id="cdLabel"></span></div>
+      </div>
     </div>
-    <div class="bar"><i id="rec" style="width:4.4%;background:#0d3466"></i><i id="pl" style="width:11.9%;background:#e8b866"></i></div>
-    <div class="key"><span><b style="background:#0d3466"></b><span class="l-en">Received</span><span class="l-he">התקבלו</span> <span id="r">₪31,032</span></span><span><b style="background:#e8b866"></b><span class="l-en">Pledged</span><span class="l-he">התחייבויות</span> <span id="p">₪82,967</span></span><span class="when" id="cdBox"><span class="l-en">Crowdfunding December 27 to 31</span><span class="l-he">גיוס ההמונים: 27 עד 31 בדצמבר</span> (<span id="cd"></span> <span id="cdLabel"></span>)</span></div>
+    <div class="col give">
+      <div class="note"><b><span class="l-en">Crowdfunding days: December 27 to 31.</span><span class="l-he">ימי גיוס ההמונים: 27 עד 31 בדצמבר.</span></b> <span class="more"><span class="l-en">Every family takes a goal and shares a personal page with their network.</span><span class="l-he">כל משפחה לוקחת על עצמה יעד ומשתפת עמוד אישי עם המשפחה והחברים.</span></span></div>
+      <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a>
+      <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Donate in dollars (US tax-deductible)</span><span class="l-he">לתרומה בדולרים (מוכרת לצורכי מס בארצות הברית)</span></a>
+      <a class="btn amb" target="_blank" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" data-he-href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he"><span class="l-en">Become an ambassador</span><span class="l-he">הצטרפו כשגרירים</span></a>
+    </div>
   </div>
-  <div class="col give">
-    <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a>
-    <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Donate in dollars (US tax-deductible)</span><span class="l-he">לתרומה בדולרים (מוכרת לצורכי מס בארצות הברית)</span></a>
-  </div>
-</div></div>
+</div>
 
-<div class="in" id="ambassadors">
+
+<div class="in" id="ambassadors" style="padding-top:44px;padding-bottom:24px">
   <div class="sechead">
     <div>
       <h2><span class="l-en">Our ambassadors</span><span class="l-he">השגרירים שלנו</span></h2>
@@ -216,71 +173,35 @@ a.tile.amb .ph{grid-row:1/4;width:84px;aspect-ratio:1;margin:0}
     </div>
   </div>
   <div class="grid" id="ambGrid">
-    <a class="tile amb" href="a/#VQZSqEO31che">
-      <div class="nm" dir="auto">משפחת הרשקוביץ</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪8,048</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
-      <div class="mini"><i style="width:40.2%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSpqn81che">
-      <div class="nm" dir="auto">Yoni &amp; Ariel Miller</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪6,230</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
-      <div class="mini"><i style="width:31.2%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSy7uF1che">
-      <div class="nm" dir="auto">משפחת מוריסון</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪2,760</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div>
-      <div class="mini"><i style="width:13.8%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSwlbx1che">
-      <div class="nm" dir="auto">Starr Family</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪180</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪30,000</div>
-      <div class="mini"><i style="width:0.6%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSH5PY1che">
-      <div class="nm" dir="auto">הרומה לבנין לבית הכנסת קרליבך</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪2,000</div>
-      <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSSXvK1che">
-      <div class="nm" dir="auto">Dj בת אל</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪25,000</div>
-      <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZScKjq1che">
-      <div class="nm" dir="auto">משפחת פרנקו</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span></div>
-      <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
-    <a class="tile amb" href="a/#VQZSk2NA1che">
-      <div class="nm" dir="auto">Eli and Shoshie Melamed and family</div>
-      <div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">₪0</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪5,000</div>
-      <div class="mini"><i style="width:0.0%"></i></div>
-      <span class="visit"><span class="l-en">Visit their page</span><span class="l-he">לעמוד שלהם</span></span>
-    </a>
+    <a class="fam" href="a/#VQZSqEO31che"><img class="pic" src="images/family/windows.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">משפחת הרשקוביץ</div><div class="raised"><span class="lora">₪8,048</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div><div class="mini"><i style="width:40.2%"></i></div></div></a>
+    <a class="fam" href="a/#VQZSpqn81che"><img class="pic" src="images/family/guitar.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">Yoni &amp; Ariel Miller</div><div class="raised"><span class="lora">₪6,230</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div><div class="mini"><i style="width:31.1%"></i></div></div></a>
+    <a class="fam" href="a/#VQZSy7uF1che"><img class="pic" src="images/family/desert.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">משפחת מוריסון</div><div class="raised"><span class="lora">₪2,760</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪20,000</div><div class="mini"><i style="width:13.8%"></i></div></div></a>
+    <a class="fam" href="a/#VQZSwlbx1che"><img class="pic" src="images/family/windows.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">Starr Family</div><div class="raised"><span class="lora">₪180</span> <span class="l-en">of</span><span class="l-he">מתוך</span> ₪30,000</div><div class="mini"><i style="width:0.6%"></i></div></div></a>
+    <a class="fam" href="a/#VQZSH5PY1che"><img class="pic" src="images/family/guitar.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">הרומה לבנין לבית הכנסת קרליבך</div><div class="raised"><span class="l-en">Be the first to give</span><span class="l-he">היו הראשונים לתרום</span></div></div></a>
+    <a class="fam" href="a/#VQZSSXvK1che"><img class="pic" src="images/family/desert.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">Dj בת אל</div><div class="raised"><span class="l-en">Be the first to give</span><span class="l-he">היו הראשונים לתרום</span></div></div></a>
+    <a class="fam" href="a/#VQZScKjq1che"><img class="pic" src="images/family/windows.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">משפחת פרנקו</div><div class="raised"><span class="l-en">Be the first to give</span><span class="l-he">היו הראשונים לתרום</span></div></div></a>
+    <a class="fam" href="a/#VQZSk2NA1che"><img class="pic" src="images/family/guitar.jpg" alt="" loading="lazy"><div><div class="nm" dir="auto">Eli and Shoshie Melamed and family</div><div class="raised"><span class="l-en">Be the first to give</span><span class="l-he">היו הראשונים לתרום</span></div></div></a>
   </div>
-  <button type="button" class="btn amb" id="more"><span class="l-en">Show all <span class="n"></span> families</span><span class="l-he">לכל <span class="n"></span> המשפחות</span></button>
+  <button type="button" class="btn amb" id="more" hidden><span class="l-en">Show all <span class="n"></span> families</span><span class="l-he">לכל <span class="n"></span> המשפחות</span></button>
 </div>
 
-<div class="cream"><div class="in" id="etz-chaim">
+<div class="in" id="etz-chaim" style="padding-bottom:16px">
   <div class="tree">
     <figure style="margin:0"><img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(60,40,10,.25)"><figcaption style="font-size:13px;margin-top:8px;color:#5b4a2a;text-align:center"><span class="l-en">The planned Etz Chaim plaque for the new shul</span><span class="l-he">לוח עץ החיים המתוכנן לבית הכנסת החדש</span></figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:24px">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="margin:0"><span class="l-en">Etz Chaim, the Tree of Life</span><span class="l-he">עץ החיים</span></h2></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="font-size:26px"><span class="l-en">The Etz Chaim · Tree of Life</span><span class="l-he">עץ החיים</span></h3><span class="he l-en" style="font-size:22px;color:#0d3466">עץ חיים</span></div>
       <p style="margin:10px 0 0;font-size:16px"><span class="l-en">A commemorative plaque in the new shul, with roots, branches and leaves honouring the families whose generosity makes this building possible. <i style="font-family:'Frank Ruhl Libre',serif;color:#0d3466">“It is a tree of life to those who hold fast to it”</i> (Mishlei 3:18).</span><span class="l-he">לוח הנצחה בבית הכנסת החדש, עם שורשים, ענפים ועלים, לכבוד המשפחות שבזכות נדיבותן הבניין הזה יקום. <b style="color:#0d3466">״עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ״</b> (משלי ג, יח).</span></p>
     </div>
-    <div class="tiers"><div class="row"><b><span class="l-en">Roots</span><span class="l-he">שורשים</span></b><span class="lora">₪18,000</span><span class="usd2"><span class="l-en">about $6,000</span><span class="l-he">כ־$6,000</span></span></div><div class="row"><b><span class="l-en">Branches</span><span class="l-he">ענפים</span></b><span class="lora">₪10,000</span><span class="usd2"><span class="l-en">about $3,200</span><span class="l-he">כ־$3,200</span></span></div><div class="row"><b><span class="l-en">Leaves</span><span class="l-he">עלים</span></b><span class="lora">₪5,000</span><span class="usd2"><span class="l-en">about $1,600</span><span class="l-he">כ־$1,600</span></span></div></div>
-    <a class="btn nis" href="#give" style="align-self:flex-start"><span class="l-en">Add your family’s name</span><span class="l-he">להוספת שם המשפחה</span></a>
+    <div class="tiers">
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">שורשים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Roots</span><span class="l-he">שורשים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">18,000 NIS</span><span class="l-he">18,000 ₪</span></div><span class="l-en">about $6,000</span><span class="l-he">כ־$6,000</span></div>
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">ענפים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Branches</span><span class="l-he">ענפים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">10,000 NIS</span><span class="l-he">10,000 ₪</span></div><span class="l-en">about $3,200</span><span class="l-he">כ־$3,200</span></div>
+      <div><span class="l-en"><span class="he" style="font-weight:500;color:#0d3466;font-size:15px">עלים</span><br></span><b style="color:#0d3466;font-size:15px"><span class="l-en">Leaves</span><span class="l-he">עלים</span></b><div class="lora" style="font-size:22px;margin-top:6px"><span class="l-en">5,000 NIS</span><span class="l-he">5,000 ₪</span></div><span class="l-en">about $1,600</span><span class="l-he">כ־$1,600</span></div>
+    </div>
     </div>
   </div>
-</div></div>
+</div>
+
 
 <div class="in two" id="story">
   <div>
@@ -295,25 +216,25 @@ a.tile.amb .ph{grid-row:1/4;width:84px;aspect-ratio:1;margin:0}
 </div>
 
 <div class="band">
-<div class="in" id="dedicate" >
+<div class="in" id="dedicate" style="padding-bottom:24px">
   <h2><span class="l-en">Dedication opportunities</span><span class="l-he">אפשרויות הקדשה</span></h2>
   <p style="max-width:720px;margin-bottom:24px"><span class="l-en">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</span><span class="l-he">הקדישו חלק מהבניין על שם אדם יקר. שמו ילווה את המקום שבו הקהילה שלנו תשיר ותתפלל לדורות הבאים.</span></p>
   <div class="ded" id="dedGrid">
-<div class="row"><div class="nm"><span class="l-en">Shul name</span><span class="l-he">שם בית הכנסת</span></div><div class="amt">$180,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
-<div class="row"><div class="nm"><span class="l-en">Women's section</span><span class="l-he">עזרת הנשים</span></div><div class="amt">$30,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
-<div class="row sp"><div class="nm"><span class="l-en">Library</span><span class="l-he">הספרייה</span></div><div class="amt">$15,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
-<div class="row"><div class="nm"><span class="l-en">Accessibility ramp</span><span class="l-he">רמפת הנגישות</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
-<div class="row sp"><div class="nm"><span class="l-en">Washing station for Kohanim</span><span class="l-he">כיור נטילת ידיים לכהנים</span></div><div class="amt">$10,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
-</div>
+    <div class="row"><div class="nm"><span class="l-en">Shul name</span><span class="l-he">שם בית הכנסת</span></div><div class="amt">$180,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Shul%20name"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Women's section</span><span class="l-he">עזרת הנשים</span></div><div class="amt">$30,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Women%27s%20section"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row gone"><div class="nm"><span class="l-en">Library</span><span class="l-he">הספרייה</span></div><div class="amt">$15,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Accessibility ramp</span><span class="l-he">רמפת הנגישות</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Accessibility%20ramp"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row gone"><div class="nm"><span class="l-en">Washing station for Kohanim</span><span class="l-he">כיור נטילת ידיים לכהנים</span></div><div class="amt">$10,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
+  </div>
 </div>
 
-<div class="in" id="give" style="padding-top:0">
+<div class="in" id="give" style="padding-top:32px">
   <h2 style="margin-bottom:22px"><span class="l-en">Ways to give</span><span class="l-he">דרכים לתרום</span></h2>
-<div class="ways">
-<div class="way"><h3><span class="l-en">Online from Israel</span><span class="l-he">תרומה מקוונת בישראל</span></h3><p><span class="l-en">Through Keren Binyamin. Israeli tax receipt.</span><span class="l-he">דרך קרן בנימין. קבלה מוכרת לצורכי מס בישראל.</span></p><a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a></div>
-<div class="way"><h3><span class="l-en">Online in dollars</span><span class="l-he">תרומה מקוונת בדולרים</span></h3><p><span class="l-en">Through The Heart of Israel. US tax-deductible receipt.</span><span class="l-he">דרך The Heart of Israel. קבלה מוכרת לצורכי מס בארצות הברית.</span></p><a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Donate in dollars</span><span class="l-he">לתרומה בדולרים</span></a></div>
-<div class="way"><h3><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></h3><p><span class="l-en">Please write this in the comment:</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span> <bdi class="he" style="color:#0d3466">ביהכ קרליבך מצפה יריחו</bdi></p><a class="btn amb" target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a></div>
-<div class="way"><h3><span class="l-en">Bank transfer in Israel</span><span class="l-he">העברה בנקאית בישראל</span></h3><dl class="bank"><dt><span class="l-en">Beneficiary</span><span class="l-he">המוטב</span></dt><dd><bdi>הקרן לפיתוח מטה בנימין וההתיישבות</bdi></dd><dt><span class="l-en">Bank</span><span class="l-he">בנק</span></dt><dd><span class="l-en">Pagi (52), branch 182</span><span class="l-he">פאג"י (52), סניף 182</span></dd><dt><span class="l-en">Account</span><span class="l-he">חשבון</span></dt><dd>744034</dd><dt><span class="l-en">Transfer reason</span><span class="l-he">סיבת ההעברה</span></dt><dd><bdi>ביהכ קרליבך מצפה יריחו</bdi></dd></dl></div>
+  <div class="grid big">
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online from Israel</span><span class="l-he">תרומה מקוונת בישראל</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through Keren Binyamin. Israeli tax receipt.</span><span class="l-he">דרך קרן בנימין. קבלה מוכרת לצורכי מס בישראל.</span></div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online in dollars</span><span class="l-he">תרומה מקוונת בדולרים</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through The Heart of Israel. US tax-deductible receipt.</span><span class="l-he">דרך The Heart of Israel. קבלה מוכרת לצורכי מס בארצות הברית.</span></div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" class="go"><span class="l-en">Donate in dollars</span><span class="l-he">לתרומה בדולרים</span></a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Please write this in the comment:</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span><div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביהכ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a></div>
+    <div class="tile"><div class="nm" style="font-size:17px"><span class="l-en">Bank transfer in Israel</span><span class="l-he">העברה בנקאית בישראל</span></div><div dir="rtl" style="font-family:Assistant,sans-serif;font-size:15px;line-height:1.7;margin-top:8px">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה: <b style="color:#0d3466">ביהכ קרליבך מצפה יריחו</b></div></div>
   </div>
   <p style="margin:18px 0 0;font-size:15px"><span class="l-en">Considering a major gift? Contact Josh Starr at</span><span class="l-he">שוקלים תרומה גדולה? צרו קשר עם ג׳וש סטאר:</span> <a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a> <span class="l-en">or</span><span class="l-he">או</span> <bdi dir="ltr">052-615-4622</bdi>.</p>
 </div>
@@ -342,11 +263,7 @@ a.tile.amb .ph{grid-row:1/4;width:84px;aspect-ratio:1;margin:0}
   </div>
 </div>
 
-<div class="foot"><div class="in">
-  <div><b class="lora"><span class="l-en">Kol Yehuda</span><span class="l-he">קול יהודה</span></b><br><span class="l-en">The Carlebach shul of Mitzpe Yericho</span><span class="l-he">בית הכנסת קרליבך במצפה יריחו</span></div>
-  <div class="c"><a href="#give"><span class="l-en">Ways to give</span><span class="l-he">דרכים לתרום</span></a><a href="#dedicate"><span class="l-en">Dedications</span><span class="l-he">הקדשות</span></a><a href="#about"><span class="l-en">About the shul</span><span class="l-he">על בית הכנסת</span></a></div>
-  <div class="c"><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a><a href="tel:+972526154622"><bdi dir="ltr">052-615-4622</bdi></a></div>
-</div></div>
+<div class="foot"><span><span class="l-en">Kol Yehuda · Mitzpe Yericho</span><span class="l-he">קול יהודה · מצפה יריחו</span></span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
 <script src="site-config.js?v=2026122101"></script>
 <script>
@@ -355,7 +272,7 @@ function $(i) { return document.getElementById(i); }
 var bi = KYLang.bi; // both languages, the CSS shows one (see lang.js)
 function countdown() {
   var now = new Date(), d, h;
-  if (now < START) { d = Math.ceil((START - now) / 864e5); $('cd').textContent = d; $('cdLabel').innerHTML = d == 1 ? bi('day to go', 'יום להתחלה') : bi('days to go', 'ימים להתחלה'); }
+  if (now < START) { d = Math.ceil((START - now) / 864e5); $('cd').textContent = d; $('cdLabel').innerHTML = d == 1 ? bi('day until crowdfunding', 'יום לגיוס ההמונים') : bi('days until crowdfunding', 'ימים לגיוס ההמונים'); }
   else if (now < END) { h = Math.ceil((END - now) / 36e5); if (h > 48) { $('cd').textContent = Math.ceil(h / 24); $('cdLabel').innerHTML = bi('days left', 'ימים לסיום'); } else { $('cd').textContent = h; $('cdLabel').innerHTML = h == 1 ? bi('hour left', 'שעה לסיום') : bi('hours left', 'שעות לסיום'); } }
   else { $('cdBox').style.display = 'none'; }
 }
@@ -389,10 +306,10 @@ var DED_HE = {
 function showDedications(list) {
   if (!list || !list.length) return;
   $('dedGrid').innerHTML = list.map(function (d) {
-    return '<div class="row' + (d.sponsored ? ' sp' : '') + '"><div class="nm">' + bi(esc(d.name), esc(DED_HE[String(d.name).trim()] || d.name)) +
+    return '<div class="row' + (d.sponsored ? ' gone' : '') + '"><div class="nm">' + bi(esc(d.name), esc(DED_HE[String(d.name).trim()] || d.name)) +
       '</div><div class="amt">' + esc(d.amount) + '</div><div class="act">' +
       (d.sponsored ? '<span class="done">' + bi('Sponsored, thank you', 'נתרם, תודה רבה') + '</span>'
-        : '<a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=' + encodeURIComponent('Dedication: ' + d.name) + '">' + bi('Ask about this dedication', 'לפרטים על ההקדשה') + '</a>') + '</div></div>';
+        : '<a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=' + encodeURIComponent('Dedication: ' + d.name).replace(/'/g, '%27') + '">' + bi('Ask about this dedication', 'לפרטים על ההקדשה') + '</a>') + '</div></div>';
   }).join('');
 }
 function load() {
@@ -417,18 +334,16 @@ function showAmbassadors(groups) {
   $('ambGrid').innerHTML = list.map(function (g) {
     var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
-    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '<img class="ph" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
-    return '<a class="tile amb" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div class="nm" dir="auto">' + esc(name) + '</div>' +
-      '<div class="raised">' + (raised ? '<span class="lora">' + nis(raised) + '</span> ' + (goal ? bi('of', 'מתוך') + ' ' + nis(goal) : bi('raised', 'גויסו')) : bi('Be the first to give', 'היו הראשונים לתרום')) + '</div>' +
-      (raised && goal ? '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div>' : '') + '</a>';
+    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="pic" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '<img class="pic" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
+    return '<a class="fam" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div><div class="nm" dir="auto">' + esc(name) + '</div><div class="raised">' +
+      (raised ? '<span class="lora">' + nis(raised) + '</span> ' + (goal ? bi('of', 'מתוך') + ' ' + nis(goal) : bi('raised', 'גויסו')) : bi('Be the first to give', 'היו הראשונים לתרום')) + '</div>' +
+      (raised && goal ? '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div>' : '') + '</div></a>';
   }).join('');
-  var more = $('more');
-  if (list.length > 8 && !$('ambGrid').classList.contains('all')) {
-    more.style.display = 'flex';
-    more.querySelectorAll('.n').forEach(function (n) { n.textContent = list.length; });
-    more.onclick = function () { $('ambGrid').classList.add('all'); more.style.display = 'none'; };
-  }
+  // Eight families show at first; the button opens the rest.
+  $('more').hidden = list.length <= 8;
+  $('more').querySelectorAll('.n').forEach(function (n) { n.textContent = list.length; });
 }
+$('more').onclick = function () { $('ambGrid').classList.add('all'); this.style.display = 'none'; $('ambGrid').children[8].focus(); };
 var ambPages = {}, ambExtras = {};
 function previewPage(id) { try { return window.KY_PREVIEW ? JSON.parse(sessionStorage.getItem('ky-page-' + id) || 'null') : null; } catch (e) { return null; } }
 Promise.all([
