@@ -9,17 +9,18 @@
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
 <meta property="og:image" content="../images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Montserrat,Heebo,sans-serif;color:#3d4148;background:#fbf6ec}
+body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fbf6ec}
 a{color:#0d3466}
 img{max-width:100%;display:block}
-h1,h2{font-family:Lora,Heebo,serif;font-weight:600;color:#0d3466;line-height:1.15;margin:0}
-.he{font-family:Heebo,sans-serif;font-weight:700}
+h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
+.he{font-family:Assistant,sans-serif;font-weight:700}
+h1 .he,h2 .he{font-family:inherit}
 .top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .top .more{margin-inline-start:auto}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Lora,serif;font-weight:600;font-size:24px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px}
 .top a.more{color:#fff;font-size:14px;font-weight:500;text-decoration:none}
 .top a.more:hover{color:#e8b866}
@@ -33,9 +34,9 @@ h1,h2{font-family:Lora,Heebo,serif;font-weight:600;color:#0d3466;line-height:1.1
 .wrap{max-width:1000px;margin:-80px auto 0;padding:0 max(5vw,16px) 48px;position:relative}
 .card{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 44px}
 .story{font-size:17px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.story:dir(rtl){font-family:Heebo,sans-serif;font-weight:400}
+.story:dir(rtl){font-family:Assistant,sans-serif;font-weight:400}
 .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b0802e;margin-bottom:10px}
-.raised{font-family:Lora,serif;font-weight:600;color:#0d3466;font-size:40px;line-height:1}
+.raised{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;font-size:40px;line-height:1}
 .of{font-size:15px;margin-top:6px}
 .bar{height:16px;border-radius:8px;background:#ece5d6;margin:18px 0 8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b866,#d9a441);border-radius:8px;transition:width 1s ease}
@@ -58,17 +59,15 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
-.lang button{font:600 14px/1 Montserrat,Heebo,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
+.lang button{font:600 14px/1 Assistant,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#0d3466}
 .lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 @media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
-html[lang=he] body{font-family:Heebo,sans-serif}
-html[lang=he] :is(h1,h2,h3,.lora,.amt,.raised){font-family:'Frank Ruhl Libre',Lora,serif;font-weight:700}
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 html[lang=he] #name{text-align:right}
 @media (max-width:480px){.top a.more{display:none}.logo{font-size:21px}.logo .he{font-size:18px}}
 </style>
-<script src="../lang.js?v=2026122201"></script>
+<script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
 <header class="top">
