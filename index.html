@@ -351,15 +351,18 @@ load(); setInterval(load, 5 * 60 * 1000);
 
 // ---- Ambassadors, live from Peach -------------------------------------------
 // Each card links to the ambassador's personal page (a/#<Peach link id>).
+// Families without a photo take turns with these pictures.
+var FAMILY_IMAGES = ['windows.jpg', 'guitar.jpg', 'desert.jpg'];
 function showAmbassadors(groups) {
   var list = Object.keys(groups || {}).map(function (k) { return groups[k]; }).filter(function (g) { return g.linkId; });
   if (!list.length) return;
   function tot(g) { return (Number(g.donationSum) || 0) + (Number((ambExtras[g.linkId] || {}).nis) || 0); }
   list.sort(function (a, b) { return tot(b) - tot(a); });
+  var noPhoto = 0;
   $('ambGrid').innerHTML = list.map(function (g) {
     var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
-    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '';
+    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="ph" src="' + esc(page.photo) + '" alt="" loading="lazy">' : '<img class="ph" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
     return '<a class="tile amb" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div class="nm" dir="auto">' + esc(name) + '</div>' +
       '<div style="font-size:14px;margin-top:6px"><span class="lora" style="font-size:20px">' + nis(raised) + '</span>' + (goal ? ' of ' + nis(goal) : '') + '</div>' +
       '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="visit">Visit their page</span></a>';
