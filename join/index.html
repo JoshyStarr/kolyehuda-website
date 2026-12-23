@@ -160,7 +160,7 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   </div>
 </div>
 
-<script src="../site-config.js?v=2026122101"></script>
+<script src="../site-config.js?v=2026122301"></script>
 <script>
 var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
 var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
@@ -217,7 +217,7 @@ function showMatch(k) {
   matched = k;
   var g = k && groups[k];
   if (g) {
-    var goal = Number(g.groupGoal) || 0;
+    var goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0;
     var who = '<bdi>' + esc((g.groupName || '').trim()) + '</bdi>';
     $('found').innerHTML = bi(
       '✓ Found your Peach page: ' + who + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.',

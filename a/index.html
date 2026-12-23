@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="../site-config.js?v=2026122101"></script>
+<script src="../site-config.js?v=2026122301"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
@@ -211,7 +211,7 @@ async function showProgress(d) {
     var g = findGroup(stats.campaignGroups, d);
     if (!g) { $('prog').hidden = true; return; }
     var extra = ((await getPages()).extras || {})[g.linkId] || {};
-    var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number(g.groupGoal) || 0;
+    var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0;
     var count = (Number(g.donationCount) || 0) + (Number(extra.count) || 0);
     document.getElementById('raised').textContent = fmt(raised);
     if (goal > 0) {

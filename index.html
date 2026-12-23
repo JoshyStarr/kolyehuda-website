@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="site-config.js?v=2026122101"></script>
+<script src="site-config.js?v=2026122301"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
@@ -385,7 +385,7 @@ function showAmbassadors(groups) {
   list.sort(function (a, b) { return tot(b) - tot(a); });
   var noPhoto = 0;
   $('ambGrid').innerHTML = list.map(function (g) {
-    var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
+    var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
     var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="pic" alt="" loading="lazy"' + photoSizes(page.photo) + ' src="' + esc(page.photo) + '" onerror="photoFailed(this)">' : '<img class="pic" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
     return '<a class="fam" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div><div class="nm" dir="auto">' + esc(name) + '</div><div class="raised">' +
