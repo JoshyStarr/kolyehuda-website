@@ -135,7 +135,7 @@ html[lang=he] #name{text-align:right}
 
 <footer><span class="l-en">Kol Yehuda · Carlebach shul of Mitzpe Yericho</span><span class="l-he">קול יהודה · בית הכנסת קרליבך במצפה יריחו</span> · <a href="../"><span class="l-en">kolyehuda website</span><span class="l-he">לאתר קול יהודה</span></a></footer>
 
-<script src="../site-config.js?v=2026122101"></script>
+<script src="../site-config.js?v=2026122301"></script>
 <script>
 var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
 var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
@@ -208,7 +208,7 @@ async function showProgress(d) {
     var g = findGroup(stats.campaignGroups, d);
     if (!g) return;
     var extra = ((await getPages()).extras || {})[g.linkId] || {};
-    var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number(g.groupGoal) || 0;
+    var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0;
     var count = (Number(g.donationCount) || 0) + (Number(extra.count) || 0);
     document.getElementById('raised').textContent = fmt(raised);
     if (goal > 0) {

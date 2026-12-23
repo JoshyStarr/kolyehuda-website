@@ -293,7 +293,7 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
 
 <div class="foot"><span><span class="l-en">Kol Yehuda · Mitzpe Yericho</span><span class="l-he">קול יהודה · מצפה יריחו</span></span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
-<script src="site-config.js?v=2026122101"></script>
+<script src="site-config.js?v=2026122301"></script>
 <script>
 var START = new Date('2026-12-27T00:00:00+02:00'), END = new Date('2027-01-01T00:00:00+02:00');
 function $(i) { return document.getElementById(i); }
@@ -367,7 +367,7 @@ function showAmbassadors(groups) {
   list.sort(function (a, b) { return tot(b) - tot(a); });
   var noPhoto = 0;
   $('ambGrid').innerHTML = list.map(function (g) {
-    var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
+    var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
     var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="pic" src="' + esc(page.photo) + '" alt="" loading="lazy" onerror="photoFailed(this)">' : '<img class="pic" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
     return '<a class="fam" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div><div class="nm" dir="auto">' + esc(name) + '</div><div class="raised">' +
