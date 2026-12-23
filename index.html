@@ -8,7 +8,9 @@
 <meta property="og:title" content="Help build Kol Yehuda, Mitzpe Yericho">
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
 <meta property="og:image" content="images/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -29,12 +31,18 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .blue{background:url(images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
 .blue h2{color:#fff}.blue p a{color:#fff}
 .top{background:#0d3b6f}
-.logo{flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-size:26px}
+.logo{flex:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:'Frank Ruhl Libre',serif}
+.logo img{display:block;width:auto;height:72px}
+.logo b,.logo i{display:block;font-style:normal;line-height:1.1}
+.logo b{font-size:27px;font-weight:500}
+.logo i{text-align:left;font-size:18px;font-weight:500;color:#e8b866;margin-top:3px}
+html[lang=he] .logo i{text-align:right}
+@media (max-width:480px){.logo{gap:9px}.logo img{height:50px}.logo b{font-size:23px}.logo i{font-size:16px}}
 .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500}
 .nav a:hover{color:#e8b866}
 .nav .btn{min-height:40px;font-size:14px;background:#e8b866;color:#0d3466}
-.topin{max-width:1240px;margin:0 auto;padding:14px max(5vw,16px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topin{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);color:#fff}
 .hero img{width:100%;height:clamp(360px,31vw,520px);object-fit:cover;object-position:center 30%}
 .hero .tx{align-self:center;padding-block:28px;padding-inline:calc(max(50vw - 620px,0px) + max(5vw,16px)) clamp(20px,3vw,44px)}
@@ -122,7 +130,6 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 @media (max-width:760px){.topin{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
 @media (max-width:760px){html[lang=he] .give .btn{padding:8px 10px}}
-@media (max-width:480px){.logo .he-mark{display:none}}
 @media (max-width:1020px){.etz{display:block}.etz>img{height:auto;min-height:0}.etz .tx{padding:28px max(5vw,16px) 40px}}
 </style>
 <script src="lang.js?v=2026122202"></script>
@@ -136,7 +143,7 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
 <body>
 
 <div class="top"><div class="topin">
-  <a class="logo" href="#top"><span class="l-en"><span style="font-weight:300">Kol</span> <b>Yehuda</b></span><span class="he he-mark l-en" style="font-size:18px;color:#e8b866">קול יהודה</span><span class="he l-he">קול יהודה</span></a>
+  <a class="logo" href="#top"><picture><source media="(max-width:480px)" srcset="images/logo-small.svg"><img src="images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a>
   <div class="nav">
     <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
     <a href="#story"><span class="l-en">Our story</span><span class="l-he">הסיפור שלנו</span></a><a href="#etz-chaim"><span class="l-en">Etz Chaim</span><span class="l-he">עץ החיים</span></a><a href="#dedicate"><span class="l-en">Dedications</span><span class="l-he">הקדשות</span></a><a href="#about"><span class="l-en">About the shul</span><span class="l-he">על בית הכנסת</span></a><a href="#mitzpe"><span class="l-en">Mitzpe Yericho</span><span class="l-he">מצפה יריחו</span></a>
