@@ -8,7 +8,8 @@
 <meta property="og:title" content="Kol Yehuda building campaign: all the links">
 <meta property="og:description" content="Website, ambassador sign-up, family pages, brochures and ways to give, in one place.">
 <meta property="og:image" content="../images/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -17,9 +18,14 @@ a{color:#0d3466}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Assistant,sans-serif}
 h1 .he,h2 .he{font-family:inherit}
-.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
-.logo .he{color:#e8b866;font-size:20px;font-weight:700}
+.top{background:#0d3466;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{flex:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:'Frank Ruhl Libre',serif}
+.logo img{display:block;width:auto;height:72px}
+.logo b,.logo i{display:block;font-style:normal;line-height:1.1}
+.logo b{font-size:27px;font-weight:500}
+.logo i{text-align:left;font-size:18px;font-weight:500;color:#e8b866;margin-top:3px}
+html[lang=he] .logo i{text-align:right}
+@media (max-width:480px){.logo{gap:9px}.logo img{height:50px}.logo b{font-size:23px}.logo i{font-size:16px}}
 .wrap{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 48px}
 .blue{background:url(../images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
 .blue h1{color:#fff;font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;line-height:1.1;text-wrap:balance}
@@ -67,7 +73,7 @@ html[lang=he] .url{direction:ltr;text-align:right}
 <script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
-<div class="top"><a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he" dir="rtl">קול יהודה</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
+<div class="top"><a class="logo" href="../"><img src="../images/logo-flame.svg" width="50" height="72" alt=""><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
 <div class="blue"><div class="wrap intro">
     <h1><span class="l-en">All the campaign links in one place</span><span class="l-he">כל הקישורים של הקמפיין במקום אחד</span></h1>
     <div class="he l-en" dir="rtl">כל הקישורים של הקמפיין במקום אחד</div>

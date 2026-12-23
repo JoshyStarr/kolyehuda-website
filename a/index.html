@@ -8,7 +8,8 @@
 <meta property="og:title" content="Help build Kol Yehuda, Mitzpe Yericho">
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
 <meta property="og:image" content="../images/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -18,10 +19,15 @@ img{max-width:100%;display:block}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Assistant,sans-serif;font-weight:700}
 h1 .he,h2 .he{font-family:inherit}
-.top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.top{background:#0d3466;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .top .more{margin-inline-start:auto}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
-.logo .he{color:#e8b866;font-size:20px}
+.logo{flex:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:'Frank Ruhl Libre',serif}
+.logo img{display:block;width:auto;height:72px}
+.logo b,.logo i{display:block;font-style:normal;line-height:1.1}
+.logo b{font-size:27px;font-weight:500}
+.logo i{text-align:left;font-size:18px;font-weight:500;color:#e8b866;margin-top:3px}
+html[lang=he] .logo i{text-align:right}
+@media (max-width:480px){.logo{gap:9px}.logo img{height:50px}.logo b{font-size:23px}.logo i{font-size:16px}}
 .top a.more{color:#fff;font-size:14px;font-weight:500;text-decoration:none}
 .top a.more:hover{color:#e8b866}
 .blue{background:url(../images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
@@ -66,14 +72,14 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 @media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 html[lang=he] #name{text-align:right}
-@media (max-width:480px){.top a.more{display:none}.logo{font-size:21px}.logo .he{font-size:18px}}
+@media (max-width:480px){.top a.more{display:none}}
 @media (max-width:760px){.hero{display:flex;flex-direction:column}.hero>img{height:auto;aspect-ratio:16/9}.hero .tx{align-self:stretch;padding:16px max(5vw,16px) 20px}.hero p{font-size:16px;margin-top:10px}.wrap{margin-top:16px}}
 </style>
 <script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he">קול יהודה</span></a>
+  <a class="logo" href="../"><img src="../images/logo-flame.svg" width="50" height="72" alt=""><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a>
   <a class="more" href="../"><span class="l-en">About the building project</span><span class="l-he">על פרויקט הבנייה</span></a>
   <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
 </header>
