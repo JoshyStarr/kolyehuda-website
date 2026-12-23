@@ -9,10 +9,10 @@
 <meta property="og:description" content="After 20 years in a windowless bomb shelter, we are building a sanctuary filled with light, right above it.">
 <meta property="og:image" content="../images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fbf6ec}
+body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fff}
 a{color:#0d3466}
 img{max-width:100%;display:block}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
@@ -24,37 +24,38 @@ h1 .he,h2 .he{font-family:inherit}
 .logo .he{color:#e8b866;font-size:20px}
 .top a.more{color:#fff;font-size:14px;font-weight:500;text-decoration:none}
 .top a.more:hover{color:#e8b866}
-.hero{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,58,.05) 15%,rgba(8,28,58,.6) 55%,rgba(8,28,58,.94) 100%)}
-.hero .tx{position:relative;width:100%;max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) 110px}
-.place{display:inline-block;background:rgba(232,184,102,.95);color:#0d3466;border-radius:999px;padding:5px 16px;margin-bottom:14px;font-weight:700;font-size:15px;letter-spacing:.02em}
-.hero h1{color:#fff;font-size:clamp(32px,6vw,52px)}
-.hero p{font-size:18px;line-height:1.55;margin:12px 0 0;max-width:640px}
-.wrap{max-width:1000px;margin:-80px auto 0;padding:0 max(5vw,16px) 48px;position:relative}
-.card{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 44px}
+.blue{background:url(../images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
+.blue h1{color:#fff;font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;line-height:1.1;text-wrap:balance}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.hero>img{width:100%;height:clamp(320px,29vw,440px);object-fit:cover;object-position:center 30%}
+.hero .tx{align-self:center;padding-block:28px;padding-inline:calc(max(50vw - 500px,0px) + max(5vw,16px)) clamp(20px,3vw,44px)}
+.place{font-weight:600;font-size:16px;color:#f3dfb6;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,4.6vw,60px)}
+.hero p{font-size:18px;line-height:1.5;margin:14px 0 0;color:#dfe6f2;text-wrap:pretty}
+.wrap{max-width:1000px;margin:24px auto 0;padding:0 max(5vw,16px) 48px}
+.card{background:#fff;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 44px}
 .story{font-size:17px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .story:dir(rtl){font-family:Assistant,sans-serif;font-weight:400}
-.lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b0802e;margin-bottom:10px}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a5a12;margin-bottom:10px}
 .raised{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;font-size:40px;line-height:1}
 .of{font-size:15px;margin-top:6px}
-.bar{height:16px;border-radius:8px;background:#ece5d6;margin:18px 0 8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b866,#d9a441);border-radius:8px;transition:width 1s ease}
+.bar{height:16px;background:#fff;margin:18px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e8b866;transition:width 1s ease}
 .small{font-size:13px;color:#6b7079}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:3px;font-weight:600;font-size:17px;text-decoration:none;text-align:center;margin-top:12px}
 .btn.main{background:#0d3466;color:#fff;font-size:18px;min-height:58px}
 .btn.main:hover{background:#163f78}
 .btn.us{background:#e8b866;color:#0d3466}
 .btn.ghost{border:2px solid #0d3466;color:#0d3466}
 a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .side{display:flex;flex-direction:column}
-.side .prog{background:#fbf6ec;border-radius:14px;padding:20px;margin-bottom:8px}
+.side .prog{background:#f5e9d3;padding:20px;margin-bottom:8px}
 .about{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:center}
-.about img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about img{;aspect-ratio:4/3;object-fit:cover;width:100%}
 .about p{font-size:16px;line-height:1.65;margin:0 0 12px}
-.err{max-width:640px;margin:60px auto;background:#fff;border-radius:18px;padding:32px;text-align:center;box-shadow:0 18px 50px rgba(13,52,102,.12)}
+.err{max-width:640px;margin:60px auto;background:#fff;padding:32px;text-align:center;box-shadow:0 18px 50px rgba(13,52,102,.12)}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
-.fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;border-radius:14px;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
+.fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
 [hidden]{display:none !important}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
@@ -66,6 +67,7 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 html[lang=he] #name{text-align:right}
 @media (max-width:480px){.top a.more{display:none}.logo{font-size:21px}.logo .he{font-size:18px}}
+@media (max-width:760px){.hero{display:flex;flex-direction:column}.hero>img{height:auto;aspect-ratio:16/9}.hero .tx{align-self:stretch;padding:16px max(5vw,16px) 20px}.hero p{font-size:16px;margin-top:10px}.wrap{margin-top:16px}}
 </style>
 <script src="../lang.js?v=2026122202"></script>
 </head>
@@ -77,14 +79,13 @@ html[lang=he] #name{text-align:right}
 </header>
 
 <main id="page" hidden>
-  <section class="hero">
-    <img src="../images/hero.jpg" alt="Drawing of the new Kol Yehuda shul building" data-he-alt="הדמיה של הבניין החדש של בית הכנסת קול יהודה">
-    <div class="sh"></div>
+  <section class="hero blue">
     <div class="tx">
-      <span class="place"><span class="l-en">Mitzpe Yericho · מצפה יריחו</span><span class="l-he">מצפה יריחו</span></span>
+      <div class="place"><span class="l-en">Mitzpe Yericho</span><span class="l-he">מצפה יריחו</span></div>
       <h1 id="name" dir="auto"></h1>
       <p><span class="l-en">is helping build Kol Yehuda, our Carlebach shul, a sanctuary filled with light above the bomb shelter that has been our home for 20 years.</span><span class="l-he">שותפים לבניית קול יהודה, בית הכנסת קרליבך שלנו: בית כנסת מלא באור, מעל המקלט שהיה לנו לבית במשך 20 שנה.</span></p>
     </div>
+    <img src="../images/hero.jpg" alt="Drawing of the new Kol Yehuda shul building" data-he-alt="הדמיה של הבניין החדש של בית הכנסת קול יהודה">
   </section>
   <div class="wrap">
     <div class="card">
