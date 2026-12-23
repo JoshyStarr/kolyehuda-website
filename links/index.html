@@ -9,10 +9,10 @@
 <meta property="og:description" content="Website, ambassador sign-up, family pages, brochures and ways to give, in one place.">
 <meta property="og:image" content="../images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fbf6ec}
+body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fff}
 a{color:#0d3466}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Assistant,sans-serif}
@@ -20,15 +20,18 @@ h1 .he,h2 .he{font-family:inherit}
 .top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px;font-weight:700}
-.wrap{max-width:760px;margin:0 auto;padding:30px max(5vw,16px) 48px}
-.intro h1{font-size:clamp(28px,5vw,40px)}
-.intro .he{font-size:19px;color:#0d3466;font-weight:500;margin-top:6px}
+.wrap{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 48px}
+.blue{background:url(../images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
+.blue h1{color:#fff;font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;line-height:1.1;text-wrap:balance}
+.blue .wrap{padding-top:40px;padding-bottom:40px}
+.intro h1{font-size:clamp(34px,5vw,50px)}
+.intro .he{font-size:19px;text-align:left;color:#f3dfb6;font-weight:500;margin-top:6px}
 .intro p{font-size:16px;line-height:1.6;margin:12px 0 0}
 h2{font-size:22px;margin:32px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 .he{font-size:17px;color:#a07a2c;font-weight:700}
-.row{display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(13,52,102,.10);padding:16px 18px;margin-top:10px;text-decoration:none;color:inherit;border:1.5px solid transparent;transition:border-color .15s}
+.row{display:flex;gap:16px;align-items:center;background:#fff;box-shadow:0 8px 24px rgba(13,52,102,.10);padding:16px 18px;margin-top:10px;text-decoration:none;color:inherit;border:1.5px solid transparent;transition:border-color .15s}
 a.row:hover{border-color:#e8b866}
-.ic{flex:none;width:44px;height:44px;border-radius:12px;background:#0d3466;color:#e8b866;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ic{flex:none;width:44px;height:44px;background:#0d3466;color:#e8b866;display:flex;align-items:center;justify-content:center;font-size:22px}
 .tx{flex:1}
 .nm{font-weight:700;color:#0d3466;font-size:17px}
 .nm .he{font-weight:700;color:#a07a2c;font-size:16px;margin-inline-start:6px}
@@ -36,12 +39,13 @@ a.row:hover{border-color:#e8b866}
 .url{font-size:13px;color:#6b7079;margin-top:4px;word-break:break-all}
 .go{flex:none;font-weight:700;color:#0d3466;font-size:22px}
 .soon{opacity:.65}
-.soon .tag{display:inline-block;background:#fdf3e1;border:1px solid #ecd3a3;color:#6b4b12;border-radius:20px;font-size:12px;padding:2px 10px;margin-inline-start:8px;font-weight:600;vertical-align:middle}
+.soon .tag{display:inline-block;background:#fdf3e1;border:1px solid #ecd3a3;color:#6b4b12;font-size:12px;padding:2px 10px;margin-inline-start:8px;font-weight:600;vertical-align:middle}
 .bank{font-family:Assistant,sans-serif;font-size:15px;line-height:1.75;margin-top:6px}
 .bank b{color:#0d3466}
 .foot{margin-top:34px;font-size:14px;color:#6b7079;text-align:center;line-height:1.6}
 @media print{
   body{background:#fff}
+  .blue{background:none;color:#0d3466}.blue h1,.intro .he{color:#0d3466}
   .wrap{padding:16px 0}
   .row{box-shadow:none;border:1px solid #ddd2bb;break-inside:avoid;padding:10px 14px}
   h2{margin-top:18px}
@@ -64,13 +68,13 @@ html[lang=he] .url{direction:ltr;text-align:right}
 </head>
 <body>
 <div class="top"><a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he" dir="rtl">קול יהודה</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
-<div class="wrap">
-  <div class="intro">
+<div class="blue"><div class="wrap intro">
     <h1><span class="l-en">All the campaign links in one place</span><span class="l-he">כל הקישורים של הקמפיין במקום אחד</span></h1>
     <div class="he l-en" dir="rtl">כל הקישורים של הקמפיין במקום אחד</div>
     <p><span class="l-en">Everything you need for the Kol Yehuda (Carlebach shul) building campaign in Mitzpe Yericho. Tap any line to open it.</span><span class="l-he">כל מה שצריך למבצע הבנייה של קול יהודה (בית הכנסת קרליבך) במצפה יריחו. לחצו על שורה כדי לפתוח אותה.</span></p>
-  </div>
+</div></div>
 
+<div class="wrap">
   <h2><span class="l-en">1. Learn about the project</span><span class="l-he">1. על הפרויקט</span> <span class="he l-en" dir="rtl">על הפרויקט</span></h2>
   <a class="row" href="https://kolyehuda.mitzpe.exclusivewebsite.online" data-he-href="https://kolyehuda.mitzpe.exclusivewebsite.online/he/" target="_blank">
     <div class="ic">🏠</div>

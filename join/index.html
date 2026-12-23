@@ -10,10 +10,10 @@
 <meta property="og:image" content="../images/hero.jpg">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3466'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8b866' font-family='Arial' font-weight='700'%3EKY%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fbf6ec}
+body{margin:0;font-family:Assistant,sans-serif;color:#3d4148;background:#fff}
 a{color:#0d3466}
 h1,h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466;line-height:1.15;margin:0}
 .he{font-family:Assistant,sans-serif}
@@ -21,25 +21,28 @@ h1 .he,h2 .he{font-family:inherit}
 .top{background:#0d3466;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-family:Assistant,sans-serif;font-weight:600;font-size:24px}
 .logo .he{color:#e8b866;font-size:20px;font-weight:700}
-.wrap{max-width:720px;margin:0 auto;padding:36px max(5vw,16px) 56px}
-.intro h1{font-size:clamp(28px,5vw,40px)}
-.intro .he{font-size:19px;color:#0d3466;font-weight:500;margin-top:6px}
+.wrap{max-width:720px;margin:0 auto;padding:8px max(5vw,16px) 56px}
+.blue{background:url(../images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
+.blue h1{color:#fff;font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;line-height:1.1;text-wrap:balance}
+.blue .wrap{padding-top:40px;padding-bottom:40px}
+.intro h1{font-size:clamp(34px,5vw,50px)}
+.intro .he{font-size:19px;color:#f3dfb6;font-weight:500;margin-top:6px}
 .intro p{font-size:16px;line-height:1.6;margin:14px 0 0}
-.card{background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(13,52,102,.14);padding:clamp(20px,4vw,34px);margin-top:24px}
+.card{background:#fff;box-shadow:0 14px 40px rgba(13,52,102,.14);padding:clamp(20px,4vw,34px);margin-top:24px}
 .step{display:flex;gap:14px;align-items:flex-start}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:#e8b866;color:#0d3466;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
 label{display:block;font-weight:600;color:#0d3466;font-size:16px}
 label .he{font-weight:500;color:#6b7079;font-size:15px;margin-inline-start:6px}
 .hint{font-size:14px;color:#6b7079;line-height:1.5;margin:4px 0 10px}
-input,textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfb8;border-radius:10px;background:#fff;color:#22262c}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfb8;background:#fff;color:#22262c}
 textarea{min-height:170px;resize:vertical;line-height:1.6}
 input:focus,textarea:focus,select:focus{outline:none;border-color:#0d3466;box-shadow:0 0 0 3px rgba(232,184,102,.5)}
 .field{margin-top:26px}
 .field:first-child{margin-top:0}
-.found{margin-top:10px;background:#eef6ee;border:1px solid #bcd9bc;border-radius:10px;padding:10px 14px;font-size:14px;color:#24552a}
-.warn{margin-top:10px;background:#fdf3e1;border:1px solid #ecd3a3;border-radius:10px;padding:10px 14px;font-size:14px;color:#6b4b12}
+.found{margin-top:10px;background:#eef6ee;border:1px solid #bcd9bc;padding:10px 14px;font-size:14px;color:#24552a}
+.warn{margin-top:10px;background:#fdf3e1;border:1px solid #ecd3a3;padding:10px 14px;font-size:14px;color:#6b4b12}
 .count{text-align:end;font-size:12px;color:#8a8f98;margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:3px;font:inherit;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer}
 .btn.main{background:#0d3466;color:#fff;width:100%;margin-top:28px}
 .btn.main:hover{background:#163f78}
 .btn.gold{background:#e8b866;color:#0d3466}
@@ -48,12 +51,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#0d3466;box-sh
 a:focus-visible,button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .err{color:#a3261b;font-size:14px;margin-top:6px}
 .done h2{font-size:28px}
-.linkbox{margin-top:14px;background:#fbf6ec;border:1px dashed #d9b46b;border-radius:10px;padding:12px 14px;font-size:13px;word-break:break-all;color:#0d3466;max-height:96px;overflow:auto}
+.linkbox{margin-top:14px;background:#fbf6ec;border:1px dashed #d9b46b;padding:12px 14px;font-size:13px;word-break:break-all;color:#0d3466;max-height:96px;overflow:auto}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:16px}
 .tips{margin-top:18px;font-size:14px;line-height:1.6}
 .tips li{margin-bottom:6px}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-label.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px dashed #d9b46b;background:#fbf6ec;color:#0d3466;font-weight:600;font-size:15px;cursor:pointer}
+label.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:3px;border:2px dashed #d9b46b;background:#fbf6ec;color:#0d3466;font-weight:600;font-size:15px;cursor:pointer}
 .vh:focus-visible + *, label.pick:focus-within{outline:3px solid #e8b866}
 button[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none !important}
@@ -71,12 +74,12 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 <body>
 <header class="top"><a class="logo" href="../"><span class="l-en">Kol Yehuda</span> <span class="he">קול יהודה</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></header>
 
-<div class="wrap">
-  <div class="intro">
+<div class="blue"><div class="wrap intro">
     <h1><span class="l-en">Make your ambassador page</span><span class="l-he">יצירת עמוד שגריר אישי</span></h1>
     <p><span class="l-en">Thank you for being an ambassador for our new shul! Fill in the details below and you will get your own personal page, with your story, your progress bar and a donate button that counts every gift toward your goal. It takes about two minutes.</span><span class="l-he">תודה שאתם שגרירים של בית הכנסת החדש! מלאו את הפרטים וקבלו עמוד אישי עם הסיפור שלכם, מד התקדמות וכפתור תרומה שסופר כל תרומה ליעד שלכם. זה לוקח בערך שתי דקות. אפשר לכתוב בעברית או באנגלית.</span></p>
-  </div>
+</div></div>
 
+<div class="wrap">
   <form class="card" id="form" novalidate>
     <div class="field">
       <div class="step"><span class="num">1</span><div style="flex:1">
