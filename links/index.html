@@ -67,7 +67,7 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang button[aria-pressed=true]{background:#fff;color:#0d3466}
 .lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 @media print{.lang{display:none}}
-@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+@media (max-width:480px){html:not([lang=he]) .lang button[data-lang=en],html[lang=he] .lang button[data-lang=he]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 html[lang=he] .url{direction:ltr;text-align:right}
 </style>
