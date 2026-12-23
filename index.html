@@ -23,42 +23,45 @@ p{margin:0 0 14px;font-size:17px;line-height:1.65}
 .lora{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#0d3466}
 .he{font-family:Assistant,sans-serif;font-weight:700}
 h1 .he,h2 .he{font-family:inherit}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:3px;font-weight:600;font-size:16px;text-decoration:none;text-align:center}
 .nis{background:#0d3466;color:#fff}.usd{background:#e8b866;color:#0d3466}.amb{border:2px solid #0d3466;color:#0d3466}
 a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
-.top{background:#0d3466}
+.blue{background:url(images/arches.svg) center/cover,radial-gradient(ellipse 75% 110% at 50% 45%,#2967b0 0%,#1e579a 50%,#0d3b6f 100%);background-color:#0d3b6f;color:#fff}
+.blue h2{color:#fff}.blue p a{color:#fff}
+.top{background:#0d3b6f}
 .logo{flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;font-size:26px}
 .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500}
 .nav a:hover{color:#e8b866}
 .nav .btn{min-height:40px;font-size:14px;background:#e8b866;color:#0d3466}
 .topin{max-width:1240px;margin:0 auto;padding:14px max(5vw,16px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:#0d3466;color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);color:#fff}
 .hero img{width:100%;height:clamp(360px,31vw,520px);object-fit:cover;object-position:center 30%}
 .hero .tx{align-self:center;padding-block:28px;padding-inline:calc(max(50vw - 620px,0px) + max(5vw,16px)) clamp(20px,3vw,44px)}
-.hero .sub{font-size:16px;font-weight:600;color:#e8b866;margin-bottom:14px}
+.hero .sub{font-size:16px;font-weight:600;color:#f3dfb6;margin-bottom:14px}
 .hero h1{color:#fff;font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(38px,4.5vw,65px);line-height:1.08;text-wrap:balance}
 .hero p{font-size:18px;line-height:1.5;margin:16px 0 0;color:#dfe6f2;text-wrap:pretty}
 .cardwrap{max-width:1240px;margin:24px auto 0;padding:0 max(5vw,16px)}
-.card{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(18px,2vw,26px) clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;align-items:center}
-.bar{height:16px;border-radius:8px;background:#ece5d6;margin:20px 0 10px;display:flex;overflow:hidden}
+.card{background:#fff;box-shadow:0 18px 50px rgba(13,52,102,.18);padding:clamp(18px,2vw,26px) clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;align-items:center}
+.bar{height:16px;background:#ece5d6;margin:20px 0 10px;display:flex;overflow:hidden}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid #ece5d6;padding-top:16px;font-size:13px}
 .stats .lora{font-size:30px}
-.note{background:#f5e9d3;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:#0d3466}
+.note{background:#f5e9d3;padding:14px 16px;font-size:14px;line-height:1.5;color:#0d3466}
 .col{display:flex;flex-direction:column;gap:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
-.tile{border:1px solid #e6dcc6;border-radius:14px;padding:18px;background:#fff}
+.tile{padding:18px;background:#fff;color:#3d4148}
 .nm{font-weight:600;font-size:16px;color:#0d3466}
-.mini{height:8px;border-radius:4px;background:#ece5d6;margin:10px 0 6px;overflow:hidden}.mini i{display:block;height:100%;background:#e8b866}
+.mini{height:8px;background:#ece5d6;margin:10px 0 6px;overflow:hidden}.mini i{display:block;height:100%;background:#e8b866}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px;align-items:center}
-.vision{font-family:Bellefair,'Frank Ruhl Libre',serif;font-size:clamp(27px,3.1vw,42px);line-height:1.25;color:#0d3466;max-width:1000px;margin:0 0 44px;text-wrap:pretty}
+.visionband .in{padding-top:64px;padding-bottom:64px}
+.vision{font-family:Bellefair,'Frank Ruhl Libre',serif;font-size:clamp(27px,3.1vw,42px);line-height:1.25;max-width:1000px;margin:0;text-wrap:pretty}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}
-.pair img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;width:100%;margin-bottom:8px}
+.pair img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:8px}
 .amt{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:28px;color:#0d3466;margin-top:4px}
-.tree{background:#f5e9d3;border-radius:18px;padding:clamp(20px,3vw,34px);margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;align-items:center}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;align-items:center}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tiers div{background:#fff;border-radius:12px;padding:16px 6px;text-align:center;font-size:13px}
+.tiers div{background:#fff;padding:16px 6px;text-align:center;font-size:13px}
 .cream{background:#f5e9d3}
 .mitzpe{position:relative;min-height:clamp(520px,48vw,600px);display:flex;align-items:flex-start;overflow:hidden}
 .mitzpe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
@@ -66,13 +69,12 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .mitzpe .tx{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
 .mitzpe h2{font-size:clamp(34px,5vw,54px);color:#fff}
 .mitzpe p{max-width:580px;color:#fff;font-size:18px;text-shadow:0 1px 8px rgba(8,28,58,.5)}
-.band{background:#fbf6ec;border-top:1px solid #efe4cc;border-bottom:1px solid #efe4cc}
+.gold{background:#e8b866}.gold p,.gold .ph{color:#2a1e08}
 .big{gap:20px}
-.big .tile{border:2px solid #e8b866;border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(13,52,102,.12);transition:transform .15s,box-shadow .15s}
-.big .tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(13,52,102,.18)}
+.big .tile{padding:24px}
 .big .nm{font-size:19px !important}
 .big .amt{font-size:34px}
-.big a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:999px;background:#0d3466;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.big a.go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:3px;background:#0d3466;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .big a.go:hover{background:#163f78}
 .txt{font-weight:600;color:#0d3466;text-decoration:underline;text-decoration-color:#e8b866;text-decoration-thickness:2px;text-underline-offset:5px}
 .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
@@ -81,13 +83,13 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 #ambGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
 #ambGrid:not(.all) .fam:nth-child(n+9){display:none}
 .fam{display:block;text-decoration:none;color:inherit}
-.fam .pic{width:100%;margin-bottom:12px;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;border-radius:10px}
+.fam .pic{width:100%;margin-bottom:12px;aspect-ratio:4/3;object-fit:cover;object-position:center 15%}
 .fam .nm{font-size:18px;text-align:left}html[lang=he] .fam .nm{text-align:right}
 .fam:hover .nm{text-decoration:underline;text-decoration-color:#e8b866;text-underline-offset:4px}
 .raised{font-size:15px;margin-top:3px}.raised .lora{font-size:18px}
 #more{margin:32px auto 0;background:none;font-family:inherit;cursor:pointer}#more[hidden]{display:none}
-.ded{border-top:1px solid #d9c79f}
-.ded .row{display:grid;grid-template-columns:minmax(0,1fr) 130px 190px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #d9c79f}
+.ded{border-top:2px solid #e8b866}
+.ded .row{display:grid;grid-template-columns:minmax(0,1fr) 130px 190px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #e6e6e6}
 .ded .nm{font-size:19px}.ded .amt{font-size:24px;margin:0}
 .ded .row:first-child .nm,.ded .row:first-child .amt{font-size:30px;font-family:'Frank Ruhl Libre',serif;font-weight:700}
 .ded .act{text-align:end}.ded .gone .nm,.ded .gone .amt{color:#5b6069}.ded .done{color:#8a5a12;font-weight:600}
@@ -96,12 +98,11 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .fam{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e6dcc6}
 .fam .pic{width:84px;aspect-ratio:1;margin:0}
 .ded .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ded .act{grid-column:1/-1;text-align:start}.ded .row:first-child .nm,.ded .row:first-child .amt{font-size:25px}}
-@media (prefers-reduced-motion:reduce){.big .tile{transition:none}.big .tile:hover{transform:none}}
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;font-weight:600;color:#0d3466}
-.ph img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%;margin-bottom:6px}
-.foot{background:#0d3466;color:#dfe6f2;padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.ph img{aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:6px}
+.foot{background:#0d3b6f;color:#dfe6f2;padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 .foot a{color:#dfe6f2}
-@media (max-width:760px){.nav a:not(.btn){display:none}.hero{display:flex;flex-direction:column}.hero img{height:auto;aspect-ratio:16/9}.hero .tx{align-self:stretch;padding:12px max(5vw,16px) 20px}.hero h1{font-size:36px}.hero .sub{font-size:15px;margin-bottom:8px}.hero p,.give .more{display:none}.cardwrap{margin-top:16px}#total{font-size:36px !important}.bar{margin:12px 0 8px}#ambassadors{padding-top:32px !important}.card{gap:16px}.stats{margin-top:14px;padding-top:12px}.give{flex-direction:row;flex-wrap:wrap;gap:10px}.give .note{flex:1 0 100%;padding:10px 14px}.give .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.25}.give .amb{display:none}.tiers .lora{font-size:17px !important}.vision{margin-bottom:32px}}
+@media (max-width:760px){.nav a:not(.btn){display:none}.hero{display:flex;flex-direction:column}.hero img{height:auto;aspect-ratio:16/9}.hero .tx{align-self:stretch;padding:12px max(5vw,16px) 20px}.hero h1{font-size:36px}.hero .sub{font-size:15px;margin-bottom:8px}.hero p,.give .more{display:none}.cardwrap{margin-top:16px}#total{font-size:36px !important}.bar{margin:12px 0 8px}#ambassadors{padding-top:32px !important}.card{gap:16px}.stats{margin-top:14px;padding-top:12px}.give{flex-direction:row;flex-wrap:wrap;gap:10px}.give .note{flex:1 0 100%;padding:10px 14px}.give .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.25}.give .amb{display:none}.tiers .lora{font-size:17px !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
@@ -112,7 +113,7 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 @media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 @media (max-width:760px){.topin{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
-@media (max-width:760px){html[lang=he] .give .btn{border-radius:20px;padding:8px 10px}}
+@media (max-width:760px){html[lang=he] .give .btn{padding:8px 10px}}
 @media (max-width:480px){.logo .he-mark{display:none}}
 </style>
 <script src="lang.js?v=2026122202"></script>
@@ -128,7 +129,7 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   </div>
 </div></div>
 
-<div class="hero" id="top">
+<div class="hero blue" id="top">
   <div class="tx">
     <div class="sub"><span class="l-en">The Carlebach shul of Mitzpe Yericho</span><span class="l-he">בית הכנסת קרליבך במצפה יריחו</span></div>
     <h1><span class="l-en">Bring our tefillot into the light</span><span class="l-he">נוציא את התפילות שלנו אל האור</span></h1>
@@ -186,8 +187,11 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   <button type="button" class="btn amb" id="more" hidden><span class="l-en">Show all <span class="n"></span> families</span><span class="l-he">לכל <span class="n"></span> המשפחות</span></button>
 </div>
 
-<div class="in" id="story">
+<div id="story">
+<div class="blue visionband"><div class="in">
   <p class="vision"><span class="l-en">We are building a center of ruchnius in Mitzpe Yericho: a place where people yearning for more spirituality and energy in their Yiddishkeit can grow together.</span><span class="l-he">אנחנו בונים במצפה יריחו מרכז של רוחניות: מקום שבו כל מי שמשתוקק ליותר רוח וחיוּת ביהדות שלו יוכל לצמוח יחד עם אחרים.</span></p>
+</div></div>
+<div class="in">
   <div class="two">
   <div>
     <h2><span class="l-en">After 20 years underground, a sanctuary filled with light</span><span class="l-he">אחרי 20 שנה מתחת לאדמה, בית כנסת מלא באור</span></h2>
@@ -200,10 +204,12 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   </div>
 </div>
 </div>
+</div>
 
-<div class="in" id="etz-chaim" style="padding-top:0">
+<div class="cream">
+<div class="in" id="etz-chaim">
   <div class="tree">
-    <figure style="margin:0"><img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(60,40,10,.25)"><figcaption style="font-size:13px;margin-top:8px;color:#5b4a2a;text-align:center"><span class="l-en">The planned Etz Chaim plaque for the new shul</span><span class="l-he">לוח עץ החיים המתוכנן לבית הכנסת החדש</span></figcaption></figure>
+    <figure style="margin:0"><img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים" style="width:100%"><figcaption style="font-size:13px;margin-top:8px;color:#5b4a2a;text-align:center"><span class="l-en">The planned Etz Chaim plaque for the new shul</span><span class="l-he">לוח עץ החיים המתוכנן לבית הכנסת החדש</span></figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:24px">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="font-size:26px"><span class="l-en">The Etz Chaim · Tree of Life</span><span class="l-he">עץ החיים</span></h3><span class="he l-en" style="font-size:22px;color:#0d3466">עץ חיים</span></div>
@@ -219,8 +225,9 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 </div>
 
 
-<div class="band">
-<div class="in" id="dedicate" style="padding-bottom:24px">
+</div>
+
+<div class="in" id="dedicate">
   <h2><span class="l-en">Dedication opportunities</span><span class="l-he">אפשרויות הקדשה</span></h2>
   <p style="max-width:720px;margin-bottom:24px"><span class="l-en">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</span><span class="l-he">הקדישו חלק מהבניין על שם אדם יקר. שמו ילווה את המקום שבו הקהילה שלנו תשיר ותתפלל לדורות הבאים.</span></p>
   <div class="ded" id="dedGrid">
@@ -232,7 +239,8 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   </div>
 </div>
 
-<div class="in" id="give" style="padding-top:32px">
+<div class="blue">
+<div class="in" id="give">
   <h2 style="margin-bottom:22px"><span class="l-en">Ways to give</span><span class="l-he">דרכים לתרום</span></h2>
   <div class="grid big">
     <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online from Israel</span><span class="l-he">תרומה מקוונת בישראל</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through Keren Binyamin. Israeli tax receipt.</span><span class="l-he">דרך קרן בנימין. קבלה מוכרת לצורכי מס בישראל.</span></div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a></div>
@@ -244,7 +252,7 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 </div>
 </div>
 
-<div class="cream" id="about"><div class="in two" style="align-items:start">
+<div class="gold" id="about"><div class="in two" style="align-items:start">
   <div>
     <h2><span class="l-en">About Kol Yehuda</span><span class="l-he">על קול יהודה</span></h2>
     <p><span class="l-en">Kol Yehuda, the Carlebach shul of Mitzpe Yericho, was founded in Nisan 5759 (April 1999) by Gary Brand and Levi Chazen. It is named in memory of Yehuda Aryeh Brand z"l.</span><span class="l-he">קול יהודה, בית הכנסת קרליבך של מצפה יריחו, נוסד בניסן תשנ״ט (אפריל 1999) על ידי גארי ברנד ולוי חזן. הוא נקרא לזכרו של יהודה אריה ברנד ז״ל.</span></p>
