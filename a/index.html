@@ -239,8 +239,9 @@ async function showProgress(d) {
   }
   if (d.p && /^(https:|data:image\/)/.test(d.p)) {
     var ph = document.getElementById('photo');
+    // Google can refuse the photo when the site is busy: try once more without saying which site asks.
+    ph.onerror = function () { ph.onerror = function () { ph.hidden = true; }; ph.referrerPolicy = 'no-referrer'; ph.src = d.p; };
     ph.src = d.p; ph.alt = d.n; ph.hidden = false;
-    ph.onerror = function () { ph.hidden = true; };
   }
   document.getElementById('donate').href = link;
   document.getElementById('page').hidden = false;
