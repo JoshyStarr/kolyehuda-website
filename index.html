@@ -11,6 +11,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
 <link rel="icon" type="image/svg+xml" href="images/icon.svg">
 <link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script src="site-config.js?v=2026122101"></script>
+<script>
+// Ask for the live data right away, while the rest of the page is still loading. The Google
+// script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
+function getJson(url, options) { var p = fetch(url, options).then(function (r) { return r.json(); }); p.catch(function () {}); return p; }
+var EARLY = {
+  totals: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=json') : null,
+  stats: getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }),
+  pages: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=pages') : Promise.resolve({})
+};
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -126,7 +139,7 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang button{font:600 14px/1 Assistant,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#0d3466}
 .lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
-@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+@media (max-width:480px){html:not([lang=he]) .lang button[data-lang=en],html[lang=he] .lang button[data-lang=he]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 @media (max-width:760px){.topin{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
 @media (max-width:760px){html[lang=he] .give .btn{padding:8px 10px}}
@@ -157,7 +170,7 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
     <h1><span class="l-en">Bring our tefillot into the light</span><span class="l-he">נוציא את התפילות שלנו אל האור</span></h1>
     <p><span class="l-en">After 20 years in a windowless bomb shelter, we are building a sanctuary right above it, filled with light, song and room for every soul.</span><span class="l-he">אחרי 20 שנה במקלט בלי חלונות, אנחנו בונים ממש מעליו בית כנסת מלא באור ובשירה, עם מקום לכל נשמה.</span></p>
   </div>
-  <img src="images/hero.jpg" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows" data-he-alt="הדמיה של הבניין החדש של קול יהודה, עם גשר המוביל אל חלונות מקושתים ומוארים">
+  <img src="images/hero.jpg" fetchpriority="high" alt="Design of the new Kol Yehuda building, with a bridge leading to its lit arched windows" data-he-alt="הדמיה של הבניין החדש של קול יהודה, עם גשר המוביל אל חלונות מקושתים ומוארים">
 </div>
 
 <div class="cardwrap">
@@ -221,15 +234,15 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
     <p style="margin:0"><span class="l-en">We are building a permanent shul directly above it. The new building doubles our space, with tall windows, an accessible bridge entrance and enough room for everyone seeking a place to pray and belong.</span><span class="l-he">אנחנו בונים בית כנסת קבוע, ממש מעל אותו המקלט. הבניין החדש יכפיל את השטח, עם חלונות גבוהים, גשר כניסה נגיש ומקום לכל מי שרוצה להתפלל ולהרגיש שייך.</span></p>
   </div>
   <div class="pair">
-    <div><img src="images/today.jpg" alt="The shelter where the shul meets today" data-he-alt="המקלט שבו מתפללת הקהילה היום"><span class="l-en"><b style="color:#0d3466">Today:</b> 20 years in a windowless shelter</span><span class="l-he"><b style="color:#0d3466">היום:</b> 20 שנה במקלט בלי חלונות</span></div>
-    <div><img src="images/hero.jpg" alt="The new building" data-he-alt="הבניין החדש"><span class="l-en"><b style="color:#0d3466">Tomorrow:</b> a sanctuary right above it</span><span class="l-he"><b style="color:#0d3466">מחר:</b> בית כנסת מואר ממש מעליו</span></div>
+    <div><img loading="lazy" src="images/today.jpg" alt="The shelter where the shul meets today" data-he-alt="המקלט שבו מתפללת הקהילה היום"><span class="l-en"><b style="color:#0d3466">Today:</b> 20 years in a windowless shelter</span><span class="l-he"><b style="color:#0d3466">היום:</b> 20 שנה במקלט בלי חלונות</span></div>
+    <div><img loading="lazy" src="images/hero.jpg" alt="The new building" data-he-alt="הבניין החדש"><span class="l-en"><b style="color:#0d3466">Tomorrow:</b> a sanctuary right above it</span><span class="l-he"><b style="color:#0d3466">מחר:</b> בית כנסת מואר ממש מעליו</span></div>
   </div>
 </div>
 </div>
 </div>
 
 <div class="etz blue" id="etz-chaim">
-  <img src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים">
+  <img loading="lazy" width="900" height="822" src="images/etz-chaim.jpg" alt="The planned Etz Chaim plaque: a bronze tree under the words בית כנסת קול יהודה, with leaves, branches and roots for donors' names" data-he-alt="לוח עץ החיים המתוכנן: עץ ברונזה תחת הכיתוב בית כנסת קול יהודה, עם עלים, ענפים ושורשים לשמות התורמים">
   <div class="tx">
     <h2><span class="l-en">The Etz Chaim · Tree of Life</span><span class="l-he">עץ החיים</span></h2>
     <div class="he l-en" lang="he">עץ חיים</div>
@@ -275,14 +288,14 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
     <p><span class="l-en">Native Israelis and new Olim daven side by side, with prayer overflowing with melody and joy. No one here is a stranger. Everyone is part of the niggun.</span><span class="l-he">ותיקים ועולים חדשים מתפללים כאן זה לצד זה, בשירה ובשמחה. אצלנו אף אחד לא זר, וכולם חלק מהניגון.</span></p>
   </div>
   <div class="ph">
-    <div><img src="images/ph1.jpg" alt="Hallel on Rosh Chodesh" data-he-alt="הלל בראש חודש"><span class="l-en">Hallel on Rosh Chodesh</span><span class="l-he">הלל בראש חודש</span></div>
-    <div><img src="images/ph2.jpg" alt="Sefer Torah for the High Holidays" data-he-alt="ספר תורה לימים הנוראים"><span class="l-en">Sefer Torah for the High Holidays</span><span class="l-he">ספר תורה לימים הנוראים</span></div>
-    <div><img src="images/ph3.jpg" alt="Megillah reading on Purim" data-he-alt="קריאת מגילה בפורים"><span class="l-en">Megillah reading on Purim</span><span class="l-he">קריאת מגילה בפורים</span></div>
+    <div><img loading="lazy" src="images/ph1.jpg" alt="Hallel on Rosh Chodesh" data-he-alt="הלל בראש חודש"><span class="l-en">Hallel on Rosh Chodesh</span><span class="l-he">הלל בראש חודש</span></div>
+    <div><img loading="lazy" src="images/ph2.jpg" alt="Sefer Torah for the High Holidays" data-he-alt="ספר תורה לימים הנוראים"><span class="l-en">Sefer Torah for the High Holidays</span><span class="l-he">ספר תורה לימים הנוראים</span></div>
+    <div><img loading="lazy" src="images/ph3.jpg" alt="Megillah reading on Purim" data-he-alt="קריאת מגילה בפורים"><span class="l-en">Megillah reading on Purim</span><span class="l-he">קריאת מגילה בפורים</span></div>
   </div>
 </div></div>
 
 <div class="mitzpe" id="mitzpe">
-  <img src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley" data-he-alt="הנוף ממצפה יריחו אל גבעות מדבר יהודה ובקעת הירדן">
+  <img loading="lazy" src="images/mitzpe-yericho.jpg" alt="The view from Mitzpe Yericho over the Judean Desert hills down to the Jordan Valley" data-he-alt="הנוף ממצפה יריחו אל גבעות מדבר יהודה ובקעת הירדן">
   <div class="sh"></div>
   <div class="tx">
     <div class="he l-en" dir="rtl" style="color:#e8b866;font-size:clamp(22px,3vw,30px);margin-bottom:4px;text-align:left">מצפה יריחו</div>
@@ -293,7 +306,6 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
 
 <div class="foot"><span><span class="l-en">Kol Yehuda · Mitzpe Yericho</span><span class="l-he">קול יהודה · מצפה יריחו</span></span><a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a></div>
 
-<script src="site-config.js?v=2026122101"></script>
 <script>
 var START = new Date('2026-12-27T00:00:00+02:00'), END = new Date('2027-01-01T00:00:00+02:00');
 function $(i) { return document.getElementById(i); }
@@ -309,8 +321,8 @@ countdown(); setInterval(countdown, 60000);
 // ---- Live numbers ----------------------------------------------------------
 // The page shows the numbers written above, then replaces them with the latest
 // ones from the donation tracker (the Apps Script web app, ?view=json).
-// Paste the web app link between the quotes. Leave it empty to keep the numbers above.
-var DATA_URL = 'https://script.google.com/macros/s/AKfycbzOiHBpuBHEL6PZQlG0s0FvNjZOlVQFH9OC5JapDU0fwF88o3Nc3_u1TKQ3Ra1LkJJEow/exec?view=json';
+// The link is KY_PAGES_URL in site-config.js. The first request is sent at the top of the page (EARLY).
+var DATA_URL = window.KY_PAGES_URL ? window.KY_PAGES_URL + '?view=json' : '';
 
 function nis(n) { return '\u20aa' + Math.round(n).toLocaleString('en-US'); }
 function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -342,7 +354,8 @@ function showDedications(list) {
 }
 function load() {
   if (!DATA_URL) return;
-  fetch(DATA_URL).then(function (res) { return res.json(); }).then(function (d) {
+  var first = EARLY.totals; EARLY.totals = null;
+  (first || getJson(DATA_URL)).then(function (d) {
     if (d.totals) showTotals(d.totals);
     showDedications(d.dedications);
   }).catch(function () { /* keep the numbers already on the page */ }).then(function () { ready('totals'); });
@@ -355,9 +368,14 @@ load(); setInterval(load, 5 * 60 * 1000);
 var FAMILY_IMAGES = ['windows.jpg', 'guitar.jpg', 'desert.jpg'];
 // Family photos come from Google, which can refuse them when the site is busy.
 // Try once more without telling Google which site asks, then use one of our own pictures.
+// Ask Google for the size the card needs (a small square on phones), in the lighter WebP format.
+function photoSizes(url) {
+  if (!/^https:\/\/lh3\.googleusercontent\.com\/.*=w1000$/.test(url)) return '';
+  return ' sizes="(max-width:760px) 126px, 320px" srcset="' + [400, 700, 1000].map(function (w) { return esc(url.replace(/=w1000$/, '=w' + w + '-rw')) + ' ' + w + 'w'; }).join(', ') + '"';
+}
 function photoFailed(img) {
   if (!img.dataset.retried) { img.dataset.retried = 1; img.referrerPolicy = 'no-referrer'; img.src = img.src; return; }
-  img.onerror = null;
+  img.onerror = null; img.removeAttribute('srcset');
   img.src = 'images/family/' + FAMILY_IMAGES[[].indexOf.call($('ambGrid').children, img.parentNode) % FAMILY_IMAGES.length];
 }
 function showAmbassadors(groups) {
@@ -369,7 +387,7 @@ function showAmbassadors(groups) {
   $('ambGrid').innerHTML = list.map(function (g) {
     var ex = ambExtras[g.linkId] || {}, raised = (Number(g.donationSum) || 0) + (Number(ex.nis) || 0), goal = Number(g.groupGoal) || 0, w = goal ? Math.min(100, raised / goal * 100) : 0;
     var page = ambPages[g.linkId] || previewPage(g.linkId) || {}, name = page.name || (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim();
-    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="pic" src="' + esc(page.photo) + '" alt="" loading="lazy" onerror="photoFailed(this)">' : '<img class="pic" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
+    var photo = /^(https:|data:image\/)/.test(page.photo || '') ? '<img class="pic" alt="" loading="lazy"' + photoSizes(page.photo) + ' src="' + esc(page.photo) + '" onerror="photoFailed(this)">' : '<img class="pic" src="images/family/' + FAMILY_IMAGES[noPhoto++ % FAMILY_IMAGES.length] + '" alt="" loading="lazy">';
     return '<a class="fam" href="a/#' + encodeURIComponent(g.linkId) + '">' + photo + '<div><div class="nm" dir="auto">' + esc(name) + '</div><div class="raised">' +
       (raised ? '<span class="lora">' + nis(raised) + '</span> ' + (goal ? bi('of', 'מתוך') + ' ' + nis(goal) : bi('raised', 'גויסו')) : bi('Be the first to give', 'היו הראשונים לתרום')) + '</div>' +
       (raised && goal ? '<div class="mini"><i style="width:' + w.toFixed(1) + '%"></i></div>' : '') + '</div></a>';
@@ -382,8 +400,8 @@ $('more').onclick = function () { $('ambGrid').classList.add('all'); this.style.
 var ambPages = {}, ambExtras = {};
 function previewPage(id) { try { return window.KY_PREVIEW ? JSON.parse(sessionStorage.getItem('ky-page-' + id) || 'null') : null; } catch (e) { return null; } }
 Promise.all([
-  fetch('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }).then(function (r) { return r.json(); }),
-  window.KY_PAGES_URL ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).then(function (x) { ambPages = x.pages || {}; ambExtras = x.extras || {}; }).catch(function () {}) : null
+  EARLY.stats,
+  EARLY.pages.then(function (x) { ambPages = x.pages || {}; ambExtras = x.extras || {}; }).catch(function () {})
 ]).then(function (res) { showAmbassadors(res[0].campaignGroups); })
   .catch(function () { /* keep the list already on the page */ }).then(function () { ready('amb'); });
 </script>

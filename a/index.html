@@ -11,6 +11,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../images/icon-32.png">
 <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
 <link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script src="../site-config.js?v=2026122101"></script>
+<script>
+// Ask for the live data right away, while the rest of the page is still loading. The Google
+// script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
+function getJson(url, options) { var p = fetch(url, options).then(function (r) { return r.json(); }); p.catch(function () {}); return p; }
+var EARLY = {
+  stats: getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }),
+  pages: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=pages') : Promise.resolve({})
+};
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -64,13 +76,19 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 .fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
 [hidden]{display:none !important}
+/* Until the name and story arrive: soft blocks in their place */
+.wait-name #name{width:min(100%,9em);background:rgba(255,255,255,.14)}
+.wait-name #name::before{content:"\a0"}
+.wait-story #storyLbl{visibility:hidden}
+.wait-prog .raised{color:transparent;background:#fff;width:4em}.wait-prog .of::before,.wait-prog #count::before{content:"\a0"}
+.wait-story #story{min-height:200px;background:#f3eee2}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
 .lang button{font:600 14px/1 Assistant,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#0d3466}
 .lang button:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
-@media (max-width:480px){.lang button[aria-pressed=true]{display:none}} /* phones: show only the other language */
+@media (max-width:480px){html:not([lang=he]) .lang button[data-lang=en],html[lang=he] .lang button[data-lang=he]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 html[lang=he] #name{text-align:right}
 @media (max-width:480px){.top a.more{display:none}}
@@ -117,7 +135,7 @@ html[lang=he] #name{text-align:right}
     </div>
 
     <div class="about">
-      <img src="../images/today.jpg" alt="Davening today in the bomb shelter" data-he-alt="התפילה היום, במקלט">
+      <img loading="lazy" src="../images/today.jpg" alt="Davening today in the bomb shelter" data-he-alt="התפילה היום, במקלט">
       <div>
         <h2 style="font-size:28px;margin-bottom:12px"><span class="l-en">About Kol Yehuda</span><span class="l-he">על קול יהודה</span></h2>
         <p><span class="l-en">For 20 years, Kol Yehuda, the Carlebach shul of Mitzpe Yericho, has davened in a windowless bomb shelter. Now we are building a real home for our kehilla, right above it: a sanctuary filled with light, song and tefillah.</span><span class="l-he">כבר 20 שנה מתפללת קהילת קול יהודה, בית הכנסת קרליבך של מצפה יריחו, במקלט בלי חלונות. עכשיו אנחנו בונים לקהילה בית קבוע, ממש מעליו: בית כנסת מלא באור, בשירה ובתפילה.</span></p>
@@ -135,11 +153,7 @@ html[lang=he] #name{text-align:right}
 
 <footer><span class="l-en">Kol Yehuda · Carlebach shul of Mitzpe Yericho</span><span class="l-he">קול יהודה · בית הכנסת קרליבך במצפה יריחו</span> · <a href="../"><span class="l-en">kolyehuda website</span><span class="l-he">לאתר קול יהודה</span></a></footer>
 
-<script src="../site-config.js?v=2026122101"></script>
 <script>
-var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
-var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
-
 function b64urlToBytes(s) {
   s = s.replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
@@ -172,33 +186,22 @@ function findGroup(groups, d) {
 }
 
 var PEACH_REF = 'https://pe4ch.com/ref/';
-var statsPromise = null;
-function getStats() {
-  if (!statsPromise) statsPromise = fetch(PEACH_STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(PEACH_BODY) }).then(function (r) { return r.json(); });
-  return statsPromise;
-}
+function getStats() { return EARLY.stats; }
 // Saved pages and extra totals (US site gifts, transfers and pledges) from the donation tracker.
-var pagesPromise = null;
-function getPages() {
-  if (!pagesPromise) pagesPromise = window.KY_PAGES_URL
-    ? fetch(window.KY_PAGES_URL + '?view=pages').then(function (r) { return r.json(); }).catch(function () { return {}; })
-    : Promise.resolve({});
-  return pagesPromise;
-}
+var pagesPromise = EARLY.pages.catch(function () { return {}; });
+function getPages() { return pagesPromise; }
 async function savedPage(linkId) {
   try {
     if (window.KY_PREVIEW) return JSON.parse(sessionStorage.getItem('ky-page-' + linkId) || 'null');
     return ((await getPages()).pages || {})[linkId] || null;
   } catch (e) { return null; }
 }
+// Name and link from Peach, which answers quickly. The story and photo come later, from savedPage.
 async function fromPeach(linkId) {
   try {
-    var both = await Promise.all([getStats(), savedPage(linkId)]);
-    var groups = both[0].campaignGroups || {}, page = both[1], k = linkId.slice(4), g = groups[k];
+    var k = linkId.slice(4), g = ((await getStats()).campaignGroups || {})[k];
     if (!g) return null;
-    var d = { n: (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim(), l: PEACH_REF + linkId, g: k };
-    if (page) { d.n = page.name || d.n; d.s = page.story || ''; d.p = page.photo || ''; }
-    return d;
+    return { n: (g.groupName || ((g.firstName || '') + ' ' + (g.lastName || ''))).trim(), l: PEACH_REF + linkId, g: k };
   } catch (e) { return null; }
 }
 
@@ -206,7 +209,7 @@ async function showProgress(d) {
   try {
     var stats = await getStats();
     var g = findGroup(stats.campaignGroups, d);
-    if (!g) return;
+    if (!g) { $('prog').hidden = true; return; }
     var extra = ((await getPages()).extras || {})[g.linkId] || {};
     var raised = (Number(g.donationSum) || 0) + (Number(extra.nis) || 0), goal = Number(g.groupGoal) || 0;
     var count = (Number(g.donationCount) || 0) + (Number(extra.count) || 0);
@@ -220,38 +223,63 @@ async function showProgress(d) {
     document.getElementById('count').innerHTML = count === 0 ? KYLang.bi('Be the first to give!', 'היו הראשונים לתרום!')
       : count === 1 ? KYLang.bi('1 donation so far', 'תרומה אחת עד כה')
       : KYLang.bi(count + ' donations so far', count + ' תרומות עד כה');
-    document.getElementById('prog').hidden = false;
-  } catch (e) { /* progress is optional */ }
+    document.getElementById('prog').hidden = false; wait('prog', false);
+  } catch (e) { $('prog').hidden = true; /* progress is optional */ }
 }
+
+function $(i) { return document.getElementById(i); }
+function wait(part, on) { $('page').classList.toggle('wait-' + part, on); }
+function showName(n) {
+  KYLang.put(document.querySelector('title'), 'text', n + ': help build Kol Yehuda, Mitzpe Yericho', n + ': עזרו לבנות את קול יהודה, מצפה יריחו');
+  $('name').textContent = n;
+  wait('name', false);
+}
+function showStory(d) {
+  $('storyLbl').hidden = !d.s;
+  $('story').dir = d.s ? 'auto' : ''; // our own text follows the page's language
+  if (d.s) $('story').textContent = d.s;
+  else $('story').innerHTML = KYLang.bi('We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.', 'אנחנו גאים להיות חלק מקהילת קול יהודה, ומבקשים מהחברים ומהמשפחה לעזור לנו לבנות את בית הכנסת החדש. כל תרומה, גדולה או קטנה, מקרבת אותנו אל היעד.');
+  if (d.p && /^(https:|data:image\/)/.test(d.p)) {
+    var ph = $('photo'), src = d.p.replace(/^(https:\/\/lh3\.googleusercontent\.com\/.*=w1000)$/, '$1-rw'); // -rw: lighter WebP format
+    // Google can refuse the photo when the site is busy: try once more without saying which site asks.
+    ph.onerror = function () { ph.onerror = function () { ph.hidden = true; }; ph.referrerPolicy = 'no-referrer'; ph.src = d.p; };
+    ph.src = src; ph.alt = d.n; ph.hidden = false;
+  }
+  wait('story', false);
+}
+function showError() { $('page').hidden = true; $('err').hidden = false; }
 
 (async function () {
   var h = location.hash.slice(1), d;
   if (/^VQZS[A-Za-z0-9]{8}$/.test(h)) {
-    // Short form from the website's ambassador list: #<Peach linkId>. Name comes from Peach.
+    // Short form from the website's ambassador list: #<Peach linkId>. Open the page at once, with
+    // the donate button working, and fill in the name, story and total as they arrive.
+    $('donate').href = PEACH_REF + h;
+    wait('name', true); wait('story', true); wait('prog', true);
+    $('prog').hidden = false;
+    $('page').hidden = false;
+    var saved = savedPage(h);
     d = await fromPeach(h);
-  } else {
-    try { d = await decode(h); } catch (e) { d = null; }
+    if (!d || !d.n) { showError(); return; }
+    showName(d.n);
+    showProgress(d);
+    // If the story takes more than 10 seconds, show our general text until it comes.
+    var slow = setTimeout(function () { showStory(d); }, 10000), page = await saved;
+    clearTimeout(slow);
+    if (page) {
+      if (page.name && page.name !== d.n) { d.n = page.name; showName(d.n); }
+      d.s = page.story || ''; d.p = page.photo || '';
+    }
+    showStory(d);
+    return;
   }
+  try { d = await decode(h); } catch (e) { d = null; }
   if (d && !d.l && d.g) d.l = PEACH_REF + 'VQZS' + d.g;
   var link = d && safeUrl(d.l);
-  if (!d || !d.n || !link) { document.getElementById('err').hidden = false; return; }
-  KYLang.put(document.querySelector('title'), 'text', d.n + ': help build Kol Yehuda, Mitzpe Yericho', d.n + ': עזרו לבנות את קול יהודה, מצפה יריחו');
-  document.getElementById('name').textContent = d.n;
-  if (d.s) {
-    document.getElementById('story').textContent = d.s;
-  } else {
-    document.getElementById('storyLbl').hidden = true;
-    document.getElementById('story').dir = ''; // follow the page's language
-    document.getElementById('story').innerHTML = KYLang.bi('We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.', 'אנחנו גאים להיות חלק מקהילת קול יהודה, ומבקשים מהחברים ומהמשפחה לעזור לנו לבנות את בית הכנסת החדש. כל תרומה, גדולה או קטנה, מקרבת אותנו אל היעד.');
-  }
-  if (d.p && /^(https:|data:image\/)/.test(d.p)) {
-    var ph = document.getElementById('photo');
-    // Google can refuse the photo when the site is busy: try once more without saying which site asks.
-    ph.onerror = function () { ph.onerror = function () { ph.hidden = true; }; ph.referrerPolicy = 'no-referrer'; ph.src = d.p; };
-    ph.src = d.p; ph.alt = d.n; ph.hidden = false;
-  }
-  document.getElementById('donate').href = link;
-  document.getElementById('page').hidden = false;
+  if (!d || !d.n || !link) { showError(); return; }
+  showName(d.n); showStory(d);
+  $('donate').href = link;
+  $('page').hidden = false;
   showProgress(d);
 })();
 </script>
