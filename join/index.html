@@ -114,6 +114,9 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
         <div class="hint"><span class="l-en">For example "The Cohen Family" or "משפחת כהן".</span><span class="l-he">לדוגמה: "משפחת כהן".</span></div>
         <input id="name" maxlength="60" dir="auto" autocomplete="name">
         <div class="err" id="nameErr" hidden></div>
+        <label for="dedication" style="margin-top:18px"><span class="l-en">A dedication, if you like</span><span class="l-he">הקדשה (לא חובה)</span></label>
+        <div class="hint"><span class="l-en">Optional. It appears just below your name, for example "In loving memory of ..." or "In honor of ...".</span><span class="l-he">לא חובה. תופיע מתחת לשם שלכם, לדוגמה: "לעילוי נשמת ..." או "לכבוד ...".</span></div>
+        <input id="dedication" maxlength="120" dir="auto" autocomplete="off">
       </div></div>
     </div>
 
@@ -241,6 +244,7 @@ async function loadExisting(linkId) {
   } catch (x) {}
   if (!page) return;
   if (page.name) $('name').value = page.name;
+  if (page.dedication && !$('dedication').value.trim()) $('dedication').value = page.dedication;
   if (page.story && !$('story').value.trim()) { $('story').value = page.story; $('cnt').textContent = page.story.length; }
   if (page.photo && !photoData) { $('photoImg').src = page.photo; $('photoPrev').hidden = false; $('pickTxt').innerHTML = bi('Choose a different picture', 'בחירת תמונה אחרת'); }
 }
@@ -325,7 +329,7 @@ var SAVE_ERRORS = {
 };
 async function savePage(data) {
   if (window.KY_PREVIEW) { // preview only: keep it in this browser
-    try { sessionStorage.setItem('ky-page-' + data.linkId, JSON.stringify({ name: data.name, story: data.story, photo: data.photo || '' })); } catch (x) {}
+    try { sessionStorage.setItem('ky-page-' + data.linkId, JSON.stringify({ name: data.name, dedication: data.dedication || '', story: data.story, photo: data.photo || '' })); } catch (x) {}
     return { ok: true };
   }
   var r = await fetch(window.KY_PAGES_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
@@ -350,7 +354,7 @@ $('form').addEventListener('submit', async function (e) {
     var linkId = 'VQZS' + matched, btn = $('submit');
     btn.disabled = true; btn.innerHTML = bi('Saving...', 'שומרים...');
     try {
-      var res = await savePage({ linkId: linkId, phone: $('phone').value, name: name, story: story, photo: photoData, keepPhoto: !photoData && !removePhoto });
+      var res = await savePage({ linkId: linkId, phone: $('phone').value, name: name, dedication: $('dedication').value.trim(), story: story, photo: photoData, keepPhoto: !photoData && !removePhoto });
       if (!res.ok) throw new Error(res.error || 'save');
       showDone(linkId, true);
     } catch (x) {
@@ -362,6 +366,7 @@ $('form').addEventListener('submit', async function (e) {
     return;
   }
   var data = { n: name, l: link, s: story };
+  if ($('dedication').value.trim()) data.t = $('dedication').value.trim();
   if (matched) data.g = matched;
   showDone(await encode(data), false);
 });
