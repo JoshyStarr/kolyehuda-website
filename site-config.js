@@ -12,5 +12,6 @@ var KY_PAGES_URL = 'https://script.google.com/macros/s/AKfycbzOiHBpuBHEL6PZQlG0s
 // KY_GOALS: personal goals (NIS) that replace the goal on an ambassador's Peach page,
 // by Peach link id. Only needed when a goal cannot be changed on Peach itself.
 var KY_GOALS = {
-  'VQZSKeTp1che': 30000   // Avi & Leah Feinberg (Joshy, Dec 23; Peach still shows 10,000)
+  'VQZSKeTp1che': 30000,  // Avi & Leah Feinberg (Joshy, Dec 23; Peach still shows 10,000)
+  'VQZSdf5c1che': 18000   // Ellyn and Steve Hutt (Joshy, Dec 26; Peach still shows 10,000)
 };
