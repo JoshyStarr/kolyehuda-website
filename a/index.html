@@ -326,20 +326,26 @@ async function showGifts(key) {
       cur: x.donationCurrency || 'ILS', at: x.paymentDate || x.createdAt || 0, ded: x.donorPersonalDedication || '', kind: 'peach' };
   });
   (((both[1].extras || {})['VQZS' + key] || {}).gifts || []).forEach(function (g) {
-    list.push({ anon: g.kind === 'us' && (!g.who || /^anonymous$/i.test(g.who)), who: g.who || '', amount: Number(g.amount), months: 0, cur: g.currency, at: g.at || 0, ded: '', kind: g.kind });
+    list.push({ anon: g.kind === 'us' && (!g.who || /^anonymous$/i.test(g.who)), who: g.who || '', amount: Number(g.amount), months: 0, cur: g.currency, at: g.at || 0, ded: '', kind: g.kind, method: g.method || '' });
   });
   if (!list.length) return;
   list.forEach(function (g) {
     g.nis = g.amount * (GIFT_RATE[String(g.cur).toUpperCase()] || 1);
-    g.label = g.kind === 'transfer' ? KYLang.bi('Bank transfer', 'העברה בנקאית')
-      : g.kind === 'pledge' ? KYLang.bi('Pledge', 'התחייבות')
+    var way = g.kind === 'pledge' ? KYLang.bi('Pledge', 'התחייבות')
+      : /^jgive$/i.test(g.method) ? 'JGive'
+      : /^check$/i.test(g.method) ? KYLang.bi('Check', "צ'ק")
+      : /^cash$/i.test(g.method) ? KYLang.bi('Cash', 'מזומן')
+      : g.kind === 'transfer' ? KYLang.bi('Bank transfer', 'העברה בנקאית') : '';
+    // Transfers and pledges show the donor's name from the sheet, with how they gave below it.
+    g.label = way && !g.who ? way
       : g.anon ? KYLang.bi('Anonymous', 'בעילום שם') : '<bdi>' + esc(g.who) + '</bdi>';
     var amt = g.months
       ? '<bdi dir="ltr">' + money(g.amount / g.months, g.cur) + '</bdi> <span class="gm">' + KYLang.bi('a month for ' + g.months + ' months', 'לחודש, למשך ' + g.months + ' חודשים') + '</span>'
       : '<bdi dir="ltr">' + money(g.amount, g.cur) + '</bdi>';
     g.html = '<li><span class="gw" dir="auto">' + g.label + '</span><span class="ga">' + amt + '</span>' +
       (g.ded ? '<span class="gd" dir="auto">' + esc(g.ded) + '</span>' : '') +
-      (g.kind === 'us' ? '<span class="gt">' + KYLang.bi('From the US site', 'מאתר ארה"ב') + '</span>' : '') + '</li>';
+      (g.kind === 'us' ? '<span class="gt">' + KYLang.bi('From the US site', 'מאתר ארה"ב') + '</span>'
+        : way && g.who ? '<span class="gt">' + way + '</span>' : '') + '</li>';
     g.text = (g.who + ' ' + g.ded).toLowerCase();
   });
   var ul = $('giftList'), more = $('giftMore'), sort = $('giftSort'), search = $('giftSearch'), shown = GIFTS_SHOWN;
