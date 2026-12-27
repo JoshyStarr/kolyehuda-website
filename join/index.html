@@ -180,7 +180,7 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
   </div>
 </div>
 
-<script src="../site-config.js?v=2026122701"></script>
+<script src="../site-config.js?v=2026122702"></script>
 <script>
 var PEACH_STATS_URL = 'https://api.peach-in.com/v3/payment/campaign/stats';
 var PEACH_BODY = { accountId: 'Y0QM', campaignId: 'VQZS' };
@@ -240,8 +240,8 @@ function showMatch(k) {
     var goal = Number((window.KY_GOALS || {})[g.linkId] || g.groupGoal) || 0;
     var who = '<bdi>' + esc((g.groupName || '').trim()) + '</bdi>';
     $('found').innerHTML = bi(
-      '✓ Found your Peach page: ' + who + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(g.donationSum) + '. Your page will show this progress live.',
-      '✓ מצאנו את העמוד שלכם ב־Peach: ' + who + (goal ? ' · יעד ' + fmt(goal) : '') + ' · גויסו עד כה ' + fmt(g.donationSum) + '. ההתקדמות תופיע בעמוד שלכם בזמן אמת.');
+      '✓ Found your Peach page: ' + who + (goal ? ' · goal ' + fmt(goal) : '') + ' · raised so far ' + fmt(kyGroupSum(g)) + '. Your page will show this progress live.',
+      '✓ מצאנו את העמוד שלכם ב־Peach: ' + who + (goal ? ' · יעד ' + fmt(goal) : '') + ' · גויסו עד כה ' + fmt(kyGroupSum(g)) + '. ההתקדמות תופיע בעמוד שלכם בזמן אמת.');
     $('found').hidden = false;
     if (!$('name').value.trim() && g.groupName) $('name').value = g.groupName.trim();
     if (SAVE_MODE) loadExisting('VQZS' + k);
