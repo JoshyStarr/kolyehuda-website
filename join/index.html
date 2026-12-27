@@ -67,6 +67,17 @@ label.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 20px
 .vh:focus-visible + *, label.pick:focus-within{outline:3px solid #e8b866}
 button[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none !important}
+/* JGive: the button always comes with the comment donors must write */
+.jg{border:2px solid #1e579a;border-radius:3px;font-size:14px;line-height:1.5;text-align:center;color:#3d4148;background:#fff}
+.jg .btn{margin:0;background:#1e579a;color:#fff;border-radius:0}
+.jg .btn:hover{background:#163f78}
+.jg>div{padding:8px 12px}
+.jg b{color:#0d3466;white-space:nowrap}
+.top a.jgt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid #e8b866;border-radius:3px;color:#e8b866;font-size:14px;font-weight:600;text-decoration:none}
+.top a.jgt:hover{background:#e8b866;color:#0d3466}
+.jg{margin-top:24px}
+.jg .btn{width:100%}
+.top .jgt{margin-inline-start:auto}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
@@ -79,7 +90,7 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 <script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
-<header class="top"><a class="logo" href="../"><picture><source media="(max-width:480px)" srcset="../images/logo-small.svg"><img src="../images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></header>
+<header class="top"><a class="logo" href="../"><picture><source media="(max-width:480px)" srcset="../images/logo-small.svg"><img src="../images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a><a class="jgt" href="#jgive">JGive</a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></header>
 
 <div class="blue"><div class="wrap intro">
     <h1><span class="l-en">Make your ambassador page</span><span class="l-he">יצירת עמוד שגריר אישי</span></h1>
@@ -160,6 +171,11 @@ html[lang=he] .lbl{letter-spacing:0;font-size:15px}
       <li id="editTip"><span class="l-en">Want to change something? <a href="#" class="edit">Edit your details</a> and create a new link. The old link keeps working as it was.</span><span class="l-he">רוצים לשנות משהו? <a href="#" class="edit">ערכו את הפרטים</a> וצרו קישור חדש. הקישור הישן ימשיך לעבוד כמו שהיה.</span></li>
       <li><span class="l-en">Send the link personally, with a line or two of your own. Personal messages bring in far more than group posts.</span><span class="l-he">שלחו את הקישור באופן אישי, עם שורה או שתיים משלכם. הודעות אישיות מביאות הרבה יותר מהודעות בקבוצות.</span></li>
     </ul>
+  </div>
+
+  <div class="jg" id="jgive">
+    <a class="btn" target="_blank" rel="noopener" href="https://www.jgive.com/new/en/usd/charity-organizations/2069"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a>
+    <div><span class="l-en">In the JGive comment, please write:</span><span class="l-he">בהערה ב־JGive נא לכתוב:</span> <b class="he" dir="rtl">ביה"כ קרליבך מצפה יריחו</b></div>
   </div>
 </div>
 

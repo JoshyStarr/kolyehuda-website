@@ -83,6 +83,15 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 .wait-story #storyLbl{visibility:hidden}
 .wait-prog .raised{color:transparent;background:#fff;width:4em}.wait-prog .of::before,.wait-prog #count::before{content:"\a0"}
 .wait-story #story{min-height:200px;background:#f3eee2}
+/* JGive: the button always comes with the comment donors must write */
+.jg{border:2px solid #1e579a;border-radius:3px;font-size:14px;line-height:1.5;text-align:center;color:#3d4148;background:#fff}
+.jg .btn{margin:0;background:#1e579a;color:#fff;border-radius:0}
+.jg .btn:hover{background:#163f78}
+.jg>div{padding:8px 12px}
+.jg b{color:#0d3466;white-space:nowrap}
+.top a.jgt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid #e8b866;border-radius:3px;color:#e8b866;font-size:14px;font-weight:600;text-decoration:none}
+.top a.jgt:hover{background:#e8b866;color:#0d3466}
+.side .jg{margin-top:12px}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
@@ -101,6 +110,7 @@ html[lang=he] #name{text-align:right}
 <header class="top">
   <a class="logo" href="../"><picture><source media="(max-width:480px)" srcset="../images/logo-small.svg"><img src="../images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a>
   <a class="more" href="../"><span class="l-en">About the building project</span><span class="l-he">על פרויקט הבנייה</span></a>
+  <a class="jgt" href="#jgive">JGive</a>
   <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
 </header>
 
@@ -132,6 +142,10 @@ html[lang=he] #name{text-align:right}
         <a class="btn main" id="donate" target="_blank" rel="noopener"><span class="l-en">Donate through our page</span><span class="l-he">לתרומה דרך העמוד שלנו</span></a>
         <div class="small" style="margin-top:8px;text-align:center"><span class="l-en">Every gift through this button counts toward our personal goal and the shul's goal.</span><span class="l-he">כל תרומה דרך הכפתור הזה נספרת גם ליעד האישי שלנו וגם ליעד של בית הכנסת.</span></div>
         <a class="btn us" target="_blank" rel="noopener" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Give from the US (tax-deductible)</span><span class="l-he">לתרומה מארצות הברית (מוכרת לצורכי מס)</span></a>
+        <div class="jg" id="jgive">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.jgive.com/new/en/usd/charity-organizations/2069"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a>
+          <div><span class="l-en">In the JGive comment, please write:</span><span class="l-he">בהערה ב־JGive נא לכתוב:</span> <b class="he" dir="rtl">ביה"כ קרליבך מצפה יריחו</b></div>
+        </div>
         <a class="btn ghost" href="../"><span class="l-en">See the building plans</span><span class="l-he">לתוכניות הבנייה</span></a>
       </div>
     </div>
