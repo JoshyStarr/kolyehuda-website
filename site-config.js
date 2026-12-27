@@ -21,9 +21,13 @@ var KY_GOALS = {
 // A gift is left out only while Peach still shows it unchanged: the same amount and not canceled.
 // When Peach corrects or cancels it, the site goes back to Peach's own numbers by itself,
 // so nothing is ever taken off twice. Remove an entry once Peach has fixed the gift.
-var KY_HIDE_PEACH = {
-  '1d06051d-76e3-4a4f-9ca8-edf362c86791': 30000  // Joshy Starr, Dec 27: gave 30,000 by mistake instead of 3,000
-};
+var KY_HIDE_PEACH = {};
+// A family's Peach total. Peach's donationSum can stay stale after a gift is canceled
+// (Starr Family, Dec 27), so use calculatedDonationSum when Peach gives it.
+function kyGroupSum(g) {
+  if (!g) return 0;
+  return Number(g.calculatedDonationSum != null ? g.calculatedDonationSum : g.donationSum) || 0;
+}
 function kyHiddenGift(x) {
   var amount = x && KY_HIDE_PEACH[x.paymentId];
   return !!amount && x.status !== 'canceled' && Number(x.donationSum) === amount;
