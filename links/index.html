@@ -60,6 +60,12 @@ a.row:hover{border-color:#e8b866}
   .url{color:#0d3466}
   .top,.ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.row.jgrow{border:2px solid #1e579a}
+.jgrow .ic{background:#1e579a}
+.top a.jgt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid #e8b866;border-radius:3px;color:#e8b866;font-size:14px;font-weight:600;text-decoration:none}
+.top a.jgt:hover{background:#e8b866;color:#0d3466}
+.top .jgt{margin-inline-start:auto}
+@media print{.top a.jgt{display:none}}
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
@@ -74,7 +80,7 @@ html[lang=he] .url{direction:ltr;text-align:right}
 <script src="../lang.js?v=2026122202"></script>
 </head>
 <body>
-<div class="top"><a class="logo" href="../"><picture><source media="(max-width:480px)" srcset="../images/logo-small.svg"><img src="../images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
+<div class="top"><a class="logo" href="../"><picture><source media="(max-width:480px)" srcset="../images/logo-small.svg"><img src="../images/logo.svg" width="72" height="72" alt=""></picture><span class="l-en"><b>Kol Yehuda</b><i lang="he" dir="rtl">קול יהודה</i></span><span class="l-he"><b>קול יהודה</b><i>מצפה יריחו</i></span></a><a class="jgt" href="#jgive">JGive</a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div></div>
 <div class="blue"><div class="wrap intro">
     <h1><span class="l-en">All the campaign links in one place</span><span class="l-he">כל הקישורים של הקמפיין במקום אחד</span></h1>
     <div class="he l-en" dir="rtl">כל הקישורים של הקמפיין במקום אחד</div>
@@ -116,6 +122,11 @@ html[lang=he] .url{direction:ltr;text-align:right}
   </a>
 
   <h2><span class="l-en">3. Give</span><span class="l-he">3. לתרום</span> <span class="he l-en" dir="rtl">לתרום</span></h2>
+  <a class="row jgrow" id="jgive" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" target="_blank">
+    <div class="ic">🎁</div>
+    <div class="tx"><div class="nm"><span class="l-en">Give through JGive</span><span class="l-he">תרומה דרך JGive</span></div><div class="ds"><span class="l-en">Also from a JGive donor-advised fund. In the comment, please write:</span><span class="l-he">גם לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span> <b class="he" dir="rtl">ביה"כ קרליבך מצפה יריחו</b></div><div class="url">jgive.com/new/en/usd/charity-organizations/2069</div></div>
+    <div class="go">›</div>
+  </a>
   <a class="row" href="https://www.peach-in.com/cmp/Y0QMvk86l" target="_blank">
     <div class="ic">₪</div>
     <div class="tx"><div class="nm"><span class="l-en">Donate in Israel (shekels)</span><span class="l-he">תרומה בישראל (שקלים)</span> <span class="he l-en" dir="rtl">תרומה בשקלים</span></div><div class="ds"><span class="l-en">Online through Keren Binyamin, with an Israeli receipt.</span><span class="l-he">תרומה מקוונת דרך קרן בנימין, עם קבלה ישראלית.</span></div><div class="url">peach-in.com/cmp/Y0QMvk86l</div></div>
@@ -124,11 +135,6 @@ html[lang=he] .url{direction:ltr;text-align:right}
   <a class="row" href="https://theheartofisrael.donorsupport.co/page/Carlebach" target="_blank">
     <div class="ic">$</div>
     <div class="tx"><div class="nm"><span class="l-en">Donate from the US (tax-deductible)</span><span class="l-he">תרומה מארצות הברית (מוכרת לצורכי מס)</span></div><div class="ds"><span class="l-en">Dollars, with a US tax receipt.</span><span class="l-he">בדולרים, עם קבלה מוכרת לצורכי מס בארצות הברית.</span></div><div class="url">theheartofisrael.donorsupport.co/page/Carlebach</div></div>
-    <div class="go">›</div>
-  </a>
-  <a class="row" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" target="_blank">
-    <div class="ic">🎁</div>
-    <div class="tx"><div class="nm"><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></div><div class="ds"><span class="l-en">For donors with a JGive fund. In the comment, please write</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span> <b class="he" dir="rtl">ביה"כ קרליבך מצפה יריחו</b></div><div class="url">jgive.com/new/en/usd/charity-organizations/2069</div></div>
     <div class="go">›</div>
   </a>
   <div class="row">

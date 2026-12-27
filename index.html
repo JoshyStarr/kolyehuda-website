@@ -133,6 +133,15 @@ html[lang=he] .logo i{text-align:right}
 .wait-totals #total,.wait-totals #r,.wait-totals #p,.wait-totals #pct,.wait-totals #gifts{color:transparent;background:#f3eee2;width:fit-content}
 .wait-totals .bar i{visibility:hidden}
 .wait-amb #ambGrid{visibility:hidden}
+/* JGive: the button always comes with the comment donors must write */
+.jg{border:2px solid #1e579a;border-radius:3px;font-size:14px;line-height:1.5;text-align:center;color:#3d4148;background:#fff}
+.jg .btn{margin:0;background:#1e579a;color:#fff;border-radius:0}
+.jg .btn:hover{background:#163f78}
+.jg>div{padding:8px 12px}
+.jg b{color:#0d3466;white-space:nowrap}
+.top a.jgt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid #e8b866;border-radius:3px;color:#e8b866;font-size:14px;font-weight:600;text-decoration:none}
+.top a.jgt:hover{background:#e8b866;color:#0d3466}
+@media (max-width:1200px){.top a.jgt{display:none}} /* no room in the bar; the JGive button is already near the top of the page */
 /* Language switch: see lang.js */
 html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;flex:none}
@@ -142,7 +151,7 @@ html:not([lang=he]) .l-he,html[lang=he] .l-en{display:none !important}
 @media (max-width:480px){html:not([lang=he]) .lang button[data-lang=en],html[lang=he] .lang button[data-lang=he]{display:none}} /* phones: show only the other language */
 html[lang=he] .lbl{letter-spacing:0;font-size:15px}
 @media (max-width:760px){.topin{gap:10px}.nav{gap:10px}.nav .btn{padding:0 16px}}
-@media (max-width:760px){html[lang=he] .give .btn{padding:8px 10px}}
+@media (max-width:760px){html[lang=he] .give .btn{padding:8px 10px}.give .jg{flex:1 0 100%}.give .jg .btn{font-size:16px}}
 @media (max-width:1020px){.etz{display:block}.etz>img{height:auto;min-height:0}.etz .tx{padding:28px max(5vw,16px) 40px}}
 </style>
 <script src="lang.js?v=2026122202"></script>
@@ -160,6 +169,7 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
   <div class="nav">
     <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="he" lang="he">עברית</button></div>
     <a href="#story"><span class="l-en">Our story</span><span class="l-he">הסיפור שלנו</span></a><a href="#etz-chaim"><span class="l-en">Etz Chaim</span><span class="l-he">עץ החיים</span></a><a href="#dedicate"><span class="l-en">Dedications</span><span class="l-he">הקדשות</span></a><a href="#about"><span class="l-en">About the shul</span><span class="l-he">על בית הכנסת</span></a><a href="#mitzpe"><span class="l-en">Mitzpe Yericho</span><span class="l-he">מצפה יריחו</span></a>
+    <a class="jgt" href="#jgive">JGive</a>
     <a class="btn" href="#give"><span class="l-en">Donate</span><span class="l-he">לתרומה</span></a>
   </div>
 </div></div>
@@ -192,6 +202,10 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
       <div class="note"><b><span class="l-en">Crowdfunding days: December 27 to 31.</span><span class="l-he">ימי גיוס ההמונים: 27 עד 31 בדצמבר.</span></b> <span class="more"><span class="l-en">Every family takes a goal and shares a personal page with their network.</span><span class="l-he">כל משפחה לוקחת על עצמה יעד ומשתפת עמוד אישי עם המשפחה והחברים.</span></span></div>
       <a class="btn nis" target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a>
       <a class="btn usd" target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach"><span class="l-en">Donate in dollars (US tax-deductible)</span><span class="l-he">לתרומה בדולרים (מוכרת לצורכי מס בארצות הברית)</span></a>
+      <div class="jg" id="jgive">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.jgive.com/new/en/usd/charity-organizations/2069"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a>
+        <div><span class="l-en">In the JGive comment, please write:</span><span class="l-he">בהערה ב־JGive נא לכתוב:</span> <b class="he" dir="rtl">ביה"כ קרליבך מצפה יריחו</b></div>
+      </div>
       <a class="btn amb" target="_blank" href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=en" data-he-href="https://www.peach-in.com/ambassadorsignup/VQZS?lang=he"><span class="l-en">Become an ambassador</span><span class="l-he">הצטרפו כשגרירים</span></a>
     </div>
   </div>
@@ -274,7 +288,7 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
   <div class="grid big">
     <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online from Israel</span><span class="l-he">תרומה מקוונת בישראל</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through Keren Binyamin. Israeli tax receipt.</span><span class="l-he">דרך קרן בנימין. קבלה מוכרת לצורכי מס בישראל.</span></div><a target="_blank" href="https://www.peach-in.com/cmp/Y0QMvk86l" class="go"><span class="l-en">Donate from Israel</span><span class="l-he">לתרומה בשקלים</span></a></div>
     <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Online in dollars</span><span class="l-he">תרומה מקוונת בדולרים</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Through The Heart of Israel. US tax-deductible receipt.</span><span class="l-he">דרך The Heart of Israel. קבלה מוכרת לצורכי מס בארצות הברית.</span></div><a target="_blank" href="https://theheartofisrael.donorsupport.co/page/Carlebach" class="go"><span class="l-en">Donate in dollars</span><span class="l-he">לתרומה בדולרים</span></a></div>
-    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">JGive donor-advised fund</span><span class="l-he">קרן JGive</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Please write this in the comment:</span><span class="l-he">לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span><div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביה"כ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a></div>
+    <div class="tile col"><div class="nm" style="font-size:17px"><span class="l-en">Through JGive</span><span class="l-he">תרומה דרך JGive</span></div><div style="flex-grow:1;font-size:15px"><span class="l-en">Also from a JGive donor-advised fund. Please write this in the comment:</span><span class="l-he">גם לתורמים עם קרן אישית ב־JGive. נא לכתוב בהערה:</span><div class="he" dir="rtl" style="color:#0d3466;margin-top:4px">ביה"כ קרליבך מצפה יריחו</div></div><a target="_blank" href="https://www.jgive.com/new/en/usd/charity-organizations/2069" class="go"><span class="l-en">Give through JGive</span><span class="l-he">לתרומה דרך JGive</span></a></div>
     <div class="tile"><div class="nm" style="font-size:17px"><span class="l-en">Bank transfer in Israel</span><span class="l-he">העברה בנקאית בישראל</span></div><div dir="rtl" style="font-family:Assistant,sans-serif;font-size:15px;line-height:1.7;margin-top:8px">המוטב: הקרן לפיתוח מטה בנימין וההתיישבות<br>בנק פאג"י (52) · סניף 182 · חשבון 744034<br>בסיבת ההעברה: <b style="color:#0d3466">ביה"כ קרליבך מצפה יריחו</b></div></div>
   </div>
   <p style="margin:18px 0 0;font-size:15px"><span class="l-en">Considering a major gift? Contact Josh Starr at</span><span class="l-he">שוקלים תרומה גדולה? צרו קשר עם ג׳וש סטאר:</span> <a href="mailto:kol.yehuda.mitzpe@gmail.com">kol.yehuda.mitzpe@gmail.com</a> <span class="l-en">or</span><span class="l-he">או</span> <bdi dir="ltr">052-615-4622</bdi>.</p>
