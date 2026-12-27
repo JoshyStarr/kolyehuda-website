@@ -320,9 +320,11 @@ var GIFT_RATE = { ILS: 1, NIS: 1, USD: 3.7, EUR: 4, GBP: 4.7 }; // only for sort
 async function showGifts(key) {
   if (!key) return;
   var both = await Promise.all([peachGifts(), getPages()]);
-  var list = both[0].filter(function (x) { return x.status !== 'canceled' && !(window.kyHiddenGift && kyHiddenGift(x)) && giftKey(x) === key && Number(x.donationSum) > 0; }).map(function (x) {
+  // A canceled gift still shows if Peach charged part of it (chargedUntilNow), as a one-time gift of that amount.
+  function kept(x) { return x.status === 'canceled' ? Number(x.chargedUntilNow) || 0 : Number(x.donationSum) || 0; }
+  var list = both[0].filter(function (x) { return !(window.kyHiddenGift && kyHiddenGift(x)) && giftKey(x) === key && kept(x) > 0; }).map(function (x) {
     var name = String(x.donorDisplayName || '').replace(/\s+/g, ' ').trim();
-    return { anon: !name || /^anonymous$/i.test(name), who: name, amount: Number(x.donationSum), months: Number(x.splitAcrossMonths) > 1 ? Number(x.splitAcrossMonths) : 0,
+    return { anon: !name || /^anonymous$/i.test(name), who: name, amount: kept(x), months: x.status !== 'canceled' && Number(x.splitAcrossMonths) > 1 ? Number(x.splitAcrossMonths) : 0,
       cur: x.donationCurrency || 'ILS', at: x.paymentDate || x.createdAt || 0, ded: x.donorPersonalDedication || '', kind: 'peach' };
   });
   (((both[1].extras || {})['VQZS' + key] || {}).gifts || []).forEach(function (g) {
