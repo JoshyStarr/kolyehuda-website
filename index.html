@@ -13,14 +13,14 @@
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="site-config.js?v=2026122601"></script>
+<script src="site-config.js?v=2026122701"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
 function getJson(url, options) { var p = fetch(url, options).then(function (r) { return r.json(); }); p.catch(function () {}); return p; }
 var EARLY = {
   totals: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=json') : null,
-  stats: getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }),
+  stats: (window.kyFixStats || function (p) { return p; })(getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) })),
   pages: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=pages') : Promise.resolve({})
 };
 </script>

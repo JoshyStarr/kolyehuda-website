@@ -15,3 +15,47 @@ var KY_GOALS = {
   'VQZSKeTp1che': 30000,  // Avi & Leah Feinberg (Joshy, Dec 23; Peach still shows 10,000)
   'VQZSdf5c1che': 18000   // Ellyn and Steve Hutt (Joshy, Dec 26; Peach still shows 10,000)
 };
+
+// KY_HIDE_PEACH: Peach gifts to leave out of the website's numbers while Peach fixes them,
+// by Peach payment id, with the amount Peach shows for the gift (NIS).
+// A gift is left out only while Peach still shows it unchanged: the same amount and not canceled.
+// When Peach corrects or cancels it, the site goes back to Peach's own numbers by itself,
+// so nothing is ever taken off twice. Remove an entry once Peach has fixed the gift.
+var KY_HIDE_PEACH = {
+  '1d06051d-76e3-4a4f-9ca8-edf362c86791': 30000  // Joshy Starr, Dec 27: gave 30,000 by mistake instead of 3,000
+};
+function kyHiddenGift(x) {
+  var amount = x && KY_HIDE_PEACH[x.paymentId];
+  return !!amount && x.status !== 'canceled' && Number(x.donationSum) === amount;
+}
+// Takes the promise of Peach's campaign stats and returns one with the hidden gifts taken off
+// the campaign total and their family's total. If Peach's gift list does not load, the stats
+// are returned as Peach gave them.
+function kyFixStats(statsPromise) {
+  if (!Object.keys(KY_HIDE_PEACH).length) return statsPromise;
+  var gifts = fetch('https://api.peach-in.com/v3/payment/filter', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ campaignId: 'VQZS', accountId: 'Y0QM', paginationKey: null, linkId: null, searchString: null, sortByDonationSize: false, maxReturnedCount: 4000, mappingProductAmountField: null }) })
+    .then(function (r) { return r.json(); }).then(function (d) { return d.Items || null; }).catch(function () { return null; });
+  var p = Promise.all([statsPromise, gifts]).then(function (res) {
+    var st = res[0], items = res[1];
+    if (!st || !items) return st;
+    items.filter(kyHiddenGift).forEach(function (x) {
+      var n = Number(x.donationSumInCampaignCurrency) || Number(x.donationSum) || 0;
+      st.totalDonationSum = (Number(st.totalDonationSum) || 0) - n;
+      st.totalDonationCount = Math.max(0, (Number(st.totalDonationCount) || 0) - 1);
+      if (st.donationSumByCurrency && st.donationSumByCurrency.ILS) st.donationSumByCurrency.ILS -= n;
+      var a = x.agentId || '-', l = String(x.linkId || '');
+      var key = a !== '-' ? a : (/^VQZS.{8}$/.test(l) ? l.slice(4) : l);
+      var g = (st.campaignGroups || {})[key];
+      if (g) {
+        g.donationSum = (Number(g.donationSum) || 0) - n;
+        g.donationCount = Math.max(0, (Number(g.donationCount) || 0) - 1);
+        if (g.calculatedDonationSum != null) g.calculatedDonationSum = (Number(g.calculatedDonationSum) || 0) - n;
+        if (g.calculatedDonationCount != null) g.calculatedDonationCount = Math.max(0, (Number(g.calculatedDonationCount) || 0) - 1);
+      }
+    });
+    return st;
+  });
+  p.catch(function () {});
+  return p;
+}
