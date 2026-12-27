@@ -13,13 +13,13 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="../site-config.js?v=2026122601"></script>
+<script src="../site-config.js?v=2026122701"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
 function getJson(url, options) { var p = fetch(url, options).then(function (r) { return r.json(); }); p.catch(function () {}); return p; }
 var EARLY = {
-  stats: getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) }),
+  stats: (window.kyFixStats || function (p) { return p; })(getJson('https://api.peach-in.com/v3/payment/campaign/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accountId: 'Y0QM', campaignId: 'VQZS' }) })),
   pages: window.KY_PAGES_URL ? getJson(window.KY_PAGES_URL + '?view=pages') : Promise.resolve({})
 };
 </script>
@@ -320,7 +320,7 @@ var GIFT_RATE = { ILS: 1, NIS: 1, USD: 3.7, EUR: 4, GBP: 4.7 }; // only for sort
 async function showGifts(key) {
   if (!key) return;
   var both = await Promise.all([peachGifts(), getPages()]);
-  var list = both[0].filter(function (x) { return x.status !== 'canceled' && giftKey(x) === key && Number(x.donationSum) > 0; }).map(function (x) {
+  var list = both[0].filter(function (x) { return x.status !== 'canceled' && !(window.kyHiddenGift && kyHiddenGift(x)) && giftKey(x) === key && Number(x.donationSum) > 0; }).map(function (x) {
     var name = String(x.donorDisplayName || '').replace(/\s+/g, ' ').trim();
     return { anon: !name || /^anonymous$/i.test(name), who: name, amount: Number(x.donationSum), months: Number(x.splitAcrossMonths) > 1 ? Number(x.splitAcrossMonths) : 0,
       cur: x.donationCurrency || 'ILS', at: x.paymentDate || x.createdAt || 0, ded: x.donorPersonalDedication || '', kind: 'peach' };
