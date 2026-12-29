@@ -23,6 +23,12 @@ var KY_GOALS = {
 // When Peach corrects or cancels it, the site goes back to Peach's own numbers by itself,
 // so nothing is ever taken off twice. Remove an entry once Peach has fixed the gift.
 var KY_HIDE_PEACH = {};
+
+// KY_NAME_OVERRIDES: show a different donor name for a Peach gift on the family pages,
+// by Peach payment id. The amount and everything else still come from Peach.
+var KY_NAME_OVERRIDES = {
+  'bcec3d05-fab5-488c-8c3a-8c7017030bcd': 'Gavi and Sarina Novick'  // Peach: גבריאל נוביק, 1,000 (Joshy, Dec 29)
+};
 // A family's Peach total. Peach's donationSum can stay stale after a gift is canceled
 // (Starr Family, Dec 27), so use calculatedDonationSum when Peach gives it.
 function kyGroupSum(g) {
