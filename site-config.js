@@ -73,9 +73,11 @@ function kyFixStats(statsPromise) {
 
 // KY_STORIES: extra pages for a family, with their own story and picture but the same Peach
 // link, total, goal and donation list. Address: a/#<Peach link id>-<key>, e.g. a/#VQZSwlbx1che-run.
-// name, tribute (the line under the name), label (above the story) and photo are optional.
+// They show as tabs on the family page. tab is the tab's name; name, tribute (the line under
+// the name), label (above the story) and photo are optional.
 var KY_STORIES = {
   'VQZSwlbx1che-run': {  // Joshy Starr's Jerusalem Half Marathon (Joshy, Dec 30)
+    tab: "Joshy's half marathon",
     name: 'Joshy Starr',
     tribute: 'Running the Jerusalem Half Marathon for Kol Yehuda, on my 40th birthday',
     label: 'Why I am running',

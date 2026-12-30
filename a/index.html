@@ -75,6 +75,9 @@ a:focus-visible{outline:3px solid #e8b866;outline-offset:2px}
 .about p{font-size:16px;line-height:1.65;margin:0 0 12px}
 .err{max-width:640px;margin:60px auto;background:#fff;padding:32px;text-align:center;box-shadow:0 18px 50px rgba(13,52,102,.12)}
 footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
+.tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid #eadfc8}
+.tabs button{font:inherit;font-size:16px;font-weight:700;color:#6b7079;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{color:#0d3466;border-bottom-color:#c9a24a}
 .fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
 .gifts{margin-top:36px}
 .gifts h2{font-size:28px}
@@ -142,6 +145,7 @@ html[lang=he] #name{text-align:right}
   <div class="wrap">
     <div class="card">
       <div>
+        <div class="tabs" id="tabs" role="tablist" hidden></div>
         <img id="photo" class="fam" alt="" hidden>
         <div class="lbl" id="storyLbl"><span class="l-en">Why this matters to us</span><span class="l-he">למה זה חשוב לנו</span></div>
         <div class="story" id="story" dir="auto"></div>
@@ -393,13 +397,31 @@ function showError() { $('page').hidden = true; $('err').hidden = false; }
       d.s = page.story || ''; d.p = page.photo || '';
       showTribute(page.dedication || '');
     }
-    if (alt) {
-      if (alt.name) { d.n = alt.name; showName(d.n); }
-      d.s = alt.story || d.s; d.p = alt.photo ? new URL(alt.photo, location.href).href : d.p;
-      showTribute(alt.tribute || '');
-      if (alt.label) $('storyLbl').textContent = alt.label;
+    // Extra stories for this family (KY_STORIES) become tabs beside the family's own story.
+    var fam = { key: h, name: d.n, story: d.s || '', photo: d.p || '', tribute: (page && page.dedication) || '', tab: null };
+    var tabs = [fam];
+    Object.keys(window.KY_STORIES || {}).forEach(function (k) { if (k.indexOf(h + '-') === 0) tabs.push(Object.assign({ key: k }, KY_STORIES[k])); });
+    function showTab(t) {
+      d.n = t.name || fam.name; showName(d.n);
+      d.s = t.story || ''; d.p = t.photo ? new URL(t.photo, location.href).href : '';
+      $('photo').hidden = true; $('photo').removeAttribute('src');
+      showTribute(t.tribute || '');
+      showStory(d);
+      if (t.label) $('storyLbl').textContent = t.label;
+      else $('storyLbl').innerHTML = KYLang.bi('Why this matters to us', 'למה זה חשוב לנו');
+      Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-selected', String(b.dataset.key === t.key)); });
     }
-    showStory(d);
+    if (tabs.length > 1) {
+      $('tabs').innerHTML = tabs.map(function (t) {
+        var label = t === fam ? KYLang.bi('Our family', 'המשפחה שלנו') : esc(t.tab || t.name || '');
+        return '<button type="button" role="tab" data-key="' + esc(t.key) + '">' + label + '</button>';
+      }).join('');
+      Array.prototype.forEach.call($('tabs').children, function (b, i) {
+        b.onclick = function () { showTab(tabs[i]); try { history.replaceState(null, '', '#' + tabs[i].key); } catch (e) {} };
+      });
+      $('tabs').hidden = false;
+    }
+    showTab(alt ? tabs.filter(function (t) { return t.key === location.hash.slice(1); })[0] || fam : fam);
     return;
   }
   try { d = await decode(h); } catch (e) { d = null; }
