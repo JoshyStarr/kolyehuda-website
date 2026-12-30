@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="../site-config.js?v=2026122901"></script>
+<script src="../site-config.js?v=2026123001"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
@@ -285,7 +285,7 @@ function showStory(d) {
   $('story').dir = d.s ? 'auto' : ''; // our own text follows the page's language
   if (d.s) $('story').textContent = d.s;
   else $('story').innerHTML = KYLang.bi('We are proud to be part of the Kol Yehuda kehilla, and we are asking our friends and family to help us build our new shul. Every gift, large or small, brings us closer.', 'אנחנו גאים להיות חלק מקהילת קול יהודה, ומבקשים מהחברים ומהמשפחה לעזור לנו לבנות את בית הכנסת החדש. כל תרומה, גדולה או קטנה, מקרבת אותנו אל היעד.');
-  if (d.p && /^(https:|data:image\/)/.test(d.p)) {
+  if (d.p && (/^(https:|data:image\/)/.test(d.p) || d.p.indexOf(location.origin + '/') === 0)) {
     var ph = $('photo'), src = d.p.replace(/^(https:\/\/lh3\.googleusercontent\.com\/.*=w1000)$/, '$1-rw'); // -rw: lighter WebP format
     // Google can refuse the photo when the site is busy: try once more without saying which site asks.
     ph.onerror = function () { ph.onerror = function () { ph.hidden = true; }; ph.referrerPolicy = 'no-referrer'; ph.src = d.p; };
@@ -369,6 +369,9 @@ function showError() { $('page').hidden = true; $('err').hidden = false; }
 
 (async function () {
   var h = location.hash.slice(1), d;
+  // An extra page with its own story (KY_STORIES in site-config.js): #<linkId>-<key>.
+  var alt = (window.KY_STORIES || {})[h] || null;
+  if (alt) h = h.slice(0, 12);
   if (/^VQZS[A-Za-z0-9]{8}$/.test(h)) {
     // Short form from the website's ambassador list: #<Peach linkId>. Open the page at once, with
     // the donate button working, and fill in the name, story and total as they arrive.
@@ -389,6 +392,12 @@ function showError() { $('page').hidden = true; $('err').hidden = false; }
       if (page.name && page.name !== d.n) { d.n = page.name; showName(d.n); }
       d.s = page.story || ''; d.p = page.photo || '';
       showTribute(page.dedication || '');
+    }
+    if (alt) {
+      if (alt.name) { d.n = alt.name; showName(d.n); }
+      d.s = alt.story || d.s; d.p = alt.photo ? new URL(alt.photo, location.href).href : d.p;
+      showTribute(alt.tribute || '');
+      if (alt.label) $('storyLbl').textContent = alt.label;
     }
     showStory(d);
     return;

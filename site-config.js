@@ -70,3 +70,20 @@ function kyFixStats(statsPromise) {
   p.catch(function () {});
   return p;
 }
+
+// KY_STORIES: extra pages for a family, with their own story and picture but the same Peach
+// link, total, goal and donation list. Address: a/#<Peach link id>-<key>, e.g. a/#VQZSwlbx1che-run.
+// name, tribute (the line under the name), label (above the story) and photo are optional.
+var KY_STORIES = {
+  'VQZSwlbx1che-run': {  // Joshy Starr's Jerusalem Half Marathon (Joshy, Dec 30)
+    name: 'Joshy Starr',
+    tribute: 'Running the Jerusalem Half Marathon for Kol Yehuda, on my 40th birthday',
+    label: 'Why I am running',
+    photo: '../images/stories/starr-half-marathon.jpg',
+    story: 'This year I will be running the Jerusalem Half Marathon. This will be my third time.\n\n' +
+      'The first year, I finished in 2 hours and 1 minute. Last year, I set a goal of finishing in 1:50. I had a great race and finished 499th, in 1:47:52! ' +
+      'Since then, I have been training consistently, and I have been breaking my personal records in both the half marathon and the 10K.\n\n' +
+      'This year, my goal is to finish in under 1:37, which is a pace of about 4:35 per kilometer (7:23 per mile). It is also my 40th birthday.\n\n' +
+      'I am dedicating my run to the building fund for our shul in Mitzpe Yericho, Kol Yehuda. Please take part in this, and I wish everyone the ability to break their own personal records!'
+  }
+};
