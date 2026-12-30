@@ -79,7 +79,7 @@ var KY_STORIES = {
   'VQZSwlbx1che-run': {  // Joshy Starr's Jerusalem Half Marathon (Joshy, Dec 30)
     tab: "Joshy's half marathon",
     name: 'Joshy Starr',
-    tribute: 'Running the Jerusalem Half Marathon for Kol Yehuda, on my 40th birthday',
+    tribute: 'Running the Jerusalem Half Marathon for Kol Yehuda',
     label: 'Why I am running',
     photo: '../images/stories/starr-half-marathon.jpg',
     story: 'This year I will be running the Jerusalem Half Marathon. This will be my third time.\n\n' +
