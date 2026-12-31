@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="../site-config.js?v=2026123102"></script>
+<script src="../site-config.js?v=2026123103"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
@@ -79,6 +79,12 @@ footer{text-align:center;padding:24px 16px 40px;font-size:13px;color:#6b7079}
 .tabs button{font:inherit;font-size:16px;font-weight:700;color:#6b7079;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 18px;cursor:pointer}
 .tabs button[aria-selected=true]{color:#0d3466;border-bottom-color:#c9a24a}
 .fam{width:100%;height:auto;max-height:680px;object-fit:cover;object-position:center top;margin-bottom:22px;box-shadow:0 8px 24px rgba(13,52,102,.15)}
+.in-memory #name{font-size:clamp(34px,3.3vw,44px)}
+.in-memory #tribute{font-style:normal}
+.memorial{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.memorial img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center top;border:3px solid #e8b866}
+.quote{font-family:'Frank Ruhl Libre',serif;font-size:21px;line-height:1.55;color:#0d3466;margin:0;white-space:normal}
+.quote footer{padding:0;margin-top:12px;text-align:start;font-size:18px;font-weight:700;color:#8a5a12}
 .gifts{margin-top:36px}
 .gifts h2{font-size:28px}
 .gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
@@ -138,7 +144,7 @@ html[lang=he] #name{text-align:right}
       <div class="place"><span class="l-en">Mitzpe Yericho</span><span class="l-he">מצפה יריחו</span></div>
       <h1 id="name" dir="auto"></h1>
       <div class="tribute" id="tribute" dir="auto" hidden></div>
-      <p><span class="l-en">is helping build Kol Yehuda, a sanctuary filled with light above the bomb shelter that has been our home for 20 years.</span><span class="l-he">שותפים לבניית קול יהודה: בית כנסת מלא באור, מעל המקלט שהיה לנו לבית במשך 20 שנה.</span></p>
+      <p id="heroLine"><span class="l-en">is helping build Kol Yehuda, a sanctuary filled with light above the bomb shelter that has been our home for 20 years.</span><span class="l-he">שותפים לבניית קול יהודה: בית כנסת מלא באור, מעל המקלט שהיה לנו לבית במשך 20 שנה.</span></p>
     </div>
     <img src="../images/hero.jpg" alt="Drawing of the new Kol Yehuda shul building" data-he-alt="הדמיה של הבניין החדש של בית הכנסת קול יהודה">
   </section>
@@ -146,6 +152,7 @@ html[lang=he] #name{text-align:right}
     <div class="card">
       <div>
         <div class="tabs" id="tabs" role="tablist" hidden></div>
+        <div class="memorial" id="memorial" hidden></div>
         <img id="photo" class="fam" alt="" hidden>
         <div class="lbl" id="storyLbl"><span class="l-en">Why this matters to us</span><span class="l-he">למה זה חשוב לנו</span></div>
         <div class="story" id="story" dir="auto"></div>
@@ -301,6 +308,23 @@ function showTribute(t) {
   $('tribute').textContent = t || '';
   $('tribute').hidden = !t;
 }
+// A page in memory of someone (KY_MEMORIALS in site-config.js).
+function showMemorial(m) {
+  function bi(t) { return KYLang.bi(esc(t[0]), esc(t[1])); }
+  KYLang.put(document.querySelector('title'), 'text', m.name[0] + ': Kol Yehuda, Mitzpe Yericho', m.name[1] + ': קול יהודה, מצפה יריחו');
+  $('name').removeAttribute('dir'); $('name').innerHTML = bi(m.name); wait('name', false);
+  $('tribute').innerHTML = KYLang.bi('<bdi>' + esc(m.sub[0]) + '</bdi>', '<bdi>' + esc(m.sub[1]) + '</bdi>'); $('tribute').removeAttribute('dir'); $('tribute').hidden = false;
+  $('page').classList.add('in-memory');
+  $('heroLine').innerHTML = bi(m.line);
+  $('donate').innerHTML = bi(m.donate);
+  $('memorial').innerHTML = m.photos.map(function (p) { return '<img src="' + esc(p[0]) + '" alt="">'; }).join('');
+  Array.prototype.forEach.call($('memorial').children, function (img, i) { KYLang.put(img, 'alt', m.photos[i][1], m.photos[i][2]); });
+  $('memorial').hidden = false;
+  $('storyLbl').hidden = true;
+  $('story').removeAttribute('dir');
+  $('story').innerHTML = '<blockquote class="quote">' + bi(m.quote) + '<footer>' + bi(m.by) + '</footer></blockquote>';
+  wait('story', false);
+}
 // ---- Donation list: Peach gifts made through this family's page, plus US site gifts and
 // bank transfers or pledges that the tracker sheet credits to them (first names only).
 var GIFTS_SHOWN = 12;
@@ -388,6 +412,13 @@ function showError() { $('page').hidden = true; $('err').hidden = false; }
     wait('name', true); wait('story', true); wait('prog', true);
     $('prog').hidden = false;
     $('page').hidden = false;
+    var memorial = (window.KY_MEMORIALS || {})[h];
+    if (memorial) {
+      showMemorial(memorial);
+      d = await fromPeach(h);
+      if (d) { showProgress(d); showGifts(d.g); } else $('prog').hidden = true;
+      return;
+    }
     var saved = savedPage(h);
     d = await fromPeach(h);
     if (!d || !d.n) { showError(); return; }

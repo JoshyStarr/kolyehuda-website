@@ -102,3 +102,24 @@ var KY_STORIES = {
       'I am dedicating my run to the building fund for our shul in Mitzpe Yericho, Kol Yehuda. Please take part in this, and I wish everyone the ability to break their own personal records!'
   }
 };
+
+// KY_MEMORIALS: family pages in memory of someone, by Peach link id, with their own words in both
+// languages and two or more pictures. These replace the name and story from Peach and the tracker;
+// the totals, donate link and donation list still come from Peach.
+// Each text is [English, Hebrew]. sub is the line under the name, line is the sentence below it.
+var KY_MEMORIALS = {
+  'VQZSJWVg1che': {  // Bruce David Littky (Joshy, Dec 31; the words and pictures are the family's own post)
+    name: ['In loving memory of Bruce David Littky A"H', 'לזכרו של יצחק דוד ליטקי ז״ל'],
+    sub: ['יצחק דוד ליטקי ז״ל', 'Bruce David Littky A"H'],
+    line: ['Help dedicate a part of the Kol Yehuda Carlebach shul in Mitzpe Yericho in his memory.',
+      'עזרו להקדיש לזכרו חלק מבית הכנסת קרליבך קול יהודה במצפה יריחו.'],
+    photos: [
+      ['../images/stories/littky-father.jpg', 'Bruce David Littky A"H', 'יצחק דוד ליטקי ז״ל'],
+      ['../images/stories/littky-children.jpg', 'His children', 'ילדיו']
+    ],
+    quote: ['"Our dad had such a huge love for Carlebach. He would randomly burst into singing a Carlebach song — and somehow, my siblings and I still do the exact same thing to this day. I guess it\'s just a Littky thing."',
+      '"לאבא שלנו הייתה אהבה עצומה לקרליבך. הוא היה פוצח פתאום בשיר של קרליבך, ואיכשהו, האחים שלי ואני עושים בדיוק את אותו הדבר עד היום. כנראה שזה פשוט קטע של משפחת ליטקי."'],
+    by: ['His children', 'ילדיו'],
+    donate: ['Donate in his memory', 'לתרומה לזכרו']
+  }
+};
