@@ -26,6 +26,13 @@ var KY_HIDE_PEACH = {};
 
 // KY_NAME_OVERRIDES: show a different donor name for a Peach gift on the family pages,
 // by Peach payment id. The amount and everything else still come from Peach.
+// KY_EXTRA_DEDICATIONS: dedications for gifts from the tracker's Bank transfers and pledges tab,
+// by family page link id and amount in NIS. Only used until the tracker script sends the
+// Dedication column itself (Code.gs from Dec 31 does).
+var KY_EXTRA_DEDICATIONS = [
+  { link: 'VQZSdf5c1che', amount: 5000, ded: 'In honor of their mesirut nefesh for our community' }  // Hutt, anonymous (Joshy, Dec 31)
+];
+
 // KY_DEDICATION_OVERRIDES: show a different dedication for a Peach gift on the family pages,
 // by Peach payment id. The amount and everything else still come from Peach.
 var KY_DEDICATION_OVERRIDES = {
