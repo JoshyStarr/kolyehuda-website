@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<script src="../site-config.js?v=2026123001"></script>
+<script src="../site-config.js?v=2026123101"></script>
 <script>
 // Ask for the live data right away, while the rest of the page is still loading. The Google
 // script takes 2 to 3 seconds to answer. Keep this above the fonts, which would hold it back.
@@ -329,7 +329,7 @@ async function showGifts(key) {
   var list = both[0].filter(function (x) { return !(window.kyHiddenGift && kyHiddenGift(x)) && giftKey(x) === key && kept(x) > 0; }).map(function (x) {
     var name = String((window.KY_NAME_OVERRIDES || {})[x.paymentId] || x.donorDisplayName || '').replace(/\s+/g, ' ').trim();
     return { anon: !name || /^anonymous$/i.test(name), who: name, amount: kept(x), months: x.status !== 'canceled' && Number(x.splitAcrossMonths) > 1 ? Number(x.splitAcrossMonths) : 0,
-      cur: x.donationCurrency || 'ILS', at: x.paymentDate || x.createdAt || 0, ded: x.donorPersonalDedication || '', kind: 'peach' };
+      cur: x.donationCurrency || 'ILS', at: x.paymentDate || x.createdAt || 0, ded: (window.KY_DEDICATION_OVERRIDES || {})[x.paymentId] || x.donorPersonalDedication || '', kind: 'peach' };
   });
   (((both[1].extras || {})['VQZS' + key] || {}).gifts || []).forEach(function (g) {
     list.push({ anon: g.kind === 'us' && (!g.who || /^anonymous$/i.test(g.who)), who: g.who || '', amount: Number(g.amount), months: 0, cur: g.currency, at: g.at || 0, ded: '', kind: g.kind, method: g.method || '' });
