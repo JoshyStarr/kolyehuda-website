@@ -280,8 +280,9 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
     <div class="row"><div class="nm"><span class="l-en">Women's section</span><span class="l-he">עזרת הנשים</span></div><div class="amt">$20,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Women%27s%20section"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
     <div class="row gone"><div class="nm"><span class="l-en">Library</span><span class="l-he">הספרייה</span></div><div class="amt">$15,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
     <div class="row"><div class="nm"><span class="l-en">Accessibility ramp</span><span class="l-he">רמפת הנגישות</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Accessibility%20ramp"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
-    <div class="row"><div class="nm"><span class="l-en">Ner tamid</span><span class="l-he">נר תמיד</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Ner%20tamid"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
     <div class="row gone"><div class="nm"><span class="l-en">Washing station for Kohanim</span><span class="l-he">כיור נטילת ידיים לכהנים</span></div><div class="amt">$10,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Ner tamid</span><span class="l-he">נר תמיד</span></div><div class="amt">$8,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Ner%20tamid"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row gone"><div class="nm"><span class="l-en">Entrance mezuzah</span><span class="l-he">מזוזת הכניסה</span></div><div class="amt">$7,500</div><div class="act"><span class="done"><span class="l-en">Reserved</span><span class="l-he">שמור</span></span></div></div>
   </div>
 </div>
 
@@ -360,14 +361,20 @@ var DED_HE = {
   "Library": "הספרייה",
   "Accessibility ramp": "רמפת הנגישות",
   "Ner tamid": "נר תמיד",
-  "Washing station for Kohanim": "כיור נטילת ידיים לכהנים"
+  "Washing station for Kohanim": "כיור נטילת ידיים לכהנים",
+  "Entrance mezuzah": "מזוזת הכניסה"
 };
+// Shown as "Reserved". The tracker only tells the page whether a dedication is sponsored,
+// so take a name out of here when it is available again. "Sponsored" in the tracker wins.
+var DED_RESERVED = { "Entrance mezuzah": true };
 function showDedications(list) {
   if (!list || !list.length) return;
   $('dedGrid').innerHTML = list.map(function (d) {
-    return '<div class="row' + (d.sponsored ? ' gone' : '') + '"><div class="nm">' + bi(esc(d.name), esc(DED_HE[String(d.name).trim()] || d.name)) +
+    var reserved = !d.sponsored && DED_RESERVED[String(d.name).trim()];
+    return '<div class="row' + (d.sponsored || reserved ? ' gone' : '') + '"><div class="nm">' + bi(esc(d.name), esc(DED_HE[String(d.name).trim()] || d.name)) +
       '</div><div class="amt">' + esc(d.amount) + '</div><div class="act">' +
       (d.sponsored ? '<span class="done">' + bi('Sponsored, thank you', 'נתרם, תודה רבה') + '</span>'
+        : reserved ? '<span class="done">' + bi('Reserved', 'שמור') + '</span>'
         : '<a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=' + encodeURIComponent('Dedication: ' + d.name).replace(/'/g, '%27') + '">' + bi('Ask about this dedication', 'לפרטים על ההקדשה') + '</a>') + '</div></div>';
   }).join('');
 }
