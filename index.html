@@ -276,10 +276,13 @@ setTimeout(function () { ready('totals'); ready('amb'); }, 10000);
   <p style="max-width:720px;margin-bottom:24px"><span class="l-en">Name a part of the building after a loved one. Their name will be on the building where our community sings and prays for generations to come.</span><span class="l-he">הקדישו חלק מהבניין על שם אדם יקר. שמו ילווה את המקום שבו הקהילה שלנו תשיר ותתפלל לדורות הבאים.</span></p>
   <div class="ded" id="dedGrid">
     <div class="row"><div class="nm"><span class="l-en">Shul name</span><span class="l-he">שם בית הכנסת</span></div><div class="amt">$150,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Shul%20name"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
-    <div class="row"><div class="nm"><span class="l-en">Women's section</span><span class="l-he">עזרת הנשים</span></div><div class="amt">$30,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Women%27s%20section"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Main sanctuary</span><span class="l-he">אולם התפילה המרכזי</span></div><div class="amt">$35,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Main%20sanctuary"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Women's section</span><span class="l-he">עזרת הנשים</span></div><div class="amt">$20,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Women%27s%20section"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
     <div class="row gone"><div class="nm"><span class="l-en">Library</span><span class="l-he">הספרייה</span></div><div class="amt">$15,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
     <div class="row"><div class="nm"><span class="l-en">Accessibility ramp</span><span class="l-he">רמפת הנגישות</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Accessibility%20ramp"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
+    <div class="row"><div class="nm"><span class="l-en">Ner tamid</span><span class="l-he">נר תמיד</span></div><div class="amt">$10,000</div><div class="act"><a class="txt" href="mailto:kol.yehuda.mitzpe@gmail.com?subject=Dedication%3A%20Ner%20tamid"><span class="l-en">Ask about this dedication</span><span class="l-he">לפרטים על ההקדשה</span></a></div></div>
     <div class="row gone"><div class="nm"><span class="l-en">Washing station for Kohanim</span><span class="l-he">כיור נטילת ידיים לכהנים</span></div><div class="amt">$10,000</div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
+    <div class="row gone"><div class="nm"><span class="l-en">Entrance mezuzah</span><span class="l-he">מזוזת הכניסה</span></div><div class="amt"></div><div class="act"><span class="done"><span class="l-en">Sponsored, thank you</span><span class="l-he">נתרם, תודה רבה</span></span></div></div>
   </div>
 </div>
 
@@ -353,10 +356,13 @@ function showTotals(t) {
 // here is shown as it is written in the tracker, so add its Hebrew when you add a new one.
 var DED_HE = {
   "Shul name": "שם בית הכנסת",
+  "Main sanctuary": "אולם התפילה המרכזי",
   "Women's section": "עזרת הנשים",
   "Library": "הספרייה",
   "Accessibility ramp": "רמפת הנגישות",
-  "Washing station for Kohanim": "כיור נטילת ידיים לכהנים"
+  "Ner tamid": "נר תמיד",
+  "Washing station for Kohanim": "כיור נטילת ידיים לכהנים",
+  "Entrance mezuzah": "מזוזת הכניסה"
 };
 function showDedications(list) {
   if (!list || !list.length) return;
