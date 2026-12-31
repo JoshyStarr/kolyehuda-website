@@ -30,7 +30,8 @@ var KY_HIDE_PEACH = {};
 // by family page link id and amount in NIS. Only used until the tracker script sends the
 // Dedication column itself (Code.gs from Dec 31 does).
 var KY_EXTRA_DEDICATIONS = [
-  { link: 'VQZSdf5c1che', amount: 5000, ded: 'In honor of their mesirut nefesh for our community' }  // Hutt, anonymous (Joshy, Dec 31)
+  { link: 'VQZSdf5c1che', amount: 5000, ded: 'In honor of their mesirut nefesh for our community' },  // Hutt, anonymous (Joshy, Dec 31)
+  { link: 'VQZSJWVg1che', amount: 200, ded: 'Thank you to Tehilla, Maayan and Moriah for going door to door collecting' }  // Bruce Littky page, cash (Joshy, Dec 31)
 ];
 
 // KY_DEDICATION_OVERRIDES: show a different dedication for a Peach gift on the family pages,
